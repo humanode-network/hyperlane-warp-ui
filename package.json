@@ -49,7 +49,7 @@
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
     "@headlessui/react": "^2.2.0",
-    "@humanode-hyperlane/registry": "1026.4.0",
+    "@humanode-hyperlane/registry": "1026.4.1",
     "@humanode-hyperlane/sdk": "1045.2.6",
     "@humanode-hyperlane/utils": "1045.2.6",
     "@humanode-hyperlane/widgets": "1045.2.6",

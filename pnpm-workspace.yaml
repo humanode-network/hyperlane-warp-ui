@@ -28,7 +28,7 @@ overrides:
   # One registry in the whole tree, ours: packages published against an earlier
   # release of it, such as tron-sdk, would otherwise bring one with Hyperlane's
   # deployments in it.
-  '@humanode-hyperlane/registry': 1026.4.0
+  '@humanode-hyperlane/registry': 1026.4.1
   # Keep the patched @provablehq/wasm version resolvable when regenerating the lockfile.
   '@provablehq/wasm': 0.12.0
 patchedDependencies:
