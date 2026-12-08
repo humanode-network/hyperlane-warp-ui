@@ -6,47 +6,28 @@ import { deployTimeSetting } from './deployTimeSettings';
 
 const isDevMode = process.env.NODE_ENV === 'development';
 const version = process.env.APP_VERSION || '2.0.0';
-const registryUrl =
-  (deployTimeSetting('REGISTRY_URL') ?? process.env.REGISTRY_URL) ||
-  undefined;
+const registryUrl = (deployTimeSetting('REGISTRY_URL') ?? process.env.REGISTRY_URL) || undefined;
 const registryBranch =
-  (deployTimeSetting('REGISTRY_BRANCH') ?? process.env.REGISTRY_BRANCH) ||
-  undefined;
+  (deployTimeSetting('REGISTRY_BRANCH') ?? process.env.REGISTRY_BRANCH) || undefined;
 const registryProxyUrl =
-  (deployTimeSetting('GITHUB_PROXY') ?? process.env.GITHUB_PROXY) ||
-  undefined;
+  (deployTimeSetting('GITHUB_PROXY') ?? process.env.GITHUB_PROXY) || undefined;
 const walletConnectProjectId =
-  (deployTimeSetting('WALLET_CONNECT_ID') ??
-    process.env.WALLET_CONNECT_ID) ||
-  '';
+  (deployTimeSetting('WALLET_CONNECT_ID') ?? process.env.WALLET_CONNECT_ID) || '';
 const transferBlacklist =
-  (deployTimeSetting('TRANSFER_BLACKLIST') ??
-    process.env.TRANSFER_BLACKLIST) ||
-  '';
+  (deployTimeSetting('TRANSFER_BLACKLIST') ?? process.env.TRANSFER_BLACKLIST) || '';
 const chainWalletWhitelists = JSON.parse(
-  (deployTimeSetting('CHAIN_WALLET_WHITELISTS') ??
-    process.env.CHAIN_WALLET_WHITELISTS) ||
-    '{}',
+  (deployTimeSetting('CHAIN_WALLET_WHITELISTS') ?? process.env.CHAIN_WALLET_WHITELISTS) || '{}',
 );
-const rpcOverrides =
-  (deployTimeSetting('RPC_OVERRIDES') ?? process.env.RPC_OVERRIDES) || '';
+const rpcOverrides = (deployTimeSetting('RPC_OVERRIDES') ?? process.env.RPC_OVERRIDES) || '';
 const explorerApiUrl =
-  (deployTimeSetting('EXPLORER_API_URL') ?? process.env.EXPLORER_API_URL) ||
-  undefined;
-const relayApiUrl =
-  (deployTimeSetting('RELAY_API_URL') ?? process.env.RELAY_API_URL) ||
-  undefined;
+  (deployTimeSetting('EXPLORER_API_URL') ?? process.env.EXPLORER_API_URL) || undefined;
+const relayApiUrl = (deployTimeSetting('RELAY_API_URL') ?? process.env.RELAY_API_URL) || undefined;
 const termsOfServiceUrl =
-  (deployTimeSetting('TERMS_OF_SERVICE_URL') ??
-    process.env.TERMS_OF_SERVICE_URL) ||
-  undefined;
+  (deployTimeSetting('TERMS_OF_SERVICE_URL') ?? process.env.TERMS_OF_SERVICE_URL) || undefined;
 const privacyNoticeUrl =
-  (deployTimeSetting('PRIVACY_NOTICE_URL') ??
-    process.env.PRIVACY_NOTICE_URL) ||
-  undefined;
+  (deployTimeSetting('PRIVACY_NOTICE_URL') ?? process.env.PRIVACY_NOTICE_URL) || undefined;
 const aleoNetwork =
-  (deployTimeSetting('ALEO_NETWORK') ?? process.env.ALEO_NETWORK) ===
-  'testnet'
+  (deployTimeSetting('ALEO_NETWORK') ?? process.env.ALEO_NETWORK) === 'testnet'
     ? 'testnet'
     : 'mainnet';
 
@@ -70,7 +51,6 @@ interface Config {
   rpcOverrides: string; // JSON string containing a map of chain names to an object with an URL for RPC overrides (For an example check the .env.example file)
   featuredChains: string[]; // Chains to pin at the top of the default chain picker sort
   featuredTokens: string[]; // List of featured tokens to prioritize in token picker (format: "chainName-symbol")
-  feeQuotingUrl: string | undefined; // Offchain fee quoting service base URL. Never set: the quotes came through the app server's /api/quote route, which a static export has not
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
   termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
   privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set
@@ -103,7 +83,6 @@ export const config: Config = Object.freeze({
   ],
   shouldDisableChains: false,
   rpcOverrides,
-  feeQuotingUrl: undefined,
   termsOfServiceUrl,
   privacyNoticeUrl,
   featuredChains: ['humanode', 'base'],

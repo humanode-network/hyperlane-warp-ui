@@ -1,4 +1,4 @@
-import { IToken, QuotedCallsParams, Token, TokenAmount, WarpCore } from '@humanode-hyperlane/sdk';
+import { IToken, Token, TokenAmount, WarpCore } from '@humanode-hyperlane/sdk';
 import {
   KnownProtocolType,
   ProtocolType,
@@ -70,7 +70,6 @@ import { TransferSection } from './TransferSection';
 import { TransferFormValues, TransferStatus } from './types';
 import { useRecipientBalanceWatcher } from './useBalanceWatcher';
 import { useFeeQuotes } from './useFeeQuotes';
-import { type QuotedCallsFeeQuotesResult, useQuotedCallsFeeQuotes } from './useQuotedCalls';
 import { useTokenTransfer } from './useTokenTransfer';
 import { isSmartContract, shouldClearAddress } from './utils';
 
@@ -514,13 +513,6 @@ function TransferCheckout({
       ? findConnectedDestinationToken(originToken, destinationTokenByKey)
       : undefined;
 
-  const quotedCalls = useQuotedCallsFeeQuotes(
-    values,
-    isRouteSupported,
-    originToken,
-    destinationToken,
-  );
-
   return (
     <>
       <ReviewDetails
@@ -528,7 +520,6 @@ function TransferCheckout({
         originToken={originToken}
         destinationToken={destinationToken}
         isRouteSupported={isRouteSupported}
-        quotedCalls={quotedCalls}
       />
       <ButtonSection
         isReview={isReview}
@@ -536,7 +527,6 @@ function TransferCheckout({
         setIsReview={setIsReview}
         cleanOverrideToken={cleanOverrideToken}
         routeOverrideToken={routeOverrideToken}
-        getQuotedCallsParams={quotedCalls.getQuotedCallsParams}
       />
     </>
   );
@@ -548,14 +538,12 @@ function ButtonSection({
   setIsReview,
   cleanOverrideToken,
   routeOverrideToken,
-  getQuotedCallsParams,
 }: {
   isReview: boolean;
   isValidating: boolean;
   setIsReview: (b: boolean) => void;
   cleanOverrideToken: () => void;
   routeOverrideToken: Token | null;
-  getQuotedCallsParams: () => Promise<QuotedCallsParams | null>;
 }) {
   const { values } = useFormikContext<TransferFormValues>();
   const multiProvider = useMultiProvider();
@@ -663,12 +651,7 @@ function ButtonSection({
     if (isSanctioned || !originToken || !destinationToken) return;
     setIsReview(false);
     setTransferLoading(true);
-
-    // Wait for any in-flight offchain quote to settle so a quick Send-click
-    // during the first-load / refetch window doesn't fall through to the
-    // plain transferRemote path.
-    const quotedCallsParams = await getQuotedCallsParams();
-    await triggerTransactions(values, routeOverrideToken, quotedCallsParams);
+    await triggerTransactions(values, routeOverrideToken);
     setTransferLoading(false);
   };
 
@@ -752,13 +735,11 @@ function ReviewDetails({
   originToken,
   destinationToken,
   isRouteSupported,
-  quotedCalls,
 }: {
   isReview: boolean;
   originToken: Token | undefined;
   destinationToken: IToken | undefined;
   isRouteSupported: boolean;
-  quotedCalls: QuotedCallsFeeQuotesResult;
 }) {
   const { values } = useFormikContext<TransferFormValues>();
   const warpCore = useWarpCore();
@@ -773,48 +754,17 @@ function ReviewDetails({
 
   const amountWei = isNft ? amount.toString() : toWei(amount, originToken?.decimals);
 
-  // Offchain fee quoting (when configured) — owned by TransferCheckout
+  // The fees are quoted on chain
   const {
-    isLoading: isOffchainQuoteLoading,
-    fees: offchainFeeQuotes,
-    quotedCallsParams,
-  } = quotedCalls;
-
-  // Onchain fee quoting: used as fallback when offchain isn't available for this route
-  const offchainSettled = !isOffchainQuoteLoading;
-  const offchainUnavailable = !config.feeQuotingUrl || (offchainSettled && !offchainFeeQuotes);
-  const {
-    isLoading: isOnchainQuoteLoading,
+    isLoading: isQuoteLoading,
     isError: isFeeQuoteError,
-    fees: onchainFeeQuotes,
-  } = useFeeQuotes(
-    values,
-    isRouteSupported && offchainUnavailable,
-    originToken,
-    destinationToken,
-    !isReview,
-  );
+    fees: feeQuotes,
+  } = useFeeQuotes(values, isRouteSupported, originToken, destinationToken, !isReview);
 
-  const feeQuotes = offchainFeeQuotes ?? onchainFeeQuotes;
-  const isQuoteLoading = offchainUnavailable ? isOnchainQuoteLoading : isOffchainQuoteLoading;
-
-  // QuotedCalls pulls amount + tokenFeeQuote when the fee is denominated in
-  // the transferred token. Inflate the approval check so a user with allowance
-  // == amount doesn't revert on the token pull.
-  const sameTokenFeeAmount =
-    quotedCallsParams && feeQuotes?.tokenFeeQuote?.token.equals(originToken)
-      ? feeQuotes.tokenFeeQuote.amount
-      : 0n;
-  const approvalAmountWei = isNft
-    ? amountWei
-    : (BigInt(amountWei || '0') + sameTokenFeeAmount).toString();
-
-  // Approval check: uses quotedCalls address as spender when offchain quoting is active
   const { isLoading: isApproveLoading, isApproveRequired } = useIsApproveRequired(
     originToken,
-    approvalAmountWei,
+    amountWei,
     isReview,
-    quotedCallsParams,
   );
 
   const { prices } = useTokenPrices();
@@ -876,7 +826,7 @@ function ReviewDetails({
                 <div>
                   <h4>Transaction 1: Approve Transfer</h4>
                   <div className="ml-1.5 mt-1.5 space-y-1.5 border-l border-gray-300 pl-2 text-xs">
-                    <p>{`Spender: ${quotedCallsParams?.address ?? originToken?.addressOrDenom}`}</p>
+                    <p>{`Spender: ${originToken?.addressOrDenom}`}</p>
                     {originToken?.collateralAddressOrDenom && (
                       <p>{`Collateral Address: ${originToken.collateralAddressOrDenom}`}</p>
                     )}
