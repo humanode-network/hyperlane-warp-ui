@@ -72,5 +72,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: e2e-smoke-report-${{ github.run_attempt }}
-          path: playwright-report
+          # In CI the reporter writes a blob report; a failed test's page
+          # snapshot and its retries' traces are in test-results.
+          path: |
+            blob-report
+            test-results
           retention-days: 7
