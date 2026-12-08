@@ -1,0 +1,48 @@
+import { type Hex, type PublicClient, parseAbi, parseAbiItem } from 'viem';
+
+import { logger } from '../../utils/logger';
+
+// Declared here: the app does not depend on the contracts package.
+const mailboxAbi = parseAbi(['function processedAt(bytes32 messageId) view returns (uint48)']);
+const processIdEvent = parseAbiItem('event ProcessId(bytes32 indexed messageId)');
+
+/** A message's delivery, with the destination transaction when the chain's RPC gave it. */
+export interface MailboxDelivery {
+  txHash?: Hex;
+}
+
+/**
+ * Reads a message's delivery from the destination chain's Mailbox, with no indexer in between.
+ * `processedAt` is the block the Mailbox processed the message in, 0 until it has, and alone
+ * says that the message is delivered. The Mailbox's `ProcessId` log in that block names the
+ * transaction; an RPC that refuses the log query leaves the delivery without one. Returns null
+ * while the message is undelivered.
+ */
+export async function readMailboxDelivery(
+  client: Pick<PublicClient, 'readContract' | 'getLogs'>,
+  mailbox: Hex,
+  msgId: Hex,
+): Promise<MailboxDelivery | null> {
+  const processedAt = await client.readContract({
+    address: mailbox,
+    abi: mailboxAbi,
+    functionName: 'processedAt',
+    args: [msgId],
+  });
+  if (!processedAt) return null;
+  const block = BigInt(processedAt);
+  try {
+    const [log] = await client.getLogs({
+      address: mailbox,
+      event: processIdEvent,
+      args: { messageId: msgId },
+      fromBlock: block,
+      toBlock: block,
+    });
+    if (!log) throw new Error('The block has no such log');
+    return { txHash: log.transactionHash };
+  } catch (error) {
+    logger.warn(`No ProcessId log read for ${msgId} in block ${block}`, error);
+    return {};
+  }
+}

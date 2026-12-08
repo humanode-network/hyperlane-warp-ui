@@ -93,13 +93,14 @@ export function TransfersDetailsModal({
   const account = useAccountForChain(multiProvider, isChainKnown ? origin : undefined);
   const walletDetails = useWalletDetails()[account?.protocol || ProtocolType.Ethereum];
 
-  // Query delivery status from GraphQL when modal is open for sent transfers
+  // Query delivery status when modal is open for sent transfers
   const isSent = isTransferSent(transfer?.status);
   const isFailed = isTransferFailed(transfer?.status);
   const shouldTrackDelivery = isSent && !isFailed && !!msgId;
 
   const delivery = useMessageDeliveryStatus(
     shouldTrackDelivery ? msgId : undefined,
+    destination,
     isOpen,
     multiProvider,
   );
