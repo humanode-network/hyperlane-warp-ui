@@ -18,7 +18,7 @@ interface NavLinkItem {
 
 export const navLinks: NavLinkItem[] = [
   { title: 'X.com', url: links.twitter, icon: <XIcon width={19} height={17} /> },
-  { title: 'Hyperlane', url: links.home, icon: <WebSimpleIcon width={20} height={20} /> },
+  { title: 'Humanode', url: links.home, icon: <WebSimpleIcon width={20} height={20} /> },
   {
     title: 'Support',
     url: links.support,
