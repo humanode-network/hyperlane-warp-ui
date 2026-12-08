@@ -1,3 +1,4 @@
+import { config } from '../../consts/config';
 import { HyperlaneGradientLogo } from '../icons/HyperlaneGradientLogo';
 import { NavItem, navLinks } from './Nav';
 
@@ -8,6 +9,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4">
           <FooterLogo />
           <FooterNav />
+          <FooterLegal />
         </div>
       </div>
     </footer>
@@ -37,5 +39,32 @@ function FooterNav() {
         ))}
       </ul>
     </nav>
+  );
+}
+
+// The legal documents are hosted outside the app, at the URLs of its settings. Each is linked
+// only when its URL is set, and is https: the setting is the deployment's, and an href takes
+// whatever scheme it is given.
+const legalLinks = [
+  { title: 'Terms of Service', url: config.termsOfServiceUrl },
+  { title: 'Privacy Notice', url: config.privacyNoticeUrl },
+].filter((link): link is { title: string; url: string } => !!link.url?.startsWith('https://'));
+
+function FooterLegal() {
+  if (!legalLinks.length) return null;
+  return (
+    <div className="footer-legal flex gap-6 text-xs text-primary-500 dark:text-primary-50">
+      {legalLinks.map(({ title, url }) => (
+        <a
+          key={title}
+          className="underline-offset-2 hover:underline"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {title}
+        </a>
+      ))}
+    </div>
   );
 }

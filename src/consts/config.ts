@@ -39,6 +39,14 @@ const feeQuotingUrl =
 const relayApiUrl =
   (deployTimeSetting('NEXT_PUBLIC_RELAY_API_URL') ?? process.env.NEXT_PUBLIC_RELAY_API_URL) ||
   undefined;
+const termsOfServiceUrl =
+  (deployTimeSetting('NEXT_PUBLIC_TERMS_OF_SERVICE_URL') ??
+    process.env.NEXT_PUBLIC_TERMS_OF_SERVICE_URL) ||
+  undefined;
+const privacyNoticeUrl =
+  (deployTimeSetting('NEXT_PUBLIC_PRIVACY_NOTICE_URL') ??
+    process.env.NEXT_PUBLIC_PRIVACY_NOTICE_URL) ||
+  undefined;
 const aleoNetwork =
   (deployTimeSetting('NEXT_PUBLIC_ALEO_NETWORK') ?? process.env.NEXT_PUBLIC_ALEO_NETWORK) ===
   'testnet'
@@ -67,6 +75,8 @@ interface Config {
   featuredTokens: string[]; // List of featured tokens to prioritize in token picker (format: "chainName-symbol")
   feeQuotingUrl: string | undefined; // Offchain fee quoting service base URL
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
+  termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
+  privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set
 }
 
 export const config: Config = Object.freeze({
@@ -97,6 +107,8 @@ export const config: Config = Object.freeze({
   shouldDisableChains: false,
   rpcOverrides,
   feeQuotingUrl,
+  termsOfServiceUrl,
+  privacyNoticeUrl,
   featuredChains: ['humanode', 'base'],
   featuredTokens: [
     'base-USDC',
