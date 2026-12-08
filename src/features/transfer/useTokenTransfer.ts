@@ -258,9 +258,12 @@ async function executeTransfer({
           chainName: origin,
           activeChainName: activeChain.chainName,
         });
+        // The transfer's hash is kept before its receipt: a transfer marked failed while its
+        // transaction is pending (a reload, a timeout) is then read on chain by this hash
         updateTransferStatus(
           transferIndex,
           (transferStatus = txCategoryToStatuses[tx.category][1]),
+          tx.category === WarpTxCategory.Transfer ? { originTxHash: hash } : undefined,
         );
         txReceipt = await confirm();
         const description = toTitleCase(tx.category);

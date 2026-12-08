@@ -14,6 +14,7 @@ import { formatTransferHistoryTimestamp } from '../../utils/date';
 import { logger } from '../../utils/logger';
 import { useMultiProvider } from '../chains/hooks';
 import { getChainDisplayName } from '../chains/utils';
+import { recheckOriginTransactions } from '../messages/recheckOriginTransactions';
 import { recheckSentTransfers } from '../messages/recheckSentTransfers';
 import { MessageStatus } from '../messages/types';
 import {
@@ -150,11 +151,16 @@ export function SideBarMenu({
     setIsMenuOpen(isOpen);
   }, [isOpen]);
 
-  // While the sidebar is open, the sent transfers' deliveries are read from chain
+  // While the sidebar is open, the stored transfers are read from chain: the origin transactions
+  // of those whose outcome the app did not see, then the sent ones' deliveries
   useEffect(() => {
     if (!isOpen) return;
-    void recheckSentTransfers(multiProvider);
-    const timer = setInterval(() => void recheckSentTransfers(multiProvider), RECHECK_INTERVAL_MS);
+    const recheck = async () => {
+      await recheckOriginTransactions(multiProvider);
+      await recheckSentTransfers(multiProvider);
+    };
+    void recheck();
+    const timer = setInterval(() => void recheck(), RECHECK_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [isOpen, multiProvider]);
 
