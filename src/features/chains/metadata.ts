@@ -9,6 +9,7 @@ import {
 import { objFilter, objMap, promiseObjAll, tryParseJsonOrYaml } from '@humanode-hyperlane/utils';
 import { z } from 'zod';
 
+import { chainBlockExplorers } from '../../consts/chainBlockExplorers.ts';
 import { chains as ChainsTS } from '../../consts/chains.ts';
 import ChainsYaml from '../../consts/chains.yaml';
 import { config } from '../../consts/config.ts';
@@ -62,6 +63,10 @@ export async function assembleChainMetadata(
       async (chainName, metadata): Promise<ChainMetadata> => ({
         ...metadata,
         logoURI: `${links.imgPath}/chains/${chainName}/logo.svg`,
+        // The registry's own explorers win; the app's are for the chains it gives none
+        blockExplorers: metadata.blockExplorers?.length
+          ? metadata.blockExplorers
+          : chainBlockExplorers[chainName],
       }),
     ),
   );
