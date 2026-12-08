@@ -1,8 +1,6 @@
 import { WarpCoreFeeEstimate } from '@humanode-hyperlane/sdk';
 import { Modal, Skeleton, Tooltip } from '@humanode-hyperlane/widgets';
-import Link from 'next/link';
 
-import { links } from '../../consts/links';
 import { UsdLabel } from '../balances/UsdLabel';
 import { FeePrices } from '../balances/useFeePrices';
 
@@ -84,17 +82,6 @@ export function TransferFeeModal({
             )}
           </div>
         )}
-        <span className="mt-2">
-          Read more about{' '}
-          <Link
-            href={links.transferFees}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary-500 underline dark:text-primary-50"
-          >
-            transfer fees.
-          </Link>
-        </span>
       </div>
     </Modal>
   );
