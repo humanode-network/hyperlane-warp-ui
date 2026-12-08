@@ -55,7 +55,6 @@ const nextConfig = {
         'ALEO_NETWORK',
         'CHAIN_WALLET_WHITELISTS',
         'EXPLORER_API_URL',
-        'FEE_QUOTING_URL',
         'GITHUB_PROXY',
         'PRIVACY_NOTICE_URL',
         'REGISTRY_BRANCH',

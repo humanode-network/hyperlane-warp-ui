@@ -33,9 +33,6 @@ const rpcOverrides =
 const explorerApiUrl =
   (deployTimeSetting('EXPLORER_API_URL') ?? process.env.EXPLORER_API_URL) ||
   undefined;
-const feeQuotingUrl =
-  (deployTimeSetting('FEE_QUOTING_URL') ?? process.env.FEE_QUOTING_URL) ||
-  undefined;
 const relayApiUrl =
   (deployTimeSetting('RELAY_API_URL') ?? process.env.RELAY_API_URL) ||
   undefined;
@@ -73,7 +70,7 @@ interface Config {
   rpcOverrides: string; // JSON string containing a map of chain names to an object with an URL for RPC overrides (For an example check the .env.example file)
   featuredChains: string[]; // Chains to pin at the top of the default chain picker sort
   featuredTokens: string[]; // List of featured tokens to prioritize in token picker (format: "chainName-symbol")
-  feeQuotingUrl: string | undefined; // Offchain fee quoting service base URL
+  feeQuotingUrl: string | undefined; // Offchain fee quoting service base URL. Never set: the quotes came through the app server's /api/quote route, which a static export has not
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
   termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
   privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set
@@ -106,7 +103,7 @@ export const config: Config = Object.freeze({
   ],
   shouldDisableChains: false,
   rpcOverrides,
-  feeQuotingUrl,
+  feeQuotingUrl: undefined,
   termsOfServiceUrl,
   privacyNoticeUrl,
   featuredChains: ['humanode', 'base'],

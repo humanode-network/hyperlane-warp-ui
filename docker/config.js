@@ -5,7 +5,6 @@ window.__APP_CONFIG__ = {
   ALEO_NETWORK: '{{ env "ALEO_NETWORK" | js }}',
   CHAIN_WALLET_WHITELISTS: '{{ env "CHAIN_WALLET_WHITELISTS" | js }}',
   EXPLORER_API_URL: '{{ env "EXPLORER_API_URL" | js }}',
-  FEE_QUOTING_URL: '{{ env "FEE_QUOTING_URL" | js }}',
   GITHUB_PROXY: '{{ env "GITHUB_PROXY" | js }}',
   PRIVACY_NOTICE_URL: '{{ env "PRIVACY_NOTICE_URL" | js }}',
   REGISTRY_BRANCH: '{{ env "REGISTRY_BRANCH" | js }}',
