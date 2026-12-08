@@ -3,7 +3,6 @@ import { Modal } from '@humanode-hyperlane/widgets';
 import { useCallback, useState } from 'react';
 
 import { ModalHeader } from '../../components/layout/ModalHeader';
-import { trackChainSelectionEvent } from '../analytics/utils';
 import { ChainFilterPanel } from '../chains/ChainFilterPanel';
 import { ChainInfo } from '../chains/hooks';
 import { TokenListPanel } from './TokenListPanel';
@@ -55,7 +54,6 @@ export function UnifiedTokenChainModal({
 
   const handleSelectChain = (chain: ChainInfo | null) => {
     if (selectedChain?.name === chain?.name) return;
-    trackChainSelectionEvent(selectionMode, chain, selectedChain);
     setSelectedChain(chain);
   };
 

@@ -18,8 +18,6 @@ import { toast } from 'react-toastify';
 
 import { toastTxSuccess } from '../../components/toast/TxSuccessToast';
 import { logger } from '../../utils/logger';
-import { EVENT_NAME } from '../analytics/types';
-import { trackEvent } from '../analytics/utils';
 import { useMultiProvider } from '../chains/hooks';
 import { getChainDisplayName } from '../chains/utils';
 import { AppState, useStore } from '../store';
@@ -310,19 +308,6 @@ async function executeTransfer({
 
     if (originTxHash && !isSameChainCcr)
       submitToRelayApi(origin, originTxHash, originProtocol, txReceipt);
-
-    // track event after tx submission
-    const originChainId = warpCore.multiProvider.getChainId(origin);
-    const destinationChainId = warpCore.multiProvider.getChainId(destination);
-    trackEvent(EVENT_NAME.TRANSACTION_SUBMITTED, {
-      amount,
-      recipient,
-      chains: `${origin}|${originChainId}|${destination}|${destinationChainId}`,
-      tokenAddress: originToken.addressOrDenom,
-      tokenSymbol: originToken.symbol,
-      walletAddress: sender,
-      transactionHash: originTxHash || '',
-    });
   } catch (error: any) {
     logger.error(`Error at stage ${transferStatus}`, error);
     const errorDetails = error.message || error.toString();

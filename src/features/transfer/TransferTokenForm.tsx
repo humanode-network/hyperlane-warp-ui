@@ -32,7 +32,6 @@ import { defaultMultiCollateralRoutes } from '../../consts/defaultMultiCollatera
 import { Color } from '../../styles/Color';
 import { logger } from '../../utils/logger';
 import { updateQueryParams } from '../../utils/queryParams';
-import { trackTransactionFailedEvent } from '../analytics/utils';
 import {
   getDestinationNativeBalance,
   useDestinationBalance,
@@ -112,8 +111,6 @@ export function TransferTokenForm() {
       accounts,
       routerAddressesByChainMap,
     );
-
-    trackTransactionFailedEvent(result, warpCore, values, accounts, overrideToken);
 
     // Unless this is done, the review and the transfer would contain
     // the selected token rather than collateral with highest balance

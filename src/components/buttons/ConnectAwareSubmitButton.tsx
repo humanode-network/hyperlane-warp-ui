@@ -7,8 +7,6 @@ import {
 import { useFormikContext } from 'formik';
 import { useCallback } from 'react';
 
-import { EVENT_NAME } from '../../features/analytics/types';
-import { trackEvent } from '../../features/analytics/utils';
 import { useChainProtocol, useMultiProvider } from '../../features/chains/hooks';
 import { SolidButton } from './SolidButton';
 
@@ -48,7 +46,6 @@ export function ConnectAwareSubmitButton<FormValues = any>({
   const onClick = () => {
     if (isAccountReady) return undefined;
 
-    trackEvent(EVENT_NAME.WALLET_CONNECTION_INITIATED, { protocol });
     connectFn();
   };
 
