@@ -14,8 +14,8 @@
   "types": "dist/src/index.d.ts",
   "scripts": {
     "clean": "rm -rf dist cache .next",
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/copy-registry-logos.mjs && next dev",
+    "build": "node scripts/copy-registry-logos.mjs && next build",
     "check:bundle": "node scripts/check-bundle-size.mjs",
     "typecheck": "tsc",
     "lint": "oxlint ./src",

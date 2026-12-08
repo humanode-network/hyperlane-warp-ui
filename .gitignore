@@ -12,6 +12,10 @@ coverage.json
 /.next/
 /out/
 
+# the registry package's logos, copied by scripts/copy-registry-logos.mjs
+/public/chains/
+/public/deployments/
+
 # production
 /src/context/*.json
 /artifacts
