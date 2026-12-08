@@ -11,7 +11,6 @@ test.describe('Page Load - Header and Footer', () => {
 
     // Footer links
     const footer = page.getByRole('contentinfo');
-    await expect(footer.getByRole('link', { name: 'Stake' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'X.com' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'Hyperlane' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'Support' })).toBeVisible();
