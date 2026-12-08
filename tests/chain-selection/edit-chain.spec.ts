@@ -16,12 +16,12 @@ test.describe('Chain Selection - Edit Chain', () => {
     // Button should now say "Exit edit mode"
     await expect(page.getByRole('button', { name: 'Exit edit mode' })).toBeVisible();
 
-    // Click on Ethereum chain in edit mode
-    await page.getByRole('button', { name: 'ethereum Ethereum', exact: true }).click();
+    // Click on Humanode chain in edit mode
+    await page.getByRole('button', { name: 'humanode Humanode', exact: true }).click();
 
     // Chain edit modal should open
-    await expect(page.getByText('Edit Ethereum')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Ethereum Metadata' })).toBeVisible();
+    await expect(page.getByText('Edit Humanode')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Humanode Metadata' })).toBeVisible();
 
     // Should show chain details
     await expect(page.getByRole('heading', { name: 'Connections' })).toBeVisible();
@@ -45,16 +45,16 @@ test.describe('Chain Selection - Edit Chain', () => {
 
     await getOriginTokenButton(page).click();
     await page.getByRole('button', { name: 'Edit chain metadata' }).click();
-    await page.getByRole('button', { name: 'ethereum Ethereum', exact: true }).click();
+    await page.getByRole('button', { name: 'humanode Humanode', exact: true }).click();
 
     // Verify modal is open
-    await expect(page.getByText('Edit Ethereum')).toBeVisible();
+    await expect(page.getByText('Edit Humanode')).toBeVisible();
 
     // Click Back
     await page.getByRole('button', { name: 'Back' }).click();
 
     // Modal should close, back to token selector
-    await expect(page.getByText('Edit Ethereum')).not.toBeVisible();
+    await expect(page.getByText('Edit Humanode')).not.toBeVisible();
     await expect(page.getByText('Select Token')).toBeVisible();
   });
 

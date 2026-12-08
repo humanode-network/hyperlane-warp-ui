@@ -27,17 +27,19 @@ test.describe('Chain Selection - Sort Chains', () => {
 
     await getOriginTokenButton(page).click();
 
-    // Get first chain in default (Featured asc) sort
-    const chainButtons = page.locator('button[class*="border-l-2"]');
-    const firstChainDefault = await chainButtons.nth(1).textContent();
+    const chainRows = page.locator('.token-picker-chain-row[data-chain]');
+    await expect(chainRows.first()).toBeVisible();
 
     // Switch to Chain Id sort
     await page.getByRole('button', { name: 'Sort: Featured (asc)' }).click();
     await page.getByRole('button', { name: 'Chain Id', exact: true }).click();
 
-    // First chain should be different after sorting by Chain Id
-    const firstChainById = await chainButtons.nth(1).textContent();
-    expect(firstChainById).not.toBe(firstChainDefault);
+    // The chains are in the order of their chain ids
+    await expect(chainRows).toHaveCount(4);
+    await expect(chainRows.nth(0)).toHaveAttribute('data-chain', 'humanode');
+    await expect(chainRows.nth(1)).toHaveAttribute('data-chain', 'base');
+    await expect(chainRows.nth(2)).toHaveAttribute('data-chain', 'humanodetestnet5');
+    await expect(chainRows.nth(3)).toHaveAttribute('data-chain', 'basesepolia');
   });
 
   test('should toggle sort order', async ({ page }) => {
@@ -46,20 +48,20 @@ test.describe('Chain Selection - Sort Chains', () => {
 
     await getOriginTokenButton(page).click();
 
-    const chainButtons = page.locator('button[class*="border-l-2"]');
+    const chainRows = page.locator('.token-picker-chain-row[data-chain]');
 
     // Switch from default Featured sort to Name asc.
     await page.getByRole('button', { name: 'Sort: Featured (asc)' }).click();
     await page.getByRole('button', { name: 'Name', exact: true }).click();
 
-    // Name asc first chain should start with 'A' or 'B'.
-    await expect(chainButtons.nth(1)).toContainText(/^[A-B]/);
+    // Name asc: Base is the first chain.
+    await expect(chainRows.first()).toHaveAttribute('data-chain', 'base');
 
     // Open sort and toggle order to desc
     await page.getByRole('button', { name: 'Sort: Name (asc)' }).click();
     await page.getByRole('button', { name: 'Toggle sort order' }).click();
 
-    // First chain should now start with Z
-    await expect(chainButtons.nth(1)).toContainText(/^[Z]/);
+    // Name desc: Humanode Testnet 5 is the first chain.
+    await expect(chainRows.first()).toHaveAttribute('data-chain', 'humanodetestnet5');
   });
 });

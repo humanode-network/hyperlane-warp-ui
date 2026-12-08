@@ -10,13 +10,15 @@ test.describe('Token Selection - Select Destination Token', () => {
     await getDestinationTokenButton(page).click();
     await expect(page.getByText('Select Token')).toBeVisible();
 
-    // Click on USDC Arbitrum token
-    await page.getByRole('button', { name: 'arbitrum USDC Arbitrum USD Coin' }).first().click();
+    // Click on the HMND token on Humanode
+    await page.getByRole('button', { name: /humanode HMND Humanode/ }).first().click();
 
     // Modal should close
     await expect(page.getByText('Select Token')).not.toBeVisible();
 
-    // Destination token should now show USDC on Arbitrum
-    await expect(page.getByRole('button', { name: /USDC Arbitrum/i })).toBeVisible();
+    // Destination token should now show HMND on Humanode
+    const destButton = getDestinationTokenButton(page);
+    await expect(destButton).toHaveAttribute('data-chain', 'humanode');
+    await expect(destButton).toHaveText(/HMNDHumanode$/);
   });
 });

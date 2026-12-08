@@ -11,9 +11,10 @@ test.describe('Token Selection - Search Tokens', () => {
     await expect(page.getByText('Select Token')).toBeVisible();
 
     // Type in token search
-    await page.getByPlaceholder('Search Name, Symbol, or Contract Address').fill('ETH');
+    await page.getByPlaceholder('Search Name, Symbol, or Contract Address').fill('HMND');
 
-    // Should show ETH tokens in the list
-    await expect(page.getByText('ETH').first()).toBeVisible();
+    // Should show HMND tokens in the list, and none of the others
+    await expect(page.locator('.token-picker-symbol', { hasText: 'HMND' }).first()).toBeVisible();
+    await expect(page.locator('.token-picker-symbol', { hasText: 'UNI-V2' })).toHaveCount(0);
   });
 });

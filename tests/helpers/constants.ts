@@ -4,7 +4,7 @@ import { warpRouteWhitelist } from '../../src/consts/warpRouteWhitelist';
 // Prefers whitelist entries on prod branches; falls back to registry routes on main.
 export function resolveTestRoutes(): { primary: string; secondary: string; skip: boolean } {
   if (warpRouteWhitelist === null) {
-    return { primary: 'USDC/aleo', secondary: 'ETH/aleo', skip: false };
+    return { primary: 'USDC/base-humanode', secondary: 'HMND/base-humanode', skip: false };
   }
   if (warpRouteWhitelist.length === 0) {
     return { primary: '', secondary: '', skip: true };

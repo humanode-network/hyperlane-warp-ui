@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { BASE_CHAIN_ID, CHAIN_URL_MAP, USDC_BASE } from '../helpers/chains';
 import { MOCK_EVM_ADDRESS } from '../helpers/constants';
 import { installEvmRpcMock } from '../helpers/evmRpc';
 import { enterAmount } from '../helpers/formFlow';
 import { openE2EApp } from '../helpers/page-setup';
 
-const USDC_ETHEREUM = '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
 
 // transferRemote overloads on Hyperlane TokenRouter / HypERC20.
 const TRANSFER_REMOTE_SELECTORS = [
@@ -15,30 +15,21 @@ const TRANSFER_REMOTE_SELECTORS = [
 test.describe('EVM tx payload capture', () => {
   // Full review + send flow needs extra time for fee resolution and tx confirmation.
   test.setTimeout(180_000);
-  test('default Ethereum→Base USDC Send emits an on-chain tx with correct chain + selector', async ({
+  test('default Base→Humanode USDC Send emits an on-chain tx with correct chain + selector', async ({
     page,
   }) => {
     const { txs } = await installEvmRpcMock(page, {
-      chainUrlMap: [
-        { chainId: 8453, urlMatch: /base\.drpc|base\.org|base-mainnet|base\.publicnode|base\.llamarpc|basescan|base\.blockpi|base\.meowrpc/i },
-        { chainId: 1, urlMatch: /ethereum\.|eth\.drpc|eth-mainnet|llamarpc|cloudflare-eth|ankr.*eth|eth\.publicnode/i },
-      ],
+      chainUrlMap: CHAIN_URL_MAP,
       erc20: {
-        [`1:${USDC_ETHEREUM}`]: {
+        [`${BASE_CHAIN_ID}:${USDC_BASE}`]: {
           decimals: 6,
           balances: { [MOCK_EVM_ADDRESS.toLowerCase()]: '0x3b9aca00' }, // 1000 USDC
         },
-        [`8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913`]: {
-          decimals: 6,
-          defaultBalance: '0xffffffffffff', // plenty of collateral
-        },
       },
-      // HypCollateral.wrappedToken() — returns the underlying USDC mint so
-      // the adapter's getBalance goes through our USDC fixture.
-      wrappedTokenByChainId: {
-        1: USDC_ETHEREUM,
-        8453: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',
-      },
+      // HypCollateral.wrappedToken() — returns the underlying USDC so the
+      // adapter's getBalance goes through our USDC fixture. The Humanode side
+      // is synthetic: it mints, and holds no collateral to seed.
+      wrappedTokenByChainId: { [BASE_CHAIN_ID]: USDC_BASE },
     });
 
     await openE2EApp(page);
@@ -63,7 +54,7 @@ test.describe('EVM tx payload capture', () => {
       .toBeGreaterThan(0);
 
     const captured = txs[txs.length - 1];
-    expect(captured.chainId).toBe(1);
+    expect(captured.chainId).toBe(BASE_CHAIN_ID);
     expect(captured.to).toMatch(/^0x[0-9a-fA-F]{40}$/);
     expect(captured.data).toBeDefined();
     const selector = captured.data!.slice(0, 10).toLowerCase();

@@ -1,24 +1,25 @@
 import { expect, test } from '@playwright/test';
+import {
+  BASE_SEPOLIA_CHAIN_ID,
+  CHAIN_URL_MAP,
+  USDC_ROUTER_HUMANODE_TESTNET5,
+} from '../helpers/chains';
 import { MOCK_EVM_ADDRESS } from '../helpers/constants';
 import { installEvmRpcMock, ROUTER_COLLATERAL_SEED } from '../helpers/evmRpc';
-import { enterAmount, selectOriginToken } from '../helpers/formFlow';
+import { enterAmount } from '../helpers/formFlow';
 import { openE2EApp } from '../helpers/page-setup';
 
-const USDC_ARBITRUM = '0xaf88d065e77c8cc2239327c5edb3a432268e5831';
+const USDC_BASE_SEPOLIA = '0x036cbd53842c5426634e7929541ec2318f3dcf7e';
 
 test.describe('EVM same-symbol dedup', () => {
-  test('selecting Arbitrum USDC resolves the Arbitrum-scoped route (not Ethereum)', async ({
+  test('selecting Base Sepolia USDC resolves the testnet route (not the mainnet one)', async ({
     page,
   }) => {
     await installEvmRpcMock(page, {
-      chainUrlMap: [
-        { chainId: 1, urlMatch: /ethereum\.|eth\.drpc|eth-mainnet/i },
-        { chainId: 8453, urlMatch: /base\.drpc|base\.org|base-mainnet/i },
-        { chainId: 42161, urlMatch: /arb1\.arbitrum|arbitrum\.rpc|arbitrum-mainnet/i },
-      ],
+      chainUrlMap: CHAIN_URL_MAP,
       erc20: {
         '*': { decimals: 6, defaultBalance: ROUTER_COLLATERAL_SEED },
-        [`42161:${USDC_ARBITRUM}`]: {
+        [`${BASE_SEPOLIA_CHAIN_ID}:${USDC_BASE_SEPOLIA}`]: {
           decimals: 6,
           // Fixture lookup is first-match-wins, not a field merge (see
           // handleEthCall: erc20[key] ?? erc20[to] ?? erc20['*']) — once this
@@ -28,16 +29,33 @@ test.describe('EVM same-symbol dedup', () => {
           balances: { [MOCK_EVM_ADDRESS.toLowerCase()]: '0x3b9aca00' }, // 1000 USDC
         },
       },
+      wrappedTokenByChainId: { [BASE_SEPOLIA_CHAIN_ID]: USDC_BASE_SEPOLIA },
     });
 
     await openE2EApp(page);
     await expect(page.getByText('0xe2e...e2ee').first()).toBeVisible({ timeout: 15_000 });
 
-    await selectOriginToken(page, /arbitrum USDC/i);
-    // The origin token field's accessible label includes the chain — must be
-    // Arbitrum, not Ethereum.
-    await expect(page.getByTestId('token-select-origin')).toContainText(/Arbitrum/i);
-    await expect(page.getByTestId('token-select-origin')).not.toContainText(/Ethereum/i);
+    // The default origin is USDC on Base: the same symbol on another chain.
+    // The picker lists the featured tokens and those with a route to the
+    // other side; a search lists the rest, the testnets' among them.
+    await page.getByTestId('token-select-origin').dispatchEvent('click');
+    await page.getByText('Select Token').waitFor({ state: 'visible', timeout: 30_000 });
+    await page.getByLabel('Search tokens').fill('USDC');
+    await page
+      .getByRole('button', { name: /basesepolia USDC Base Sepolia/ })
+      .first()
+      .dispatchEvent('click', undefined, { timeout: 30_000 });
+    await page.getByText('Select Token').waitFor({ state: 'hidden', timeout: 30_000 });
+    // The origin token field shows the chain — must be Base Sepolia, and the
+    // destination must have followed it to the testnet route's other side.
+    await expect(page.getByTestId('token-select-origin')).toHaveAttribute(
+      'data-chain',
+      'basesepolia',
+    );
+    await expect(page.getByTestId('token-select-destination')).toHaveAttribute(
+      'data-chain',
+      'humanodetestnet5',
+    );
 
     await enterAmount(page, '1');
     await page.getByRole('button', { name: /^Continue$/ }).click();
@@ -52,17 +70,17 @@ test.describe('EVM same-symbol dedup', () => {
 
     // Then wait for fee quotes to settle — the panel renders a spinner while
     // isLoading=true, and the Remote Token row only mounts afterwards. Without
-    // this, the 0x assertion below relies on Playwright's default 5s timeout
-    // which is tight on slow CI runners.
+    // this, the address assertion below relies on Playwright's default 5s
+    // timeout which is tight on slow CI runners.
     const reviewPanel = page.locator('.transfer-review-panel').first();
     await expect(reviewPanel).toContainText(/Remote Token/i, { timeout: 30_000 });
 
     // Review panel populating with the Transfer Remote section proves the
-    // route resolved against the Arbitrum-scoped USDC (a failed dedup would
-    // surface a validation error or a different remote token address here).
+    // route resolved against the Base Sepolia USDC (a failed dedup would
+    // surface a validation error or the mainnet route's remote token here).
     await expect(reviewPanel).toContainText(/Transfer Remote/i);
     await expect(reviewPanel).toContainText(/1 USDC/);
-    // Remote token must render as a 0x-address (non-empty, not a fallback string).
-    await expect(reviewPanel).toContainText(/0x[0-9a-fA-F]{40}/);
+    // Remote token must be the testnet route's contract on Humanode Testnet 5.
+    await expect(reviewPanel).toContainText(new RegExp(USDC_ROUTER_HUMANODE_TESTNET5, 'i'));
   });
 });

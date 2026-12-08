@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { getOriginTokenButton } from '../helpers/locators';
+import { getDestinationTokenButton, getOriginTokenButton } from '../helpers/locators';
 
 test.describe('Token Selection - Select Origin Token', () => {
   test('should select a different origin token', async ({ page }) => {
@@ -10,13 +10,21 @@ test.describe('Token Selection - Select Origin Token', () => {
     await getOriginTokenButton(page).click();
     await expect(page.getByText('Select Token')).toBeVisible();
 
-    // Click on USDC Arbitrum token
-    await page.getByRole('button', { name: 'arbitrum USDC Arbitrum USD Coin' }).first().click();
+    // Click on the HMND token on Humanode
+    await page.getByRole('button', { name: /humanode HMND Humanode/ }).first().click();
 
     // Modal should close
     await expect(page.getByText('Select Token')).not.toBeVisible();
 
-    // Origin token should now show USDC on Arbitrum
-    await expect(page.getByRole('button', { name: /USDC Arbitrum/i })).toBeVisible();
+    // Origin token should now show HMND on Humanode
+    const originButton = getOriginTokenButton(page);
+    await expect(originButton).toHaveAttribute('data-chain', 'humanode');
+    await expect(originButton).toHaveText(/HMNDHumanode$/);
+
+    // The default destination has no route from it: the destination follows
+    // to the token the new origin does have a route to, HMND on Base.
+    const destButton = getDestinationTokenButton(page);
+    await expect(destButton).toHaveAttribute('data-chain', 'base');
+    await expect(destButton).toHaveText(/HMNDBase$/);
   });
 });

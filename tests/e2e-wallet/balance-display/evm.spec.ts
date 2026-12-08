@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CHAIN_URL_MAP } from '../helpers/chains';
 import { MOCK_EVM_ADDRESS } from '../helpers/constants';
 import { installEvmRpcMock } from '../helpers/evmRpc';
 import { selectOriginToken } from '../helpers/formFlow';
@@ -7,14 +8,10 @@ import { openE2EApp } from '../helpers/page-setup';
 test.describe('EVM balance display', () => {
   test('renders mocked ERC20 balance in transfer form', async ({ page }) => {
     await installEvmRpcMock(page, {
-      chainUrlMap: [
-        { chainId: 1, urlMatch: /ethereum\.|eth\.drpc|eth-mainnet|cloudflare-eth/i },
-        { chainId: 8453, urlMatch: /base\.drpc|base\.org|base-mainnet/i },
-      ],
+      chainUrlMap: CHAIN_URL_MAP,
       erc20: {
-        // Use a wildcard fallback here because current main can surface
-        // different Ethereum USDC route-token contracts while still routing to
-        // the same origin-chain UI slot we care about.
+        // A wildcard: whichever contract the origin token's balance is read
+        // from, the route's or the collateral's, answers with this balance.
         '*': {
           decimals: 6,
           // 1234.567890 USDC = 1_234_567_890 raw (6 decimals) → 0x499602d2
@@ -26,7 +23,7 @@ test.describe('EVM balance display', () => {
     });
 
     await openE2EApp(page);
-    await selectOriginToken(page, /ethereum USDC/i);
+    await selectOriginToken(page, /humanode USDC Humanode/);
 
     // The .transfer-balance element should eventually show the mocked balance.
     const balance = page.locator('.transfer-balance').first();

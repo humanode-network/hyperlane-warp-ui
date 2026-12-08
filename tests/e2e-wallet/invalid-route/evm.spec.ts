@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CHAIN_URL_MAP } from '../helpers/chains';
 import { installEvmRpcMock } from '../helpers/evmRpc';
 import { getCapturedEvmTxs } from '../helpers/captured';
 import { openE2EApp } from '../helpers/page-setup';
@@ -6,10 +7,7 @@ import { openE2EApp } from '../helpers/page-setup';
 test.describe('EVM invalid route / amount', () => {
   test('submit is blocked when amount is 0 (no tx captured)', async ({ page }) => {
     const { txs } = await installEvmRpcMock(page, {
-      chainUrlMap: [
-        { chainId: 1, urlMatch: /ethereum\.|eth\.drpc/i },
-        { chainId: 8453, urlMatch: /base\.drpc|base\.org/i },
-      ],
+      chainUrlMap: CHAIN_URL_MAP,
     });
     await openE2EApp(page);
 
