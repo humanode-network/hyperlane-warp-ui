@@ -43,9 +43,31 @@ const nextConfig = {
     },
   },
 
+  // The build-time values of the app's settings, for `pnpm dev` with a .env and for builds
+  // given some in their environment; a deployment sets them at deploy time instead
+  // (src/consts/deployTimeSettings.ts). They are listed here because Next puts into the
+  // browser's code only the variables named NEXT_PUBLIC_*, which these are not, and those
+  // of this map.
   env: {
-    NEXT_PUBLIC_VERSION: version,
-    NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN || '',
+    APP_VERSION: version,
+    ...Object.fromEntries(
+      [
+        'ALEO_NETWORK',
+        'CHAIN_WALLET_WHITELISTS',
+        'EXPLORER_API_URL',
+        'FEE_QUOTING_URL',
+        'GITHUB_PROXY',
+        'PRIVACY_NOTICE_URL',
+        'REGISTRY_BRANCH',
+        'REGISTRY_URL',
+        'RELAY_API_URL',
+        'RPC_OVERRIDES',
+        'SENTRY_DSN',
+        'TERMS_OF_SERVICE_URL',
+        'TRANSFER_BLACKLIST',
+        'WALLET_CONNECT_ID',
+      ].map((name) => [name, process.env[name] || '']),
+    ),
   },
 
   reactStrictMode: true,

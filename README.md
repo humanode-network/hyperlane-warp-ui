@@ -40,7 +40,7 @@ You can add `.env.local` file next to `.env.example` where you set `projectId` c
 # Start the Next dev server
 pnpm run dev
 # Or with a custom projectId
-NEXT_PUBLIC_WALLET_CONNECT_ID=<projectId> pnpm run dev
+WALLET_CONNECT_ID=<projectId> pnpm run dev
 ```
 
 ### Test
@@ -173,10 +173,10 @@ Content-Security-Policy: frame-src https://your-warp-ui-domain.com;
 
 For sites where you can't modify CSP headers (e.g., WordPress, Shopify), check if the platform has an iframe allowlist setting, or use a reverse proxy to serve the embed from your own domain.
 
-If you self-host the Warp UI and want to restrict which sites can embed it, set the `NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS` environment variable:
+If you self-host the Warp UI and want to restrict which sites can embed it, set the `EMBED_ALLOWED_ORIGINS` environment variable:
 
 ```text
-NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS=https://app-a.com https://app-b.com
+EMBED_ALLOWED_ORIGINS=https://app-a.com https://app-b.com
 ```
 
 If not set, any site can embed the widget (default: `*`).

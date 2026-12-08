@@ -64,9 +64,9 @@ pnpm clean            # Remove build artifacts (dist, cache, .next)
 ### Configuration
 
 Environment variables (see `.env.example`):
-- `NEXT_PUBLIC_WALLET_CONNECT_ID` - **Required** for wallet connections
-- `NEXT_PUBLIC_REGISTRY_URL` - **Optional** custom Hyperlane registry URL
-- `NEXT_PUBLIC_RPC_OVERRIDES` - **Optional** JSON map of chain RPC overrides
+- `WALLET_CONNECT_ID` - **Required** for wallet connections
+- `REGISTRY_URL` - **Optional** custom Hyperlane registry URL
+- `RPC_OVERRIDES` - **Optional** JSON map of chain RPC overrides
 
 ## Customization
 

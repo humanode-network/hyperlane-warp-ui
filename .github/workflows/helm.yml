@@ -63,7 +63,7 @@ jobs:
       - name: Check the deploy-time settings against docker/config.js
         run: |
           set -euo pipefail
-          in_image=$(grep -o '^  NEXT_PUBLIC_[A-Z_]*' docker/config.js | tr -d ' ' | sort)
+          in_image=$(grep -o '^  [A-Z_]*' docker/config.js | tr -d ' ' | sort)
           in_chart=$(sed -n '/define "warpUi.deployTimeSettingNames"/{n;p}' "${CHART}/templates/_helpers.tpl" | tr ' ' '\n' | sort)
           diff <(echo "${in_image}") <(echo "${in_chart}") || { echo "the chart's deploy-time settings differ from docker/config.js"; exit 1; }
 

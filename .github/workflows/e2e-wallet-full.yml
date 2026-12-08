@@ -75,7 +75,7 @@ jobs:
       - name: Run E2E wallet tests
         run: pnpm exec playwright test tests/e2e-wallet --project=${{ matrix.browser }}
         env:
-          NEXT_PUBLIC_WALLET_CONNECT_ID: ${{ secrets.NEXT_PUBLIC_WALLET_CONNECT_ID }}
+          WALLET_CONNECT_ID: ${{ secrets.WALLET_CONNECT_ID }}
 
       - name: Upload report
         if: ${{ !cancelled() }}

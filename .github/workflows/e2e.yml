@@ -46,7 +46,7 @@ jobs:
         if: steps.build-cache.outputs.cache-hit != 'true'
         run: pnpm run build
         env:
-          NEXT_PUBLIC_WALLET_CONNECT_ID: ${{ secrets.NEXT_PUBLIC_WALLET_CONNECT_ID }}
+          WALLET_CONNECT_ID: ${{ secrets.WALLET_CONNECT_ID }}
 
   e2e:
     timeout-minutes: 20

@@ -5,50 +5,50 @@ import { ADDRESS_BLACKLIST } from './blacklist';
 import { deployTimeSetting } from './deployTimeSettings';
 
 const isDevMode = process.env.NODE_ENV === 'development';
-const version = process.env.NEXT_PUBLIC_VERSION || '2.0.0';
+const version = process.env.APP_VERSION || '2.0.0';
 const registryUrl =
-  (deployTimeSetting('NEXT_PUBLIC_REGISTRY_URL') ?? process.env.NEXT_PUBLIC_REGISTRY_URL) ||
+  (deployTimeSetting('REGISTRY_URL') ?? process.env.REGISTRY_URL) ||
   undefined;
 const registryBranch =
-  (deployTimeSetting('NEXT_PUBLIC_REGISTRY_BRANCH') ?? process.env.NEXT_PUBLIC_REGISTRY_BRANCH) ||
+  (deployTimeSetting('REGISTRY_BRANCH') ?? process.env.REGISTRY_BRANCH) ||
   undefined;
 const registryProxyUrl =
-  (deployTimeSetting('NEXT_PUBLIC_GITHUB_PROXY') ?? process.env.NEXT_PUBLIC_GITHUB_PROXY) ||
+  (deployTimeSetting('GITHUB_PROXY') ?? process.env.GITHUB_PROXY) ||
   undefined;
 const walletConnectProjectId =
-  (deployTimeSetting('NEXT_PUBLIC_WALLET_CONNECT_ID') ??
-    process.env.NEXT_PUBLIC_WALLET_CONNECT_ID) ||
+  (deployTimeSetting('WALLET_CONNECT_ID') ??
+    process.env.WALLET_CONNECT_ID) ||
   '';
 const transferBlacklist =
-  (deployTimeSetting('NEXT_PUBLIC_TRANSFER_BLACKLIST') ??
-    process.env.NEXT_PUBLIC_TRANSFER_BLACKLIST) ||
+  (deployTimeSetting('TRANSFER_BLACKLIST') ??
+    process.env.TRANSFER_BLACKLIST) ||
   '';
 const chainWalletWhitelists = JSON.parse(
-  (deployTimeSetting('NEXT_PUBLIC_CHAIN_WALLET_WHITELISTS') ??
-    process.env.NEXT_PUBLIC_CHAIN_WALLET_WHITELISTS) ||
+  (deployTimeSetting('CHAIN_WALLET_WHITELISTS') ??
+    process.env.CHAIN_WALLET_WHITELISTS) ||
     '{}',
 );
 const rpcOverrides =
-  (deployTimeSetting('NEXT_PUBLIC_RPC_OVERRIDES') ?? process.env.NEXT_PUBLIC_RPC_OVERRIDES) || '';
+  (deployTimeSetting('RPC_OVERRIDES') ?? process.env.RPC_OVERRIDES) || '';
 const explorerApiUrl =
-  (deployTimeSetting('NEXT_PUBLIC_EXPLORER_API_URL') ?? process.env.NEXT_PUBLIC_EXPLORER_API_URL) ||
+  (deployTimeSetting('EXPLORER_API_URL') ?? process.env.EXPLORER_API_URL) ||
   undefined;
 const feeQuotingUrl =
-  (deployTimeSetting('NEXT_PUBLIC_FEE_QUOTING_URL') ?? process.env.NEXT_PUBLIC_FEE_QUOTING_URL) ||
+  (deployTimeSetting('FEE_QUOTING_URL') ?? process.env.FEE_QUOTING_URL) ||
   undefined;
 const relayApiUrl =
-  (deployTimeSetting('NEXT_PUBLIC_RELAY_API_URL') ?? process.env.NEXT_PUBLIC_RELAY_API_URL) ||
+  (deployTimeSetting('RELAY_API_URL') ?? process.env.RELAY_API_URL) ||
   undefined;
 const termsOfServiceUrl =
-  (deployTimeSetting('NEXT_PUBLIC_TERMS_OF_SERVICE_URL') ??
-    process.env.NEXT_PUBLIC_TERMS_OF_SERVICE_URL) ||
+  (deployTimeSetting('TERMS_OF_SERVICE_URL') ??
+    process.env.TERMS_OF_SERVICE_URL) ||
   undefined;
 const privacyNoticeUrl =
-  (deployTimeSetting('NEXT_PUBLIC_PRIVACY_NOTICE_URL') ??
-    process.env.NEXT_PUBLIC_PRIVACY_NOTICE_URL) ||
+  (deployTimeSetting('PRIVACY_NOTICE_URL') ??
+    process.env.PRIVACY_NOTICE_URL) ||
   undefined;
 const aleoNetwork =
-  (deployTimeSetting('NEXT_PUBLIC_ALEO_NETWORK') ?? process.env.NEXT_PUBLIC_ALEO_NETWORK) ===
+  (deployTimeSetting('ALEO_NETWORK') ?? process.env.ALEO_NETWORK) ===
   'testnet'
     ? 'testnet'
     : 'mainnet';

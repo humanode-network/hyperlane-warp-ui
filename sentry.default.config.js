@@ -20,7 +20,7 @@ const filters = [
 ]
 
 export const sentryDefaultConfig = {
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  dsn: process.env.SENTRY_DSN,
   tracesSampleRate: 0.01,
   maxBreadcrumbs: 1,
   sendClientReports: false,

@@ -65,7 +65,7 @@ jobs:
       - name: Run E2E wallet smoke
         run: pnpm run test:e2e:wallet:smoke
         env:
-          NEXT_PUBLIC_WALLET_CONNECT_ID: ${{ secrets.NEXT_PUBLIC_WALLET_CONNECT_ID }}
+          WALLET_CONNECT_ID: ${{ secrets.WALLET_CONNECT_ID }}
 
       - name: Upload report on failure
         if: failure()

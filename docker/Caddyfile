@@ -3,9 +3,9 @@
 # export, and the deploy-time settings.
 #
 # Its environment, read at start:
-# - NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS: who may frame /embed, `*` by default,
+# - EMBED_ALLOWED_ORIGINS: who may frame /embed, `*` by default,
 #   as upstream's README describes it.
-# - NEXT_PUBLIC_*: the app's deploy-time settings, which /config.js gives it
+# - the app's deploy-time settings, by the names /config.js gives them to it
 #   (docker/config.js).
 {
 	admin off
@@ -49,7 +49,7 @@
 	}
 	@embed path /embed /embed.html
 	@not_embed not path /embed /embed.html
-	import content_security_policy @embed "{$NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS:*}"
+	import content_security_policy @embed "{$EMBED_ALLOWED_ORIGINS:*}"
 	import content_security_policy @not_embed "'none'"
 	header @not_embed X-Frame-Options DENY
 

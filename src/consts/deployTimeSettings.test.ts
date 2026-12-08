@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { deployTimeSetting } from './deployTimeSettings';
 
-const NAME = 'NEXT_PUBLIC_WALLET_CONNECT_ID';
+const NAME = 'WALLET_CONNECT_ID';
 
 describe('deployTimeSetting', () => {
   afterEach(() => {

@@ -87,7 +87,7 @@ export default defineConfig({
     // the environment's, or a stand-in, which no test connects with.
     command:
       process.env.CI || process.env.E2E_USE_PROD === '1'
-        ? 'docker build --tag hyperlane-warp-ui-e2e . && docker run --rm --publish 3000:3000 --env NEXT_PUBLIC_WALLET_CONNECT_ID="${NEXT_PUBLIC_WALLET_CONNECT_ID:-e2e-tests-without-a-walletconnect-project}" hyperlane-warp-ui-e2e'
+        ? 'docker build --tag hyperlane-warp-ui-e2e . && docker run --rm --publish 3000:3000 --env WALLET_CONNECT_ID="${WALLET_CONNECT_ID:-e2e-tests-without-a-walletconnect-project}" hyperlane-warp-ui-e2e'
         : 'pnpm dev',
     url: 'http://localhost:3000',
     timeout: 180_000,
