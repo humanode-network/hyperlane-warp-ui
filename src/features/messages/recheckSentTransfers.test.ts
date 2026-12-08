@@ -25,6 +25,7 @@ const client = { readContract: vi.fn(), getLogs: vi.fn() };
 const multiProvider = {
   tryGetProtocol: vi.fn(),
   getViemProvider: vi.fn(() => client),
+  getChainMetadata: vi.fn(),
 } as any;
 
 const transfer = (over: Partial<TransferContext>): TransferContext => ({
@@ -47,6 +48,7 @@ describe('recheckSentTransfers', () => {
     mockConfig.explorerApiUrl = undefined;
     multiProvider.tryGetProtocol.mockReturnValue(ProtocolType.Ethereum);
     multiProvider.getViemProvider.mockReturnValue(client);
+    multiProvider.getChainMetadata.mockReturnValue({ rpcUrls: [{ http: 'https://rpc.example' }] });
     useStore.setState({ transfers: [], chainAddresses: { base: { mailbox: MAILBOX } } as any });
   });
 
