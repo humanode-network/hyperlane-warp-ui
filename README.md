@@ -55,8 +55,11 @@ pnpm test:e2e
 # Run E2E tests with headed browser and slow motion for debugging
 SLOW_MO=2000 pnpm test:e2e --headed --workers=1
 
+# Run E2E tests against the app's image, as CI does (needs Docker)
+pnpm build && E2E_USE_PROD=1 pnpm test:e2e
+
 # Run a single E2E test file with headed browser
-SLOW_MO=2000 pnpm test:e2e --headed --workers=1 tests/wallet-connect/protocol-wallet-modals.spec.ts
+SLOW_MO=2000 pnpm test:e2e --headed --workers=1 tests/wallet-connect/evm-wallet-modal.spec.ts
 
 # Lint check code
 pnpm run lint

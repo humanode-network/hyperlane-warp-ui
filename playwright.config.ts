@@ -79,15 +79,24 @@ export default defineConfig({
   webServer: {
     // `pnpm dev` is fast to iterate against but renders Next's <nextjs-portal>
     // dev-tools web component, which intermittently intercepts picker clicks.
-    // CI always uses the prod build via `pnpm start`; set E2E_USE_PROD=1
-    // locally to match CI if you're chasing dev-only flakes.
-    command: process.env.CI || process.env.E2E_USE_PROD === '1' ? 'pnpm start' : 'pnpm dev',
+    // CI serves what is deployed: the static export (`pnpm build`, out/) in the
+    // app's image, by its Caddy, with its headers and its /config.js. Set
+    // E2E_USE_PROD=1 locally to match CI if you're chasing dev-only flakes;
+    // it needs out/ built and Docker. The app does not start without a
+    // WalletConnect project id, a deploy-time setting: the container is given
+    // the environment's, or a stand-in, which no test connects with.
+    command:
+      process.env.CI || process.env.E2E_USE_PROD === '1'
+        ? 'docker build --tag hyperlane-warp-ui-e2e . && docker run --rm --publish 3000:3000 --env NEXT_PUBLIC_WALLET_CONNECT_ID="${NEXT_PUBLIC_WALLET_CONNECT_ID:-e2e-tests-without-a-walletconnect-project}" hyperlane-warp-ui-e2e'
+        : 'pnpm dev',
     url: 'http://localhost:3000',
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
+    // `docker run` passes the signal on, and the container stops with it.
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
     // Kill the Next dev-tools <nextjs-portal> so picker clicks aren't
-    // intermittently intercepted in dev. CI uses the prod build where the
-    // portal doesn't render, so this only matters locally.
+    // intermittently intercepted in dev. The export has no such portal, so
+    // this only matters locally.
     env: { DISABLE_NEXT_DEV_INDICATORS: '1' },
   },
 });

@@ -37,8 +37,10 @@ jobs:
         id: build-cache
         uses: actions/cache@v4
         with:
-          path: .next/
-          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('src/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          path: |
+            .next/
+            out/
+          key: ${{ runner.os }}-nextjs-export-${{ hashFiles('src/**', 'public/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
 
       - name: build
         if: steps.build-cache.outputs.cache-hit != 'true'
@@ -79,11 +81,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The static export that the tests' server, the app's image, is built from.
       - name: Restore build cache
         uses: actions/cache/restore@v4
         with:
-          path: .next/
-          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('src/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          path: |
+            .next/
+            out/
+          key: ${{ runner.os }}-nextjs-export-${{ hashFiles('src/**', 'public/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          fail-on-cache-miss: true
 
       - name: Get Playwright version
         id: pw-version

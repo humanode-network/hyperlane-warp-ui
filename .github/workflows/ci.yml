@@ -45,8 +45,10 @@ jobs:
         id: build-cache
         uses: actions/cache@v4
         with:
-          path: .next/
-          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('src/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          path: |
+            .next/
+            out/
+          key: ${{ runner.os }}-nextjs-export-${{ hashFiles('src/**', 'public/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
 
       - name: build
         if: steps.build-cache.outputs.cache-hit != 'true'

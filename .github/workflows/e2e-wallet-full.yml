@@ -15,11 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # webkit disabled: prod build serves CSP `upgrade-insecure-requests`,
+        # webkit disabled: the image serves CSP `upgrade-insecure-requests`,
         # which webkit strictly honors on localhost (chromium/firefox special-
         # case it). All chunks get upgraded to https://localhost and fail SSL,
-        # so the app never hydrates. Re-enable once we have a build path that
-        # drops the upgrade directive for e2e without weakening prod CSP.
+        # so the app never hydrates. Re-enable once the tests' server can drop
+        # the upgrade directive without weakening the image's CSP.
         browser: [chromium, firefox]
     steps:
       - uses: actions/checkout@v6
@@ -44,11 +44,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The static export that the tests' server, the app's image, is built from.
       - name: Restore build cache
         uses: actions/cache/restore@v4
         with:
-          path: .next/
-          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('src/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          path: |
+            .next/
+            out/
+          key: ${{ runner.os }}-nextjs-export-${{ hashFiles('src/**', 'public/**', 'pnpm-lock.yaml', 'next.config.js', 'tsconfig.json') }}
+          fail-on-cache-miss: true
 
       - name: Get Playwright version
         id: pw-version
@@ -80,21 +84,3 @@ jobs:
           name: e2e-wallet-report-${{ matrix.browser }}-${{ github.run_attempt }}
           path: playwright-report
           retention-days: 14
-
-  notify-failure:
-    if: ${{ always() && needs.e2e-wallet.result == 'failure' }}
-    needs: [e2e-wallet]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Notify Slack on e2e-wallet failure
-        uses: slackapi/slack-github-action@v3
-        with:
-          webhook: ${{ secrets.E2E_SLACK_WEBHOOK }}
-          webhook-type: incoming-webhook
-          payload: |
-            text: ":alert: Warp UI full e2e-wallet matrix failed — see workflow run for details"
-            blocks:
-              - type: "section"
-                text:
-                  type: "mrkdwn"
-                  text: ":alert: *Warp UI e2e-wallet full matrix failed*\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View workflow run #${{ github.run_number }}> on `${{ github.ref_name }}` @ ${{ github.sha }}"
