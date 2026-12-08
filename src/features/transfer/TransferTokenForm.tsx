@@ -65,6 +65,7 @@ import { getInterchainQuote, getTotalFee, getTransferToken } from './fees';
 import { FeeSectionButton } from './FeeSectionButton';
 import { useFetchMaxAmount } from './maxAmount';
 import { RecipientConfirmationModal } from './RecipientConfirmationModal';
+import { formatRateLimitAmount, readRouteRateLimitRemaining } from './routeRateLimit';
 import { computeDestAmount } from './scaleUtils';
 import { TransferSection } from './TransferSection';
 import { TransferFormValues, TransferStatus } from './types';
@@ -1073,6 +1074,20 @@ async function validateForm(
         {
           amount: `Transfer limit is ${fromWei(multiCollateralLimit.toString(), token.decimals)} ${token.symbol}`,
         },
+        null,
+      ];
+    }
+
+    // The route's rate limit, which the SDK does not check for these tokens
+    const rateLimitRemaining = await readRouteRateLimitRemaining(
+      warpCore.multiProvider,
+      transferToken,
+      connectedDestinationToken,
+    );
+    if (rateLimitRemaining !== null && BigInt(amountWei) > rateLimitRemaining) {
+      const available = formatRateLimitAmount(rateLimitRemaining, transferToken.decimals);
+      return [
+        { amount: `Above the daily limit: ${available} ${transferToken.symbol} available now` },
         null,
       ];
     }
