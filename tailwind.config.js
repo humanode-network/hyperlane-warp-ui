@@ -8,8 +8,8 @@ module.exports = {
   darkMode: ['selector', '[data-theme-mode="dark"]'],
   theme: {
     fontFamily: {
-      primary: ['PP Fraktion Mono', 'system-ui', 'sans-serif'],
-      secondary: ['PP Valve', 'system-ui', 'sans-serif'],
+      primary: ['Fira Code Variable', 'system-ui', 'sans-serif'],
+      secondary: ['Inter Variable', 'system-ui', 'sans-serif'],
       serif: ['Garamond', 'serif'],
     },
     screens: {
