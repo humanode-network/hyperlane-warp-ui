@@ -14,7 +14,7 @@ const registryBranch =
   undefined;
 const registryProxyUrl =
   (deployTimeSetting('NEXT_PUBLIC_GITHUB_PROXY') ?? process.env.NEXT_PUBLIC_GITHUB_PROXY) ||
-  'https://proxy.hyperlane.xyz';
+  undefined;
 const walletConnectProjectId =
   (deployTimeSetting('NEXT_PUBLIC_WALLET_CONNECT_ID') ??
     process.env.NEXT_PUBLIC_WALLET_CONNECT_ID) ||
@@ -56,7 +56,7 @@ interface Config {
   isDevMode: boolean; // Enables some debug features in the app
   registryUrl: string | undefined; // Optional URL to use a custom registry instead of the published canonical version
   registryBranch?: string | undefined; // Optional customization of the registry branch instead of main
-  registryProxyUrl?: string; // Optional URL to use a custom proxy for the GithubRegistry
+  registryProxyUrl?: string; // Optional URL of a proxy to GitHub's API for the GithubRegistry, used when GitHub's rate limit is spent. With none, the app then reads the registry published in its build
   showTipBox: boolean; // Show/Hide the blue tip box above the transfer form
   shouldDisableChains: boolean; // Enable chain disabling for ChainSearchMenu. When true it will deactivate chains that have disabled status
   transferBlacklist: string; // comma-separated list of routes between which transfers are disabled. Expects Caip2Id-Caip2Id (e.g. ethereum:1-sealevel:1399811149)
