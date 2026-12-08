@@ -1,5 +1,5 @@
 import { ProtocolType } from '@humanode-hyperlane/utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   ChainSortBy,
@@ -10,6 +10,12 @@ import {
   defaultSortState,
 } from './chainFilterSort';
 import { ChainInfo } from './hooks';
+
+// The test's own featured chains, in an order of their own: the app's are of
+// the registry's chains, and the sorting is what is tested here.
+vi.mock('../../consts/config', () => ({
+  config: { featuredChains: ['ethereum', 'arbitrum', 'solanamainnet', 'polygon'] },
+}));
 
 const makeChain = (overrides: Partial<ChainInfo> & { name: string }): ChainInfo => ({
   displayName: overrides.name,
