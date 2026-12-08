@@ -50,7 +50,6 @@ interface Config {
   chainWalletWhitelists: ChainMap<string[]>; // A map of chain names to a list of wallet names that work for it
   defaultOriginToken: string | undefined; // The initial origin token to show when app first loads (format: chainName-symbol, e.g. "ethereum-hyper")
   defaultDestinationToken: string | undefined; // The initial destination token to show when app first loads (format: chainName-symbol, e.g. "bsc-hyper")
-  enableExplorerLink: boolean; // Include a link to the hyperlane explorer in the transfer modal
   explorerApiUrl: string | undefined; // Optional URL of a Hyperlane Explorer GraphQL API, asked for the connected wallets' transfer history and for each transfer's delivery. With none, the history is the one kept in the browser, and nothing is asked
   relayApiUrl: string | undefined; // Optional URL for the Hyperlane Relayer API
   isDevMode: boolean; // Enables some debug features in the app
@@ -75,7 +74,6 @@ export const config: Config = Object.freeze({
   addressBlacklist: ADDRESS_BLACKLIST.map((address) => address.toLowerCase()),
   aleoNetwork,
   chainWalletWhitelists,
-  enableExplorerLink: false,
   explorerApiUrl,
   relayApiUrl,
   defaultOriginToken: 'base-USDC',

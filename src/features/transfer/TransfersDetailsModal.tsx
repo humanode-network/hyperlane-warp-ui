@@ -23,7 +23,6 @@ import ArrowRightIcon from '../../images/icons/arrow-right.svg';
 import LinkIcon from '../../images/icons/external-link-icon.svg';
 import { Color } from '../../styles/Color';
 import { formatTimestamp } from '../../utils/date';
-import { getHypExplorerLink } from '../../utils/links';
 import { logger } from '../../utils/logger';
 import { useMultiProvider } from '../chains/hooks';
 import { getChainDisplayName, hasPermissionlessChain } from '../chains/utils';
@@ -147,8 +146,6 @@ export function TransfersDetailsModal({
     () => (timestamp ? formatTimestamp(timestamp) : formatTimestamp(new Date().getTime())),
     [timestamp],
   );
-
-  const explorerLink = getHypExplorerLink(multiProvider, origin, msgId);
 
   // ETA: only show when confirmed on origin but not yet delivered
   const showEta = currentStatus === TransferStatus.ConfirmedTransfer && !isDelivered && !isFailed;
@@ -352,20 +349,6 @@ export function TransfersDetailsModal({
               />
             )}
             {msgId && <TransferProperty name="Message ID" value={msgId} />}
-            {explorerLink && (
-              <div className="flex justify-center">
-                <span className="text-xxs leading-normal tracking-wider text-primary-500">
-                  <a
-                    className="text-xs leading-normal tracking-wider text-primary-500 underline-offset-2 hover:opacity-80 active:opacity-70"
-                    href={explorerLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View in Explorer
-                  </a>
-                </span>
-              </div>
-            )}
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-4">
