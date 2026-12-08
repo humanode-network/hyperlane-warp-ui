@@ -3,8 +3,6 @@ import { PropsWithChildren, useEffect } from 'react';
 
 import { APP_NAME } from '../../consts/app';
 import { config } from '../../consts/config';
-import { initIntercom } from '../../features/analytics/intercom';
-import { initRefiner } from '../../features/analytics/refiner';
 import { EVENT_NAME } from '../../features/analytics/types';
 import { useWalletConnectionTracking } from '../../features/analytics/useWalletConnectionTracking';
 import { trackEvent } from '../../features/analytics/utils';
@@ -27,8 +25,6 @@ export function AppLayout({ children }: PropsWithChildren) {
   useWalletConnectionTracking();
 
   useEffect(() => {
-    initIntercom();
-    initRefiner();
     trackEvent(EVENT_NAME.PAGE_VIEWED, {});
   }, []);
 

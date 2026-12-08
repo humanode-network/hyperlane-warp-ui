@@ -107,9 +107,6 @@ importers:
       '@interchain-ui/react':
         specifier: ^1.23.28
         version: 1.26.3(@types/react@19.2.17)(babel-plugin-macros@3.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@intercom/messenger-js-sdk':
-        specifier: ^0.0.18
-        version: 0.0.18
       '@metamask/post-message-stream':
         specifier: 6.1.2
         version: 6.1.2
@@ -230,9 +227,6 @@ importers:
       react-toastify:
         specifier: ^10.0.6
         version: 10.0.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      refiner-js:
-        specifier: 1.2.4
-        version: 1.2.4
       starknetkit:
         specifier: ^3.4.3
         version: 3.4.3(13cf2533e333ad7c36a91f8a9662d4cd)
@@ -1543,9 +1537,6 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
-
-  '@intercom/messenger-js-sdk@0.0.18':
-    resolution: {integrity: sha512-OQbhnNh26cdI0ddIVh67JOGnSTFAHrbKF5atXuOeWpDF2Ups3O7Do1Oz42BrvQA/o0AZF+1Wqaxtc3kq70wc6w==}
 
   '@internationalized/date@3.12.2':
     resolution: {integrity: sha512-FY1Y+H64NDs+HAF6omlnWxm3mEpfgaCSWtL5l551ZZfImA+kGjPFgrnJrGjH6lfmLL0g8Z/mBu1R3kufeCp6Jw==}
@@ -8553,9 +8544,6 @@ packages:
   redeyed@2.1.1:
     resolution: {integrity: sha512-FNpGGo1DycYAdnrKFxCMmKYgo/mILAqtRYbkdQD8Ep/Hk2PQ5+aEAEx+IU713RTDmuBaH0c8P5ZozurNu5ObRQ==}
 
-  refiner-js@1.2.4:
-    resolution: {integrity: sha512-xiUKWmxA0qb+5iB2nQjgTTOGNtdYUscLTXkCNqohl71P7WkaKcnm6P5vzcafZWroAC8xNRkm82AvdMeuJ42XRw==}
-
   reflect-metadata@0.2.2:
     resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
 
@@ -12301,8 +12289,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
       - babel-plugin-macros
-
-  '@intercom/messenger-js-sdk@0.0.18': {}
 
   '@internationalized/date@3.12.2':
     dependencies:
@@ -22496,8 +22482,6 @@ snapshots:
   redeyed@2.1.1:
     dependencies:
       esprima: 4.0.1
-
-  refiner-js@1.2.4: {}
 
   reflect-metadata@0.2.2: {}
 

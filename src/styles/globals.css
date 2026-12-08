@@ -281,15 +281,6 @@ div[data-floating-ui-portal] > div {
 }
 
 /*
-Refiner widget z-index override
-===============================
-Needs to be higher than Intercom chatbox (z-index: 2147483000)
-*/
-#refiner-widget-wrapper {
-  z-index: 2147483001 !important;
-}
-
-/*
 Theme mode
 ==========
 Chain Edit Modal widget style overrides.
