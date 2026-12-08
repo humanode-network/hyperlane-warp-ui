@@ -6,6 +6,9 @@ export async function executeGraphQLQuery<T = unknown>(
   query: string,
   variables: Record<string, unknown>,
 ): Promise<GraphQLResult<T>> {
+  if (!config.explorerApiUrl) {
+    return { type: 'error', error: new Error('No explorer API is set') };
+  }
   try {
     const response = await fetch(config.explorerApiUrl, {
       method: 'POST',

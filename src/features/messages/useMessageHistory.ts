@@ -8,6 +8,7 @@ import {
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 
+import { config } from '../../consts/config';
 import { logger } from '../../utils/logger';
 import { executeGraphQLQuery } from './graphqlClient';
 import { buildMessageHistoryQuery } from './queries/build';
@@ -93,7 +94,8 @@ export function useMessageHistory(
         // Use raw DB row count for offset to avoid drift when parseMessageEntry filters entries
         return allPages.reduce((acc, page) => acc + page.rawCount, 0);
       },
-      enabled: walletAddresses.length > 0 && warpRouteAddresses.length > 0,
+      enabled:
+        !!config.explorerApiUrl && walletAddresses.length > 0 && warpRouteAddresses.length > 0,
       refetchInterval: REFRESH_INTERVAL_MS,
       refetchOnWindowFocus: false,
     });

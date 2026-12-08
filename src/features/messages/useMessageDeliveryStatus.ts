@@ -1,6 +1,7 @@
 import type { MultiProtocolProvider } from '@humanode-hyperlane/sdk';
 import { useQuery } from '@tanstack/react-query';
 
+import { config } from '../../consts/config';
 import { logger } from '../../utils/logger';
 import { executeGraphQLQuery } from './graphqlClient';
 import { buildMessageByIdQuery } from './queries/build';
@@ -49,7 +50,7 @@ export function useMessageDeliveryStatus(
       if (!entry) return null;
       return parseDeliveryResult(entry, multiProvider);
     },
-    enabled: !!msgId && isOpen,
+    enabled: !!config.explorerApiUrl && !!msgId && isOpen,
     staleTime: 30_000,
     refetchInterval: (query) => {
       // Stop polling once delivered
