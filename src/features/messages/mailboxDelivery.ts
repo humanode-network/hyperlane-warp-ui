@@ -1,6 +1,9 @@
+import type { ChainName, MultiProtocolProvider } from '@humanode-hyperlane/sdk';
+import { ProtocolType } from '@humanode-hyperlane/utils';
 import { type Hex, type PublicClient, parseAbi, parseAbiItem } from 'viem';
 
 import { logger } from '../../utils/logger';
+import { useStore } from '../store';
 
 // Declared here: the app does not depend on the contracts package.
 const mailboxAbi = parseAbi(['function processedAt(bytes32 messageId) view returns (uint48)']);
@@ -45,4 +48,24 @@ export async function readMailboxDelivery(
     logger.warn(`No ProcessId log read for ${msgId} in block ${block}`, error);
     return {};
   }
+}
+
+/** Whether a chain's Mailbox can be read for deliveries: only an EVM one is. */
+export function hasReadableMailbox(multiProvider: MultiProtocolProvider, chain: ChainName) {
+  return multiProvider.tryGetProtocol(chain) === ProtocolType.Ethereum;
+}
+
+/**
+ * Reads a message's delivery from the Mailbox of the given destination chain, at the address
+ * the app's registry has for it. Returns null while the message is undelivered.
+ */
+export async function readChainMailboxDelivery(
+  multiProvider: MultiProtocolProvider,
+  destination: ChainName,
+  msgId: string,
+): Promise<MailboxDelivery | null> {
+  const mailbox = useStore.getState().chainAddresses[destination]?.mailbox;
+  if (!mailbox) throw new Error(`No Mailbox address for ${destination}`);
+  const client = multiProvider.getViemProvider(destination);
+  return readMailboxDelivery(client, mailbox as Hex, msgId as Hex);
 }

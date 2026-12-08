@@ -14,6 +14,7 @@ import { formatTransferHistoryTimestamp } from '../../utils/date';
 import { logger } from '../../utils/logger';
 import { useMultiProvider } from '../chains/hooks';
 import { getChainDisplayName } from '../chains/utils';
+import { recheckSentTransfers } from '../messages/recheckSentTransfers';
 import { MessageStatus } from '../messages/types';
 import {
   messageToTransferContext,
@@ -30,6 +31,8 @@ import { TransfersDetailsModal } from '../transfer/TransfersDetailsModal';
 import { TransferContext, TransferStatus } from '../transfer/types';
 import { getIconByTransferStatus, STATUSES_WITH_ICON } from '../transfer/utils';
 import { startRelativeTimeTicker } from './relativeTimeTicker';
+
+const RECHECK_INTERVAL_MS = 10_000;
 
 export function SideBarMenu({
   onClickConnectWallet,
@@ -146,6 +149,14 @@ export function SideBarMenu({
   useEffect(() => {
     setIsMenuOpen(isOpen);
   }, [isOpen]);
+
+  // While the sidebar is open, the sent transfers' deliveries are read from chain
+  useEffect(() => {
+    if (!isOpen) return;
+    void recheckSentTransfers(multiProvider);
+    const timer = setInterval(() => void recheckSentTransfers(multiProvider), RECHECK_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [isOpen, multiProvider]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -280,6 +291,8 @@ function TransferSummary({
   warpCore: ReturnType<typeof useWarpCore>;
   nowMs: number;
 }) {
+  // The store updates a transfer in place, so its status is a dependency of its own
+  const localStatus = item.type === TransferItemType.Local ? item.data.status : undefined;
   const { originChain, destChain, amount, destAmount, status, token, destToken, timestamp } =
     useMemo(() => {
       if (item.type === TransferItemType.Local) {
@@ -326,7 +339,8 @@ function TransferSummary({
         destToken,
         timestamp: msg.origin.timestamp,
       };
-    }, [item.type, item.data, multiProvider, warpCore]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- localStatus: see above
+    }, [item.type, item.data, localStatus, multiProvider, warpCore]);
 
   return (
     <button onClick={onClick} className={`${styles.btn} justify-between py-3`}>

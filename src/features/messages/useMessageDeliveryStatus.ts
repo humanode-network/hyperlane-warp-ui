@@ -1,13 +1,10 @@
 import type { ChainName, MultiProtocolProvider } from '@humanode-hyperlane/sdk';
-import { ProtocolType } from '@humanode-hyperlane/utils';
 import { useQuery } from '@tanstack/react-query';
-import type { Hex } from 'viem';
 
 import { config } from '../../consts/config';
 import { logger } from '../../utils/logger';
-import { useStore } from '../store';
 import { executeGraphQLQuery } from './graphqlClient';
-import { readMailboxDelivery } from './mailboxDelivery';
+import { hasReadableMailbox, readChainMailboxDelivery } from './mailboxDelivery';
 import { buildMessageByIdQuery } from './queries/build';
 import { parseTimestamp, postgresByteaToTxHash } from './queries/encoding';
 import type { MessageStubEntry } from './queries/fragments';
@@ -98,14 +95,9 @@ async function readDeliveryFromMailbox(
   destination: ChainName | undefined,
   multiProvider: MultiProtocolProvider,
 ): Promise<Omit<MessageDeliveryResult, 'isLoading'> | null> {
-  // Only an EVM Mailbox is read
-  if (!destination || multiProvider.tryGetProtocol(destination) !== ProtocolType.Ethereum)
-    return null;
+  if (!destination || !hasReadableMailbox(multiProvider, destination)) return null;
   try {
-    const mailbox = useStore.getState().chainAddresses[destination]?.mailbox;
-    if (!mailbox) throw new Error(`No Mailbox address for ${destination}`);
-    const client = multiProvider.getViemProvider(destination);
-    const delivery = await readMailboxDelivery(client, mailbox as Hex, msgId as Hex);
+    const delivery = await readChainMailboxDelivery(multiProvider, destination, msgId);
     return { isDelivered: !!delivery, destinationTxHash: delivery?.txHash };
   } catch (error) {
     logger.error('Failed to read message delivery from the Mailbox', error);
