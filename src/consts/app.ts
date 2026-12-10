@@ -8,4 +8,6 @@ export const APP_DESCRIPTION =
 export const BRAND_COLOR = Color.primary['500'];
 
 export const UI_THEME_STORAGE_KEY = 'warp-ui-theme';
-export const DEFAULT_UI_THEME_MODE: UiThemeMode = 'light';
+// The theme shown until the visitor switches it with the header toggle; the system's setting is
+// not followed. public/theme-init.js, which runs before the app, holds the same value.
+export const DEFAULT_UI_THEME_MODE: UiThemeMode = 'dark';

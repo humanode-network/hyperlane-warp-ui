@@ -1,3 +1,5 @@
+import { DEFAULT_UI_THEME_MODE } from '../consts/app';
+
 function getImgSrc(img: HTMLImageElement): string {
   return img.getAttribute('src') || '';
 }
@@ -26,12 +28,8 @@ function isDarkModeEnabled(): boolean {
   const htmlTheme = document.documentElement.dataset.themeMode;
   if (htmlTheme === 'dark') return true;
   if (htmlTheme === 'light') return false;
-
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  );
+  // No theme set on the page yet: the app's default, as the theme script would set
+  return DEFAULT_UI_THEME_MODE === 'dark';
 }
 
 function toDarkVariantSrc(src: string): string | null {

@@ -3,14 +3,13 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
   useState,
 } from 'react';
 
 import { DEFAULT_UI_THEME_MODE, UI_THEME_STORAGE_KEY, UiThemeMode } from '../../consts/app';
 import { processDarkLogoImage } from '../../utils/imageBrightness';
-import { getSystemUiThemeMode, parseUiThemeMode } from '../../utils/theme';
+import { parseUiThemeMode } from '../../utils/theme';
 
 interface ThemeContextValue {
   themeMode: UiThemeMode;
@@ -43,7 +42,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     const docTheme = parseUiThemeMode(document.documentElement.dataset.themeMode);
     if (docTheme) return docTheme;
     const storedTheme = getStoredThemeMode();
-    return storedTheme ?? getSystemUiThemeMode();
+    return storedTheme ?? DEFAULT_UI_THEME_MODE;
   });
   const [hasExplicitThemePreference, setHasExplicitThemePreference] = useState(() => {
     return getStoredThemeMode() !== null;
@@ -70,19 +69,6 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     });
     return () => window.cancelAnimationFrame(frame);
   }, [themeMode, hasExplicitThemePreference]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (hasExplicitThemePreference) return;
-    if (typeof window.matchMedia !== 'function') return;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setThemeMode(event.matches ? 'dark' : 'light');
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [hasExplicitThemePreference]);
 
   return (
     <ThemeContext.Provider value={{ themeMode, toggleThemeMode }}>{children}</ThemeContext.Provider>
