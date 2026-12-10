@@ -908,3 +908,54 @@ html[data-theme-mode='dark'] body:not(.embed-mode) .theme-toggle:hover {
   border-color: rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
 }
+
+/* The amount field in a bright frame of the accent, so it reads as the place to type; brighter on focus */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-section .transfer-amount-row {
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  padding: 6px 8px 6px 12px;
+  background:
+    linear-gradient(#0d0d13, #0d0d13) padding-box,
+    linear-gradient(160deg, rgba(var(--panel-accent), 0.85), rgba(var(--panel-accent), 0.3) 55%)
+      border-box;
+}
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .transfer-section
+  .transfer-amount-row:focus-within {
+  background:
+    linear-gradient(#0d0d13, #0d0d13) padding-box,
+    linear-gradient(160deg, rgba(var(--panel-accent), 1), rgba(var(--panel-accent), 0.5) 55%)
+      border-box;
+}
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .transfer-amount-row
+  .transfer-text-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .transfer-amount-row
+  .transfer-max-btn:not(:disabled) {
+  border-color: rgba(var(--panel-accent), 0.55);
+  color: #ffffff;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-section .transfer-amount-row {
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  padding: 6px 8px 6px 12px;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(160deg, rgba(var(--panel-accent), 0.9), rgba(var(--panel-accent), 0.35) 55%)
+      border-box;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .transfer-section
+  .transfer-amount-row:focus-within {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(160deg, rgba(var(--panel-accent), 1), rgba(var(--panel-accent), 0.55) 55%)
+      border-box;
+}
