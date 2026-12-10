@@ -1,4 +1,7 @@
+import Image from 'next/image';
+
 import { config } from '../../consts/config';
+import HyperlaneLogo from '../../images/logos/hyperlane-logo.svg';
 import { NavItem, navLinks } from './Nav';
 
 export function Footer() {
@@ -6,7 +9,7 @@ export function Footer() {
     <footer className="footer-root relative text-white">
       <div className="footer-inner relative px-8 pb-5 pt-2 sm:pt-0">
         <div className="flex flex-col items-center justify-between gap-4">
-          <FooterCredit />
+          <PoweredBy />
           <FooterNav />
           <FooterLegal />
         </div>
@@ -15,12 +18,19 @@ export function Footer() {
   );
 }
 
-// In words, and without Hyperlane's logo: the app is built on Hyperlane's Warp Routes and is
-// not Hyperlane's.
-function FooterCredit() {
+// The bridge runs on Hyperlane's open-source contracts and agents, deployed and operated by
+// Humanode, so the footer credits the technology rather than "Connected by Hyperlane".
+function PoweredBy() {
   return (
-    <div className="font-secondary text-sm text-primary-500 dark:text-primary-50">
-      Built on Hyperlane Warp Routes
+    <div className="flex items-center gap-2.5 font-secondary text-md font-light text-gray-700 dark:text-foreground-secondary">
+      <span>Powered by</span>
+      <Image
+        src={HyperlaneLogo}
+        height={14}
+        alt=""
+        className="h-4 w-auto brightness-0 dark:invert"
+      />
+      <span>Hyperlane tech</span>
     </div>
   );
 }
