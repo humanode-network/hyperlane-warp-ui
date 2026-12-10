@@ -551,3 +551,360 @@ html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-section > .panel-he
   font-weight: 600;
   letter-spacing: 0.2px;
 }
+
+/*
+Light theme: the same design on a light ground
+==============================================
+Same ideas as the dark version: the accent on the panels, the measured Bridge line, light from
+the top-left, one bold action. The panels' titles use a deeper stop of the accent, so they stay
+readable on white and on the tinted panel header (at least 4.5:1).
+*/
+html[data-theme-mode='light'] {
+  --panel-accent: 249, 102, 39;
+  --panel-header-text: #c92a26;
+  --app-bg-color: #fbf8f5;
+  --app-bg-image:
+    radial-gradient(
+      circle at 50% 470px,
+      transparent 0 329px,
+      rgba(6, 6, 10, 0.05) 330px 331px,
+      transparent 332px
+    ),
+    radial-gradient(
+      circle at 50% 470px,
+      transparent 0 533px,
+      rgba(6, 6, 10, 0.035) 534px 535px,
+      transparent 536px
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 12% 112%,
+      rgba(249, 102, 39, 0.2) 0%,
+      rgba(249, 102, 39, 0.06) 45%,
+      rgba(251, 248, 245, 0) 78%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 88% 112%,
+      rgba(249, 102, 39, 0.1) 0%,
+      rgba(249, 102, 39, 0.03) 45%,
+      rgba(251, 248, 245, 0) 78%
+    );
+  background-color: #fbf8f5;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) {
+  background-color: #fbf8f5 !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .warp-init-gate,
+html[data-theme-mode='light'] body:not(.embed-mode) #app-content {
+  background-size: auto;
+  background-position: 0 0;
+}
+
+/* Panels */
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-section.transfer-section {
+  border: 1px solid transparent !important;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 0%, rgba(var(--panel-accent), 0.08), transparent 62%)
+      padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(
+        160deg,
+        rgba(var(--panel-accent), 0.8) 0%,
+        rgba(var(--panel-accent), 0.25) 34%,
+        rgba(6, 6, 10, 0.08) 100%
+      )
+      border-box !important;
+  box-shadow: 0 10px 30px -18px rgba(6, 6, 10, 0.25) !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-section > .panel-header {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--panel-accent), 0.14),
+    rgba(var(--panel-accent), 0) 78%
+  ) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(var(--panel-accent), 0.2);
+  padding: 10px 14px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .panel-header,
+html[data-theme-mode='light'] body:not(.embed-mode) .panel-header * {
+  color: var(--panel-header-text, #06060a) !important;
+  font-family: 'Outfit Variable', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .panel-header .rounded-full {
+  background-color: var(--panel-header-text, #f96627) !important;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .panel-header:not(.transfer-section > .panel-header) {
+  background: #ffffff !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(6, 6, 10, 0.08);
+  --panel-header-text: #06060a;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .panel-header path {
+  fill: #06060a !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-details-modal .panel-header:empty {
+  display: none;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-section .transfer-chain-field {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .transfer-section
+  .transfer-token-field.transfer-token-field {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(160deg, rgba(var(--panel-accent), 0.55), rgba(6, 6, 10, 0.1) 55%) border-box !important;
+  box-shadow: none !important;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .transfer-section
+  .transfer-token-chevron.transfer-token-chevron {
+  background-color: #ffffff !important;
+  border-color: rgba(var(--panel-accent), 0.6) !important;
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 4px rgba(var(--panel-accent), 0.18);
+  filter: none;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-token-chevron svg {
+  width: 9px;
+  height: 12px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-token-field .font-secondary.text-lg {
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-text-input {
+  font-weight: 300;
+  letter-spacing: -0.4px;
+}
+
+/* The Bridge line */
+html[data-theme-mode='light'] body:not(.embed-mode) .swap-chains-row {
+  --from: #fd8345;
+  --to: #f96627;
+}
+
+html[data-theme-mode='light'] body:not(.embed-mode) .swap-chains-row::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--from), var(--to));
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .swap-chains-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 3px);
+  height: 7px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 3.5px 50%, var(--from) 0 3px, transparent 3.6px),
+    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--to) 0 3px, transparent 3.6px);
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .swap-chains-button {
+  position: relative;
+  z-index: 1;
+  border-radius: 9999px;
+  border-color: rgba(6, 6, 10, 0.25) !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 5px #fbf8f5,
+    0 0 0 6px rgba(6, 6, 10, 0.1) !important;
+}
+
+/* Actions */
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  button.bg-accent-gradient:not(.header-wallet-button):not(:disabled) {
+  background-image: linear-gradient(100deg, #fd8345 0%, #f96627 45%, #e03430 100%) !important;
+  border-radius: 11px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    0 14px 36px -14px rgba(249, 102, 39, 0.6) !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-accent-gradient:disabled,
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-primary-500:disabled {
+  background: #e7e3df !important;
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-accent-gradient:disabled,
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-accent-gradient:disabled * {
+  color: #5c5c5c !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.header-wallet-button,
+html[data-theme-mode='light'] body:not(.embed-mode) button.secondary-action.secondary-action {
+  background: transparent !important;
+  border: 1px solid rgba(6, 6, 10, 0.2);
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.secondary-action.secondary-action,
+html[data-theme-mode='light'] body:not(.embed-mode) button.secondary-action.secondary-action * {
+  color: #06060a !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.secondary-action.secondary-action path {
+  fill: #06060a !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.header-wallet-button:hover,
+html[data-theme-mode='light'] body:not(.embed-mode) button.secondary-action.secondary-action:hover {
+  border-color: #f96627;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  button.bg-primary-500:not(.secondary-action):not(:disabled) {
+  background-image: linear-gradient(120deg, #fd8345, #f96627) !important;
+  border-radius: 11px;
+  font-weight: 600;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-error-gradient {
+  background-image: none !important;
+  background-color: #f43f5e !important;
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-error-gradient,
+html[data-theme-mode='light'] body:not(.embed-mode) button.bg-error-gradient * {
+  color: #06060a !important;
+  font-weight: 600;
+}
+
+/* Links, fees, states */
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link,
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link * {
+  color: #06060a !important;
+  text-decoration: none !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link path {
+  fill: #06060a !important;
+  stroke: #06060a !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link:hover,
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link:hover * {
+  color: #c92a26 !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-connect-link .bg-green-50 {
+  background-color: #10b981 !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .text-red-500,
+html[data-theme-mode='light'] body:not(.embed-mode) .text-red-600 {
+  color: #e11d48 !important;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .transfer-details-modal
+  .htw-flex-1
+  > .bg-accent-gradient {
+  background: #f96627 !important;
+}
+html[data-theme-mode='light']
+  body:not(.embed-mode)
+  .transfer-details-modal
+  .htw-flex-1:last-child
+  > .bg-accent-gradient {
+  background: #34d399 !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-details-modal .truncate.text-xs,
+html[data-theme-mode='light'] body:not(.embed-mode) .data-mono {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-review-panel p.flex {
+  gap: 12px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .wallet-dropdown-menu,
+html[data-theme-mode='light'] body:not(.embed-mode) header [role='menu'] {
+  border: 1px solid rgba(6, 6, 10, 0.1) !important;
+  border-radius: 10px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) ::selection {
+  background: rgba(249, 102, 39, 0.25);
+}
+
+/* Page ground before the theme script runs and behind phone overscroll: dark unless light is
+   chosen. Not on the embed page, whose ground is its ?bg=, transparent by default */
+html:not([data-theme-mode='light']):has(> body:not(.embed-mode)),
+html:not([data-theme-mode='light']) body:not(.embed-mode) {
+  background-color: #06060a !important;
+}
+
+/* Light theme: secondary text and the swap icon dark enough to read on white */
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-form .text-gray-450,
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-form .text-gray-500,
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-form .text-gray-600,
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-max-btn {
+  color: #55555c !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .swap-chains-icon path {
+  fill: #06060a !important;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .footer-root nav a,
+html[data-theme-mode='light'] body:not(.embed-mode) .theme-toggle {
+  color: #06060a !important;
+}
+
+/* Light theme, windows: the review box is a white card like the panels; fields focus in the brand
+   orange; the picker is one rounded frame with hairlines */
+html[data-theme-mode='light'] body:not(.embed-mode) .transfer-review-panel {
+  background-color: #ffffff !important;
+  border-color: rgba(6, 6, 10, 0.12) !important;
+  border-radius: 10px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .chain-picker-modal input:focus,
+html[data-theme-mode='light'] body:not(.embed-mode) .token-picker-search-input:focus {
+  border-color: #f96627 !important;
+  box-shadow: 0 0 0 3px rgba(249, 102, 39, 0.14) !important;
+  outline: none !important;
+}
+
+html[data-theme-mode='light'] body:not(.embed-mode) .token-picker-modal {
+  border: 1px solid rgba(6, 6, 10, 0.1) !important;
+  border-radius: 18px;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .token-picker-modal .token-picker-modal {
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-theme-mode='light'] body:not(.embed-mode) .chain-picker-modal input,
+html[data-theme-mode='light'] body:not(.embed-mode) .token-picker-search-input {
+  border-color: rgba(6, 6, 10, 0.14) !important;
+  border-radius: 10px !important;
+}
+
+/* Light theme: orange text uses a deeper stop, readable on white (5.5:1) and on the page ground */
+html[data-theme-mode='light'] body:not(.embed-mode) .text-primary-500 {
+  color: #c92a26;
+}
+
+/* The theme toggle does not invert on hover. The template's hover swapped it to the other
+   theme's colours; on a phone the hover sticks after a tap, so right after switching the button
+   showed dark text on a dark fill until the next tap elsewhere. */
+html[data-theme-mode='light'] body:not(.embed-mode) .theme-toggle:hover {
+  background-color: #ffffff !important;
+  border-color: rgba(6, 6, 10, 0.45) !important;
+  color: #06060a !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
