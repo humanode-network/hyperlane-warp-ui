@@ -99,18 +99,3 @@ export async function readRouteRateLimitRemaining(
     return null;
   }
 }
-
-const SHOWN_DECIMALS = 6;
-
-/** The amount in whole tokens, cut (never rounded up) to six decimals. */
-export function formatRateLimitAmount(amount: bigint, decimals: number): string {
-  const cut = decimals > SHOWN_DECIMALS ? 10n ** BigInt(decimals - SHOWN_DECIMALS) : 1n;
-  const shownDecimals = Math.min(decimals, SHOWN_DECIMALS);
-  const units = amount / cut;
-  const whole = units / 10n ** BigInt(shownDecimals);
-  const fraction = (units % 10n ** BigInt(shownDecimals))
-    .toString()
-    .padStart(shownDecimals, '0')
-    .replace(/0+$/, '');
-  return fraction ? `${whole}.${fraction}` : `${whole}`;
-}

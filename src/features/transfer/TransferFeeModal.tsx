@@ -1,6 +1,7 @@
 import { WarpCoreFeeEstimate } from '@humanode-hyperlane/sdk';
 import { Modal, Skeleton, Tooltip } from '@humanode-hyperlane/widgets';
 
+import { formatExactAmount } from '../../utils/exactAmount';
 import { UsdLabel } from '../balances/UsdLabel';
 import { FeePrices } from '../balances/useFeePrices';
 
@@ -41,7 +42,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${fees.localQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.localQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${fees.localQuote.token.symbol || ''}`}
                 <UsdLabel tokenAmount={fees.localQuote} feePrices={feePrices} />
               </span>
             )}
@@ -61,7 +62,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${fees.interchainQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.interchainQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${fees.interchainQuote.token.symbol || ''}`}
                 <UsdLabel tokenAmount={fees.interchainQuote} feePrices={feePrices} />
               </span>
             )}
@@ -76,7 +77,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${fees.tokenFeeQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.tokenFeeQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${fees.tokenFeeQuote.token.symbol || ''}`}
                 <UsdLabel tokenAmount={fees.tokenFeeQuote} feePrices={feePrices} />
               </span>
             )}

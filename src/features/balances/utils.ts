@@ -1,10 +1,10 @@
 import { Token } from '@humanode-hyperlane/sdk';
-import { fromWeiRounded } from '@humanode-hyperlane/utils';
 
+import { formatExactAmount } from '../../utils/exactAmount';
 import { getTokenKey } from '../tokens/utils';
 
 export function formatBalance(balance: bigint, decimals: number): string {
-  return fromWeiRounded(balance.toString(), decimals, 4);
+  return formatExactAmount(balance, decimals);
 }
 
 export function formatUsd(value: number, approximate = false): string {

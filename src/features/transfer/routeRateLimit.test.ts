@@ -1,7 +1,7 @@
 import { ProtocolType } from '@humanode-hyperlane/utils';
 import { describe, expect, test, vi } from 'vitest';
 
-import { formatRateLimitAmount, readRouteRateLimitRemaining } from './routeRateLimit';
+import { readRouteRateLimitRemaining } from './routeRateLimit';
 
 const ZERO = '0x0000000000000000000000000000000000000000';
 const ROUTER_A = '0x00000000000000000000000000000000000000a1';
@@ -116,23 +116,5 @@ describe('readRouteRateLimitRemaining', () => {
       ),
     ).toBeNull();
     expect(origin.readContract).not.toHaveBeenCalled();
-  });
-});
-
-describe('formatRateLimitAmount', () => {
-  test('whole tokens, cut to six decimals and never rounded up', () => {
-    expect(formatRateLimitAmount(361006944444444444568940n, 18)).toBe('361006.944444');
-    expect(formatRateLimitAmount(59203726546032000n, 18)).toBe('0.059203');
-    expect(formatRateLimitAmount(999999999999999999n, 18)).toBe('0.999999');
-  });
-
-  test('no trailing zeros, and no point for a whole amount', () => {
-    expect(formatRateLimitAmount(500083200n, 6)).toBe('500.0832');
-    expect(formatRateLimitAmount(5000000n, 6)).toBe('5');
-    expect(formatRateLimitAmount(0n, 18)).toBe('0');
-  });
-
-  test('a token of fewer than six decimals', () => {
-    expect(formatRateLimitAmount(1250n, 2)).toBe('12.5');
   });
 });

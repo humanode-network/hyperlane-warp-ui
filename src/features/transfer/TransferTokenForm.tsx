@@ -17,7 +17,6 @@ import {
   useAccounts,
 } from '@humanode-hyperlane/widgets/walletIntegrations/multiProtocol';
 import { type AccountInfo } from '@humanode-hyperlane/widgets/walletIntegrations/types';
-import BigNumber from 'bignumber.js';
 import { Form, Formik, useFormikContext } from 'formik';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -30,6 +29,7 @@ import { WARP_QUERY_PARAMS } from '../../consts/args';
 import { config } from '../../consts/config';
 import { defaultMultiCollateralRoutes } from '../../consts/defaultMultiCollateralRoutes';
 import { Color } from '../../styles/Color';
+import { formatExactAmount } from '../../utils/exactAmount';
 import { logger } from '../../utils/logger';
 import { updateQueryParams } from '../../utils/queryParams';
 import {
@@ -64,7 +64,7 @@ import { getInterchainQuote, getTotalFee, getTransferToken } from './fees';
 import { FeeSectionButton } from './FeeSectionButton';
 import { useFetchMaxAmount } from './maxAmount';
 import { RecipientConfirmationModal } from './RecipientConfirmationModal';
-import { formatRateLimitAmount, readRouteRateLimitRemaining } from './routeRateLimit';
+import { readRouteRateLimitRemaining } from './routeRateLimit';
 import { computeDestAmount } from './scaleUtils';
 import { TransferSection } from './TransferSection';
 import { TransferFormValues, TransferStatus } from './types';
@@ -436,9 +436,7 @@ function MaxButton({
       recipient: values.recipient,
     });
     if (isNullish(maxAmount)) return;
-    const decimalsAmount = maxAmount.getDecimalFormattedAmount();
-    const roundedAmount = new BigNumber(decimalsAmount).toFixed(4, BigNumber.ROUND_FLOOR);
-    setFieldValue('amount', roundedAmount);
+    setFieldValue('amount', formatExactAmount(maxAmount.amount, maxAmount.token.decimals));
   };
 
   return (
@@ -468,7 +466,8 @@ function TokenBalance({
     <span className="text-xs leading-[18px] text-gray-450 dark:text-foreground-secondary">
       {balance ? (
         <>
-          {label}: {balance.getDecimalFormattedAmount().toFixed(4)} {balance.token.symbol}
+          {label}: {formatExactAmount(balance.amount, balance.token.decimals)}{' '}
+          {balance.token.symbol}
         </>
       ) : (
         <>{label}: 0.00</>
@@ -786,7 +785,7 @@ function ReviewDetails({
       ...fees,
       interchainQuote: interchainQuote || fees.interchainQuote,
     })
-      .map((fee) => `${fee.getDecimalFormattedAmount().toFixed(8)} ${fee.token.symbol}`)
+      .map((fee) => `${formatExactAmount(fee.amount, fee.token.decimals)} ${fee.token.symbol}`)
       .join(', ');
 
     return {
@@ -857,7 +856,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Local Gas (est.)</span>
                       <span>
-                        {`${fees.localQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.localQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${fees.localQuote.token.symbol || ''}`}
                         <UsdLabel tokenAmount={fees.localQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -866,7 +865,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Interchain Gas</span>
                       <span>
-                        {`${fees.interchainQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.interchainQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${fees.interchainQuote.token.symbol || ''}`}
                         <UsdLabel tokenAmount={fees.interchainQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -875,7 +874,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Token Fee</span>
                       <span>
-                        {`${fees.tokenFeeQuote.getDecimalFormattedAmount().toFixed(8) || '0'} ${fees.tokenFeeQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${fees.tokenFeeQuote.token.symbol || ''}`}
                         <UsdLabel tokenAmount={fees.tokenFeeQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -1032,7 +1031,7 @@ async function validateForm(
       connectedDestinationToken,
     );
     if (rateLimitRemaining !== null && BigInt(amountWei) > rateLimitRemaining) {
-      const available = formatRateLimitAmount(rateLimitRemaining, transferToken.decimals);
+      const available = formatExactAmount(rateLimitRemaining, transferToken.decimals);
       return [
         { amount: `Above the daily limit: ${available} ${transferToken.symbol} available now` },
         null,
@@ -1114,10 +1113,9 @@ async function enrichBalanceError(
       : await igpQuote.token.getBalance(warpCore.multiProvider, sender);
     const deficit = igpQuote.amount - balance.amount;
     if (deficit > 0n) {
-      const deficitAmount = new TokenAmount(deficit, igpQuote.token);
       return {
         ...result,
-        amount: `Insufficient ${igpQuote.token.symbol} for interchain gas (need ${deficitAmount.getDecimalFormattedAmount().toFixed(4)} more ${igpQuote.token.symbol})`,
+        amount: `Insufficient ${igpQuote.token.symbol} for interchain gas (need ${formatExactAmount(deficit, igpQuote.token.decimals)} more ${igpQuote.token.symbol})`,
       };
     }
   } catch (e) {
