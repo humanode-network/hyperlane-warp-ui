@@ -287,24 +287,24 @@ Chain Edit Modal widget style overrides.
 Many selectors below target widget internals (.htw-*); revisit during @humanode-hyperlane/widgets upgrades.
 */
 .chain-edit-container {
-  font-family: var(--font-secondary, 'Inter Variable', system-ui, sans-serif);
+  font-family: var(--font-secondary, 'Outfit Variable', system-ui, sans-serif);
 }
 
 /* Section headers */
 .chain-edit-container h2 {
-  font-family: var(--font-secondary, 'Inter Variable', system-ui, sans-serif);
+  font-family: var(--font-secondary, 'Outfit Variable', system-ui, sans-serif);
   font-size: 1rem;
 }
 
 .chain-edit-container h3 {
-  font-family: var(--font-secondary, 'Inter Variable', system-ui, sans-serif);
+  font-family: var(--font-secondary, 'Outfit Variable', system-ui, sans-serif);
   color: var(--color-gray-500, #6b7280);
 }
 
 /* Text inputs */
 .chain-edit-container input[type='text'],
 .chain-edit-container textarea {
-  font-family: var(--font-primary, 'Fira Code Variable', monospace);
+  font-family: var(--font-primary, 'Geist Mono Variable', monospace);
   border-color: #d1d5db;
   border-radius: 4px;
   font-size: 0.8125rem;
@@ -318,7 +318,7 @@ Many selectors below target widget internals (.htw-*); revisit during @humanode-
 
 /* Buttons inside the widget */
 .chain-edit-container button {
-  font-family: var(--font-secondary, 'Inter Variable', system-ui, sans-serif);
+  font-family: var(--font-secondary, 'Outfit Variable', system-ui, sans-serif);
 }
 
 /* Links */

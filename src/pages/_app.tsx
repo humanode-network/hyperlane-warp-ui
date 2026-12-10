@@ -3,8 +3,8 @@ import { useIsSsr } from '@humanode-hyperlane/widgets';
 import '@humanode-hyperlane/widgets/styles.css';
 // The app's two typefaces, from their packages: the files are in the build,
 // served from the app's own origin.
-import '@fontsource-variable/fira-code';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/outfit';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { AppProps } from 'next/app';
 import { useRouter } from 'next/router';

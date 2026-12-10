@@ -8,8 +8,9 @@ module.exports = {
   darkMode: ['selector', '[data-theme-mode="dark"]'],
   theme: {
     fontFamily: {
-      primary: ['Fira Code Variable', 'system-ui', 'sans-serif'],
-      secondary: ['Inter Variable', 'system-ui', 'sans-serif'],
+      // Outfit for words; Geist Mono for data, such as addresses and hashes
+      primary: ['Outfit Variable', 'system-ui', 'sans-serif'],
+      secondary: ['Outfit Variable', 'system-ui', 'sans-serif'],
       serif: ['Garamond', 'serif'],
     },
     screens: {
