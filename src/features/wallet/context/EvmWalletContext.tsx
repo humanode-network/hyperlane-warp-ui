@@ -1,6 +1,6 @@
 import { MultiProtocolProvider } from '@humanode-hyperlane/sdk';
 import { getWagmiChainConfigs } from '@humanode-hyperlane/widgets/walletIntegrations/ethereum';
-import { RainbowKitProvider, connectorsForWallets, lightTheme } from '@rainbow-me/rainbowkit';
+import { RainbowKitProvider, connectorsForWallets, darkTheme } from '@rainbow-me/rainbowkit';
 
 import '@rainbow-me/rainbowkit/styles.css';
 import {
@@ -75,6 +75,18 @@ function initWagmi(multiProvider: MultiProtocolProvider, e2e: boolean) {
   return { wagmiConfig, chains };
 }
 
+const darkBase = darkTheme({
+  accentColor: Color.primary['500'],
+  accentColorForeground: '#06060a',
+  borderRadius: 'medium',
+  fontStack: 'system',
+});
+const rainbowTheme = {
+  ...darkBase,
+  colors: { ...darkBase.colors, modalBackground: '#0e0e13' },
+  fonts: { body: "'Outfit Variable', system-ui, sans-serif" },
+};
+
 export function EvmWalletContext({ children }: PropsWithChildren<unknown>) {
   const multiProvider = useMultiProvider();
   const e2e = isE2EMode();
@@ -83,11 +95,8 @@ export function EvmWalletContext({ children }: PropsWithChildren<unknown>) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <RainbowKitProvider
-        theme={lightTheme({
-          accentColor: Color.primary['500'],
-          borderRadius: 'small',
-          fontStack: 'system',
-        })}
+        // The Humanode look: a dark window, the orange accent with dark labels, Outfit
+        theme={rainbowTheme}
       >
         {e2e && <E2EAutoConnectEvm />}
         {children}
