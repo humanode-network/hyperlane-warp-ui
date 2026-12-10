@@ -26,22 +26,37 @@ import { MOCK_EVM_ADDRESS } from '../_e2e/constants';
 import { E2EAutoConnectEvm } from '../_e2e/E2EAutoConnectEvm';
 import { isE2EMode } from '../_e2e/isE2E';
 
+type WalletGroups = Parameters<typeof connectorsForWallets>[0];
+
+/**
+ * The EVM wallets the connect window offers. Every wallet but the injected one reaches the page
+ * through WalletConnect, at least as its fallback, and RainbowKit throws while setting one up
+ * with no WalletConnect project ID. So with no ID (the WALLET_CONNECT_ID setting) only the
+ * injected wallets are offered: a browser extension's, or a wallet app's own browser.
+ */
+export function evmWalletGroups(walletConnectProjectId: string): WalletGroups {
+  if (!walletConnectProjectId) {
+    return [{ groupName: 'Installed', wallets: [injectedWallet] }];
+  }
+  return [
+    {
+      groupName: 'Recommended',
+      wallets: [metaMaskWallet, injectedWallet, walletConnectWallet, ledgerWallet],
+    },
+    {
+      groupName: 'More',
+      wallets: [binanceWallet, coinbaseWallet, rainbowWallet, trustWallet, argentWallet],
+    },
+  ];
+}
+
 function initWagmi(multiProvider: MultiProtocolProvider, e2e: boolean) {
   const chains = getWagmiChainConfigs(multiProvider);
 
-  const baseConnectors = connectorsForWallets(
-    [
-      {
-        groupName: 'Recommended',
-        wallets: [metaMaskWallet, injectedWallet, walletConnectWallet, ledgerWallet],
-      },
-      {
-        groupName: 'More',
-        wallets: [binanceWallet, coinbaseWallet, rainbowWallet, trustWallet, argentWallet],
-      },
-    ],
-    { appName: APP_NAME, projectId: config.walletConnectProjectId },
-  );
+  const baseConnectors = connectorsForWallets(evmWalletGroups(config.walletConnectProjectId), {
+    appName: APP_NAME,
+    projectId: config.walletConnectProjectId,
+  });
 
   const connectors = e2e
     ? [mock({ accounts: [MOCK_EVM_ADDRESS], features: { reconnect: true } })]
