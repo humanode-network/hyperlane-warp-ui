@@ -8,6 +8,22 @@ import { defineConfig, devices } from '@playwright/test';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+// The settings of the tests' own deployment of the app, which has none built
+// in: what the form starts on and what the pickers put first. They are set
+// here for the tests, which read them through src/consts/config, and handed to
+// the app: the container gets each by name, and `pnpm dev` inherits them.
+const E2E_APP_SETTINGS: Record<string, string> = {
+  DEFAULT_ORIGIN_TOKEN: 'base-USDC',
+  DEFAULT_DESTINATION_TOKEN: 'humanode-USDC',
+  FEATURED_CHAINS: 'humanode,base',
+  FEATURED_TOKENS:
+    'base-USDC,humanode-USDC,base-HMND,humanode-HMND,base-UNI-V2,humanode-HMND-USDC-LP',
+};
+for (const [name, value] of Object.entries(E2E_APP_SETTINGS)) process.env[name] ??= value;
+const E2E_APP_SETTINGS_ENV = Object.keys(E2E_APP_SETTINGS)
+  .map((name) => `--env ${name}`)
+  .join(' ');
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -82,12 +98,13 @@ export default defineConfig({
     // CI serves what is deployed: the static export (`pnpm build`, out/) in the
     // app's image, by its Caddy, with its headers and its /config.js. Set
     // E2E_USE_PROD=1 locally to match CI if you're chasing dev-only flakes;
-    // it needs out/ built and Docker. The app does not start without a
-    // WalletConnect project id, a deploy-time setting: the container is given
-    // the environment's, or a stand-in, which no test connects with.
+    // it needs out/ built and Docker. The container is given a WalletConnect
+    // project id, a deploy-time setting, the environment's or a stand-in which
+    // no test connects with, so that the tests see the full list of wallets,
+    // and the settings above.
     command:
       process.env.CI || process.env.E2E_USE_PROD === '1'
-        ? 'docker build --tag hyperlane-warp-ui-e2e . && docker run --rm --publish 3000:3000 --env WALLET_CONNECT_ID="${WALLET_CONNECT_ID:-e2e-tests-without-a-walletconnect-project}" hyperlane-warp-ui-e2e'
+        ? `docker build --tag hyperlane-warp-ui-e2e . && docker run --rm --publish 3000:3000 --env WALLET_CONNECT_ID="\${WALLET_CONNECT_ID:-e2e-tests-without-a-walletconnect-project}" ${E2E_APP_SETTINGS_ENV} hyperlane-warp-ui-e2e`
         : 'pnpm dev',
     url: 'http://localhost:3000',
     timeout: 180_000,

@@ -18,3 +18,12 @@ export function deployTimeSetting(name: string): string | undefined {
   const value = window.__APP_CONFIG__?.[name];
   return value === undefined || value === '' ? undefined : value;
 }
+
+// The items of a setting that holds a list, separated by commas: trimmed, in
+// order, none empty; no item where the setting is unset.
+export function listSetting(value: string | undefined): string[] {
+  return (value ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}

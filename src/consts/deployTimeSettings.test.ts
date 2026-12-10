@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { deployTimeSetting } from './deployTimeSettings';
+import { deployTimeSetting, listSetting } from './deployTimeSettings';
 
 const NAME = 'WALLET_CONNECT_ID';
 
@@ -26,5 +26,17 @@ describe('deployTimeSetting', () => {
 
   it('gives nothing outside a browser', () => {
     expect(deployTimeSetting(NAME)).toBeUndefined();
+  });
+});
+
+describe('listSetting', () => {
+  it('gives the items between the commas, trimmed, in order', () => {
+    expect(listSetting('humanode, base ,')).toEqual(['humanode', 'base']);
+  });
+
+  it('gives no item for an unset or empty setting', () => {
+    expect(listSetting(undefined)).toEqual([]);
+    expect(listSetting('')).toEqual([]);
+    expect(listSetting(' , ')).toEqual([]);
   });
 });

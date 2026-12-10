@@ -2,7 +2,7 @@ import { ChainMap } from '@humanode-hyperlane/sdk';
 import { ProtocolType } from '@humanode-hyperlane/utils';
 
 import { ADDRESS_BLACKLIST } from './blacklist';
-import { deployTimeSetting } from './deployTimeSettings';
+import { deployTimeSetting, listSetting } from './deployTimeSettings';
 
 const isDevMode = process.env.NODE_ENV === 'development';
 const version = process.env.APP_VERSION || '2.0.0';
@@ -26,6 +26,20 @@ const termsOfServiceUrl =
   (deployTimeSetting('TERMS_OF_SERVICE_URL') ?? process.env.TERMS_OF_SERVICE_URL) || undefined;
 const privacyNoticeUrl =
   (deployTimeSetting('PRIVACY_NOTICE_URL') ?? process.env.PRIVACY_NOTICE_URL) || undefined;
+// What a deployment starts its visitors on and puts first. Each is its own to
+// say, and none has a default: one build serves every environment, whose chains
+// and tokens differ.
+const defaultOriginToken =
+  (deployTimeSetting('DEFAULT_ORIGIN_TOKEN') ?? process.env.DEFAULT_ORIGIN_TOKEN) || undefined;
+const defaultDestinationToken =
+  (deployTimeSetting('DEFAULT_DESTINATION_TOKEN') ?? process.env.DEFAULT_DESTINATION_TOKEN) ||
+  undefined;
+const featuredChains = listSetting(
+  deployTimeSetting('FEATURED_CHAINS') ?? process.env.FEATURED_CHAINS,
+);
+const featuredTokens = listSetting(
+  deployTimeSetting('FEATURED_TOKENS') ?? process.env.FEATURED_TOKENS,
+);
 const aleoNetwork =
   (deployTimeSetting('ALEO_NETWORK') ?? process.env.ALEO_NETWORK) === 'testnet'
     ? 'testnet'
@@ -34,8 +48,8 @@ const aleoNetwork =
 interface Config {
   addressBlacklist: string[]; // A list of addresses that are blacklisted and cannot be used in the app
   chainWalletWhitelists: ChainMap<string[]>; // A map of chain names to a list of wallet names that work for it
-  defaultOriginToken: string | undefined; // The initial origin token to show when app first loads (format: chainName-symbol, e.g. "ethereum-hyper")
-  defaultDestinationToken: string | undefined; // The initial destination token to show when app first loads (format: chainName-symbol, e.g. "bsc-hyper")
+  defaultOriginToken: string | undefined; // Optional: the origin token the form starts on (format: chainName-symbol, e.g. "ethereum-hyper"). With none, the first featured token that has a route, or else the first token that has one
+  defaultDestinationToken: string | undefined; // Optional: the destination token the form starts on (format: chainName-symbol, e.g. "bsc-hyper"). With none, the first token the origin has a route to
   explorerApiUrl: string | undefined; // Optional URL of a Hyperlane Explorer GraphQL API, asked for the connected wallets' transfer history and for each transfer's delivery. With none, the history is the one kept in the browser, and nothing is asked
   relayApiUrl: string | undefined; // Optional URL for the Hyperlane Relayer API
   isDevMode: boolean; // Enables some debug features in the app
@@ -49,8 +63,8 @@ interface Config {
   walletConnectProjectId: string; // Project ID provided by walletconnect
   walletProtocols: ProtocolType[] | undefined; // Wallet Protocols to show in the wallet connect modal. Leave undefined to include all of them
   rpcOverrides: string; // JSON string containing a map of chain names to an object with an URL for RPC overrides (For an example check the .env.example file)
-  featuredChains: string[]; // Chains to pin at the top of the default chain picker sort
-  featuredTokens: string[]; // List of featured tokens to prioritize in token picker (format: "chainName-symbol")
+  featuredChains: string[]; // Optional: chains to pin at the top of the default chain picker sort, a comma-separated list. With none, no chain is pinned
+  featuredTokens: string[]; // Optional: tokens to list first in the token picker, a comma-separated list (format: "chainName-symbol"). With none, every token is listed
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
   termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
   privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set
@@ -62,8 +76,8 @@ export const config: Config = Object.freeze({
   chainWalletWhitelists,
   explorerApiUrl,
   relayApiUrl,
-  defaultOriginToken: 'base-USDC',
-  defaultDestinationToken: 'humanode-USDC',
+  defaultOriginToken,
+  defaultDestinationToken,
   isDevMode,
   registryUrl,
   registryBranch,
@@ -85,15 +99,6 @@ export const config: Config = Object.freeze({
   rpcOverrides,
   termsOfServiceUrl,
   privacyNoticeUrl,
-  featuredChains: ['humanode', 'base'],
-  featuredTokens: [
-    'base-USDC',
-    'humanode-USDC',
-
-    'base-HMND',
-    'humanode-HMND',
-
-    'base-UNI-V2',
-    'humanode-HMND-USDC-LP',
-  ],
+  featuredChains,
+  featuredTokens,
 });

@@ -54,7 +54,11 @@ const nextConfig = {
       [
         'ALEO_NETWORK',
         'CHAIN_WALLET_WHITELISTS',
+        'DEFAULT_DESTINATION_TOKEN',
+        'DEFAULT_ORIGIN_TOKEN',
         'EXPLORER_API_URL',
+        'FEATURED_CHAINS',
+        'FEATURED_TOKENS',
         'GITHUB_PROXY',
         'PRIVACY_NOTICE_URL',
         'REGISTRY_BRANCH',

@@ -1,4 +1,4 @@
-import { deployTimeSetting } from './deployTimeSettings';
+import { deployTimeSetting, listSetting } from './deployTimeSettings';
 
 /**
  * Reads the WARP_ROUTE_WHITELIST setting: warp route IDs separated by commas, such as
@@ -6,10 +6,7 @@ import { deployTimeSetting } from './deployTimeSettings';
  * the setting is unset or names no route.
  */
 export function parseWarpRouteWhitelist(setting: string | undefined): Array<string> | null {
-  const routeIds = (setting ?? '')
-    .split(',')
-    .map((id) => id.trim())
-    .filter(Boolean);
+  const routeIds = listSetting(setting);
   return routeIds.length ? routeIds : null;
 }
 
