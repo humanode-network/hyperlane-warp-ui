@@ -244,3 +244,161 @@ html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-accent-gradient:dis
 html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-accent-gradient:disabled * {
   color: #b4b4b8 !important;
 }
+
+/*
+Windows, menus and type
+=======================
+*/
+
+/* Overlays are opaque: nothing shows through the picker, the transfer window or the sidebar */
+html[data-theme-mode='dark'] {
+  --dark-surface: #0e0e13;
+  --dark-surface-card: #0b0b10;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .sidebar-menu {
+  background-color: #0e0e13 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .sidebar-menu-collapse {
+  background-color: #0e0e13 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-details-modal .bg-card-gradient {
+  background: #0b0b10 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal .htw-bg-gray-100,
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal .bg-gray-100,
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal.bg-gray-100 {
+  background: #15151b !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal .bg-white {
+  background: #0e0e13 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-fade,
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-fade {
+  display: none;
+}
+
+/* Words in Outfit (font-primary is Outfit); Geist Mono only on data */
+html[data-theme-mode='dark'] body:not(.embed-mode) {
+  font-variant-numeric: tabular-nums;
+}
+/* Mono only where a string is checked character by character: addresses and hashes.
+   Amounts, fees and times are Outfit with tabular figures. */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-details-modal .truncate.text-xs,
+html[data-theme-mode='dark'] body:not(.embed-mode) .data-mono {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-review-panel p.flex {
+  gap: 12px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-details-modal label {
+  color: rgba(255, 255, 255, 0.68) !important;
+  letter-spacing: 0;
+}
+
+/* Token picker: one rounded hairline frame, quiet search fields, og only on focus */
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal:not(.bg-gray-100),
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-modal {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 18px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-modal .token-picker-modal {
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal input,
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-search-input {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal input:focus,
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-search-input:focus {
+  border-color: #f96627 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-header,
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-modal .border-gray-100,
+html[data-theme-mode='dark'] body:not(.embed-mode) .chain-picker-modal .border-gray-200,
+html[data-theme-mode='dark'] body:not(.embed-mode) .token-picker-chain-row {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Fees in secondary text, errors in rose */
+html[data-theme-mode='dark'] body:not(.embed-mode) .fee-section-btn.fee-section-btn,
+html[data-theme-mode='dark'] body:not(.embed-mode) .fee-section-btn.fee-section-btn * {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .fee-section-btn.fee-section-btn path {
+  fill: rgba(255, 255, 255, 0.68) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .text-red-500,
+html[data-theme-mode='dark'] body:not(.embed-mode) .text-red-600 {
+  color: #f43f5e !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .border-red-500 {
+  border-color: #f43f5e !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link.wallet-connect-link,
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link.wallet-connect-link * {
+  color: #ffffff !important;
+}
+
+/* The chain field has no frame of its own inside a panel */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-section .transfer-chain-field {
+  border-color: transparent !important;
+}
+
+/* Dropdown and mobile menu: hairline frame. The menu container takes focus when it opens, and
+   its outline would frame the whole menu; the items keep their own focus styles */
+html[data-theme-mode] body:not(.embed-mode) .wallet-dropdown-menu,
+html[data-theme-mode] body:not(.embed-mode) header [role='menu'] {
+  outline: none !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-dropdown-menu,
+html[data-theme-mode='dark'] body:not(.embed-mode) header [role='menu'] {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  background: #0e0e13 !important;
+  border-radius: 10px;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-dropdown-separator {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Solid primary buttons (Save, active filter chip): the brand gradient with a dark label */
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  button.bg-primary-500:not(.secondary-action):not(:disabled) {
+  background-image: linear-gradient(120deg, #fd8345, #f96627) !important;
+  border-radius: 11px;
+  font-family: 'Outfit Variable', system-ui, sans-serif;
+  font-weight: 600;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-primary-500:disabled {
+  background: #1f1f24 !important;
+  border-radius: 11px;
+}
+
+/* Addresses: no underline at rest, og on hover; smaller chevrons */
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link,
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link * {
+  text-decoration: none !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link.wallet-connect-link:hover,
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .wallet-connect-link.wallet-connect-link:hover
+  * {
+  color: #f96627 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-token-chevron svg {
+  width: 9px;
+  height: 12px;
+}
+
+/* The empty header strip of the transfer window */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-details-modal .panel-header:empty {
+  display: none;
+}
