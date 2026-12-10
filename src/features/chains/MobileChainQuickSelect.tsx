@@ -63,7 +63,7 @@ export function MobileChainQuickSelect({
         onClick={() => onSelectChain(null)}
         className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
           selectedChain === null
-            ? 'bg-blue-100 text-blue-700'
+            ? 'bg-primary-500 text-white'
             : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
         }`}
       >
@@ -77,7 +77,7 @@ export function MobileChainQuickSelect({
           type="button"
           onClick={() => onSelectChain(chain)}
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-            selectedChain === chain.name ? 'bg-blue-100' : 'bg-gray-100 hover:bg-gray-200'
+            selectedChain === chain.name ? 'bg-primary-500/30' : 'bg-gray-100 hover:bg-gray-200'
           }`}
           title={chain.displayName}
         >

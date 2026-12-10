@@ -69,8 +69,8 @@ body.embed-mode .hover\:text-primary-700:hover path {
 }
 
 /* Hardcoded primary/accent hex in SVG attributes */
-body.embed-mode svg path[fill='#9A0DFF'],
-body.embed-mode svg path[fill='#9a0dff'],
+body.embed-mode svg path[fill='#F96627'],
+body.embed-mode svg path[fill='#f96627'],
 body.embed-mode svg path[fill='#A62AFF'],
 body.embed-mode svg path[fill='#a62aff'] {
   fill: var(--embed-accent) !important;

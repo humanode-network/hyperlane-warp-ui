@@ -71,28 +71,29 @@ export function shiftColor(hex: string, amount: number): string {
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
 
+// Humanode design system colours
 const LIGHT_DEFAULTS: EmbedTheme = {
-  accent: '#9a0dff',
-  accentLight: '#c97eff',
-  accentDark: '#7211b9',
+  accent: '#f96627',
+  accentLight: '#fd8345',
+  accentDark: '#e03430',
   bg: 'transparent',
   card: '#ffffff',
   text: '#010101',
-  buttonText: '#ffffff',
+  buttonText: '#06060a',
   border: '#bfbfbf40',
   error: '#dc2626',
 };
 
 const DARK_DEFAULTS: EmbedTheme = {
-  accent: '#9a0dff',
-  accentLight: '#c97eff',
-  accentDark: '#7211b9',
-  bg: '#1a1a2e',
-  card: '#16213e',
-  text: '#e0e0e0',
-  buttonText: '#ffffff',
+  accent: '#f96627',
+  accentLight: '#fd8345',
+  accentDark: '#e03430',
+  bg: '#06060a',
+  card: '#0e0e13',
+  text: '#ffffff',
+  buttonText: '#06060a',
   border: '#ffffff20',
-  error: '#ef4444',
+  error: '#f43f5e',
 };
 
 /** Allowed values for the mode param. */

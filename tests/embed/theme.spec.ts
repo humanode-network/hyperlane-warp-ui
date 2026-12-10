@@ -16,8 +16,8 @@ test.describe('Theme Tests', () => {
       getComputedStyle(document.body).getPropertyValue('--embed-accent').trim(),
     );
 
-    // Should equal '#9A0DFF' (case-insensitive)
-    expect(accent.toLowerCase()).toBe('#9a0dff');
+    // Should equal '#F96627' (case-insensitive)
+    expect(accent.toLowerCase()).toBe('#f96627');
   });
 
   test('should apply custom accent color from URL param', async ({ page }) => {
@@ -48,16 +48,16 @@ test.describe('Theme Tests', () => {
       getComputedStyle(document.body).getPropertyValue('--embed-bg').trim(),
     );
 
-    // Should equal '#1a1a2e'
-    expect(bg).toBe('#1a1a2e');
+    // Should equal '#06060a'
+    expect(bg).toBe('#06060a');
 
     // Evaluate: getComputedStyle(document.body).getPropertyValue('--embed-text').trim()
     const text = await page.evaluate(() =>
       getComputedStyle(document.body).getPropertyValue('--embed-text').trim(),
     );
 
-    // Should equal '#e0e0e0'
-    expect(text).toBe('#e0e0e0');
+    // Should equal '#ffffff'
+    expect(text).toBe('#ffffff');
   });
 
   test('should fall back to default for invalid hex param', async ({ page }) => {
@@ -72,8 +72,8 @@ test.describe('Theme Tests', () => {
       getComputedStyle(document.body).getPropertyValue('--embed-accent').trim(),
     );
 
-    // Should equal '#9A0DFF' (the default, since 'not-a-color' fails hex validation)
-    expect(accent.toLowerCase()).toBe('#9a0dff');
+    // Should equal '#F96627' (the default, since 'not-a-color' fails hex validation)
+    expect(accent.toLowerCase()).toBe('#f96627');
   });
 
   test('should apply custom error color', async ({ page }) => {
