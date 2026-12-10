@@ -171,3 +171,76 @@ html[data-theme-mode='dark']
   * {
   color: #ffffff !important;
 }
+
+/*
+Colour by meaning
+=================
+The panels' light and the Bridge line between them are in the accent orange (og2 -> og), the
+same for every chain: the app knows no chain by name, and has no colour of its own for one.
+States: emerald = success, rose = error. Links are white; actions stay orange.
+*/
+/* The accent, as R, G, B, for the panels' light and frames */
+html[data-theme-mode='dark'] {
+  --panel-accent: 249, 102, 39;
+}
+
+/* The Bridge line between the panels */
+html[data-theme-mode='dark'] body:not(.embed-mode) .swap-chains-row::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .swap-chains-button {
+  position: relative;
+  border-radius: 9999px;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: #06060a !important;
+}
+
+/* Links are white; only actions are orange */
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link,
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link * {
+  color: #ffffff !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .wallet-connect-link path {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Transfer stages: orange segments, the last one (Relayed) emerald */
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .transfer-details-modal
+  .htw-flex-1
+  > .bg-accent-gradient {
+  background: #f96627 !important;
+}
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  .transfer-details-modal
+  .htw-flex-1:last-child
+  > .bg-accent-gradient {
+  background: #34d399 !important;
+}
+
+/* Toasts by state */
+html[data-theme-mode='dark'] {
+  --toastify-color-success: #34d399;
+  --toastify-color-error: #f43f5e;
+  --toastify-color-progress-light: linear-gradient(to right, #fd8345, #f96627);
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) ::selection {
+  background: rgba(249, 102, 39, 0.3);
+}
+
+/* Disabled actions (e.g. "Route is not supported"): never the action gradient; grey with readable text */
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-accent-gradient:disabled {
+  background: #1f1f24 !important;
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-accent-gradient:disabled,
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-accent-gradient:disabled * {
+  color: #b4b4b8 !important;
+}
