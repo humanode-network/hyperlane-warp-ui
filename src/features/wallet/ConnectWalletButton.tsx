@@ -19,7 +19,7 @@ export function ConnectWalletButton() {
       multiProvider={multiProvider}
       onClickWhenUnconnected={() => setShowEnvSelectModal(true)}
       onClickWhenConnected={() => setIsSideBarOpen(true)}
-      className="rounded-lg bg-accent-gradient shadow-accent-glow"
+      className="header-wallet-button rounded-lg bg-accent-gradient shadow-accent-glow"
       countClassName="bg-white/20"
       chainName={originChainName}
     />

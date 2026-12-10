@@ -233,7 +233,7 @@ function SwapTokensButton({ disabled }: { disabled?: boolean }) {
   }, [disabled, values, tokenMap, setValues, multiProvider]);
 
   return (
-    <div className="relative z-10 -my-3 flex justify-center">
+    <div className="swap-chains-row relative z-10 -my-3 flex justify-center">
       <button
         type="button"
         onClick={onSwap}
@@ -298,7 +298,7 @@ function OriginTokenCard({
 
         <div className="transfer-divider my-2.5 h-px bg-primary-50 dark:bg-primary-300/[0.22]" />
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="transfer-amount-row flex items-center justify-between gap-2">
           <TextField
             name="amount"
             placeholder="0"
@@ -710,7 +710,7 @@ function ButtonSection({
           type="button"
           color="primary"
           onClick={onEdit}
-          className="px-6 py-1.5 font-secondary"
+          className="secondary-action px-6 py-1.5 font-secondary"
           icon={<ChevronIcon direction="w" width={10} height={6} color={Color.white} />}
         >
           <span>Edit</span>
@@ -838,7 +838,7 @@ function ReviewDetails({
                   {destinationToken?.addressOrDenom && (
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Remote Token</span>
-                      <span>{destinationToken.addressOrDenom}</span>
+                      <span className="data-mono">{destinationToken.addressOrDenom}</span>
                     </p>
                   )}
 

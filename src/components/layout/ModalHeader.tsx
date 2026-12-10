@@ -3,7 +3,12 @@ import { ReactNode } from 'react';
 
 export function ModalHeader({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <div className={clsx('flex items-center gap-2 bg-accent-gradient px-4 py-1', className)}>
+    <div
+      className={clsx(
+        'panel-header flex items-center gap-2 bg-accent-gradient px-4 py-1',
+        className,
+      )}
+    >
       {children && (
         <>
           <div className="h-2 w-2 rounded-full bg-white" />
