@@ -9,7 +9,7 @@ import { getCosmosKitChainConfigs } from '@humanode-hyperlane/widgets/walletInte
 import '@interchain-ui/react/styles';
 import { PropsWithChildren, useMemo } from 'react';
 
-import { APP_DESCRIPTION, APP_NAME, APP_URL } from '../../../consts/app';
+import { APP_DESCRIPTION, APP_NAME } from '../../../consts/app';
 import { config } from '../../../consts/config';
 import { useMultiProvider } from '../../chains/hooks';
 import { E2EAutoConnectCosmos } from '../_e2e/E2EAutoConnectCosmos';
@@ -58,7 +58,8 @@ export function CosmosWalletContext({ children }: PropsWithChildren<unknown>) {
             metadata: {
               name: APP_NAME,
               description: APP_DESCRIPTION,
-              url: APP_URL,
+              // The site's own address: the app is served on more than one host
+              url: window.location.origin,
               icons: [],
             },
           },

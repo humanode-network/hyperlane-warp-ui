@@ -1,12 +1,9 @@
 import { DropdownMenu } from '@humanode-hyperlane/widgets';
-import Image from 'next/image';
 import Link from 'next/link';
 
+import { APP_NAME } from '../../consts/app';
 import { useTheme } from '../../features/theme/ThemeContext';
 import { ConnectWalletButton } from '../../features/wallet/ConnectWalletButton';
-import Logo from '../../images/logos/app-logo.svg';
-import Name from '../../images/logos/app-name.svg';
-import Title from '../../images/logos/app-title.svg';
 import { HamburgerIcon } from '../icons/HamburgerIcon';
 import { NavItem, navLinks } from './Nav';
 
@@ -19,8 +16,8 @@ export function Header() {
     <header className="relative flex w-full items-center justify-between bg-primary-25 px-4 py-3 shadow-app-header lg:justify-center lg:bg-transparent lg:px-6 lg:pb-2 lg:pt-3 lg:shadow-none dark:border-b dark:border-primary-300/[0.24] dark:bg-background/[0.88] dark:shadow-app-header-dark lg:dark:border-b-0 lg:dark:bg-transparent lg:dark:shadow-none">
       {/* Mobile/Tablet: Logo + Hamburger Menu */}
       <div className="flex items-center gap-3 lg:hidden">
-        <Link href="/" aria-label="Homepage">
-          <Image src={Logo} width={36} alt="" className="h-auto" />
+        <Link href="/" aria-label="Homepage" className={`${styles.appName} text-xl`}>
+          {APP_NAME}
         </Link>
         <DropdownMenu
           button={<HamburgerIcon width={20} height={19} />}
@@ -37,12 +34,12 @@ export function Header() {
       </div>
 
       {/* Desktop: Centered Logo */}
-      <Link href="/" aria-label="Homepage" className="hidden flex-col py-2 lg:flex">
-        <div className="flex items-end">
-          <Image src={Logo} width={46} alt="" className="h-auto" />
-          <Image src={Name} width={150} alt="" className="ml-1.5" />
-        </div>
-        <Image src={Title} width={43} alt="" className="self-end" />
+      <Link
+        href="/"
+        aria-label="Homepage"
+        className={`${styles.appName} hidden py-2 text-4xl lg:block`}
+      >
+        {APP_NAME}
       </Link>
 
       <div className="flex items-center gap-2 lg:absolute lg:right-12">
@@ -62,6 +59,8 @@ export function Header() {
 }
 
 const styles = {
+  // The app's name in words: it has no logo of its own
+  appName: 'font-secondary font-medium tracking-wide text-primary-500 dark:text-primary-50',
   themeToggle:
     'rounded-md border border-primary-500/35 bg-white/85 px-2.5 py-1 text-xs font-medium capitalize text-primary-900 transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-primary-300/70 hover:bg-gray-950/90 hover:text-primary-25 focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_rgba(154,13,255,0.25)] dark:border-primary-300/45 dark:bg-black/75 dark:text-primary-50 dark:hover:border-primary-500/55 dark:hover:bg-white/95 dark:hover:text-primary-900 dark:focus-visible:shadow-[0_0_0_2px_rgba(185,89,255,0.35)]',
 };

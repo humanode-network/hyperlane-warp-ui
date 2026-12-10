@@ -1,6 +1,6 @@
 import { Head, Html, Main, NextScript } from 'next/document';
 
-import { APP_DESCRIPTION, APP_NAME, APP_URL, BRAND_COLOR } from '../consts/app';
+import { APP_DESCRIPTION, APP_NAME, BRAND_COLOR } from '../consts/app';
 
 export default function Document() {
   return (
@@ -18,17 +18,17 @@ export default function Document() {
         <meta name="theme-color" content="#ffffff" />
 
         <meta name="application-name" content={APP_NAME} />
-        <meta name="keywords" content={APP_NAME + ' Hyperlane Token Bridge Interchain App'} />
+        <meta name="keywords" content={APP_NAME + ' Humanode Base Token Bridge'} />
         <meta name="description" content={APP_DESCRIPTION} />
 
         <meta name="HandheldFriendly" content="true" />
         <meta name="apple-mobile-web-app-title" content={APP_NAME} />
         <meta name="mobile-web-app-capable" content="yes" />
 
-        <meta property="og:url" content={APP_URL} />
+        {/* No og:url and no og:image: both take an absolute URL, and the page is exported once
+            for every host it is served on. */}
         <meta property="og:title" content={APP_NAME} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`${APP_URL}/logo.png`} />
         <meta property="og:description" content={APP_DESCRIPTION} />
         {/* Synchronous same-origin script — blocks rendering to set theme before first paint.
             Inline version would be blocked by CSP (no unsafe-inline in script-src). */}
