@@ -13,8 +13,10 @@ test.describe('Token Selection - Search Tokens', () => {
     // Type in token search
     await page.getByPlaceholder('Search Name, Symbol, or Contract Address').fill('HMND');
 
-    // Should show HMND tokens in the list, and none of the others
-    await expect(page.locator('.token-picker-symbol', { hasText: 'HMND' }).first()).toBeVisible();
-    await expect(page.locator('.token-picker-symbol', { hasText: 'UNI-V2' })).toHaveCount(0);
+    // Should show the HMND tokens (eHMND, HMND) and the LP token, whose names hold HMND,
+    // and not USDC
+    await expect(page.locator('.token-picker-symbol', { hasText: /^eHMND$/ }).first()).toBeVisible();
+    await expect(page.locator('.token-picker-symbol', { hasText: /^HMND$/ }).first()).toBeVisible();
+    await expect(page.locator('.token-picker-symbol', { hasText: /^USDC$/ })).toHaveCount(0);
   });
 });

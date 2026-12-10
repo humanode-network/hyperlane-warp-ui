@@ -10,16 +10,16 @@ test.describe('Token Selection - Select Origin Token', () => {
     await getOriginTokenButton(page).click();
     await expect(page.getByText('Select Token')).toBeVisible();
 
-    // Click on the HMND token on Humanode
-    await page.getByRole('button', { name: /humanode HMND Humanode/ }).first().click();
+    // Click on the HMND token on Humanode, shown as eHMND
+    await page.getByRole('button', { name: /humanode eHMND Humanode/ }).first().click();
 
     // Modal should close
     await expect(page.getByText('Select Token')).not.toBeVisible();
 
-    // Origin token should now show HMND on Humanode
+    // Origin token should now show eHMND on Humanode
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toHaveAttribute('data-chain', 'humanode');
-    await expect(originButton).toHaveText(/HMNDHumanode$/);
+    await expect(originButton).toHaveText(/eHMNDHumanode$/);
 
     // The default destination has no route from it: the destination follows
     // to the token the new origin does have a route to, HMND on Base.

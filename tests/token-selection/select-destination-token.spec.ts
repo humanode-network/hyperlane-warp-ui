@@ -10,15 +10,15 @@ test.describe('Token Selection - Select Destination Token', () => {
     await getDestinationTokenButton(page).click();
     await expect(page.getByText('Select Token')).toBeVisible();
 
-    // Click on the HMND token on Humanode
-    await page.getByRole('button', { name: /humanode HMND Humanode/ }).first().click();
+    // Click on the HMND token on Humanode, shown as eHMND
+    await page.getByRole('button', { name: /humanode eHMND Humanode/ }).first().click();
 
     // Modal should close
     await expect(page.getByText('Select Token')).not.toBeVisible();
 
-    // Destination token should now show HMND on Humanode
+    // Destination token should now show eHMND on Humanode
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toHaveAttribute('data-chain', 'humanode');
-    await expect(destButton).toHaveText(/HMNDHumanode$/);
+    await expect(destButton).toHaveText(/eHMNDHumanode$/);
   });
 });

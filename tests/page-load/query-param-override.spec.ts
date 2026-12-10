@@ -7,18 +7,19 @@ import { getOriginTokenButton, getDestinationTokenButton } from '../helpers/loca
 
 test.describe('Page Load - Query Param Token Override', () => {
   test('should use query params to set origin and destination tokens', async ({ page }) => {
-    // 1. Navigate to app with query params to override origin and destination tokens to HMND
+    // 1. Navigate to app with query params to override origin and destination tokens to HMND,
+    // shown as eHMND on Humanode
     await page.goto(
-      'http://localhost:3000?origin=humanode&originToken=HMND&destination=base&destinationToken=HMND',
+      'http://localhost:3000?origin=humanode&originToken=eHMND&destination=base&destinationToken=HMND',
     );
 
     // 2. Wait for 'Send' text visible
     await page.getByText('Send').first().waitFor({ state: 'visible' });
 
-    // 3. Verify origin: HMND on Humanode
+    // 3. Verify origin: eHMND on Humanode
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toHaveAttribute('data-chain', 'humanode');
-    await expect(originButton).toContainText('HMND');
+    await expect(originButton).toContainText('eHMND');
 
     // 4. Verify destination: HMND on Base
     const destButton = getDestinationTokenButton(page);
@@ -55,15 +56,15 @@ test.describe('Page Load - Query Param Token Override', () => {
 
   test('should handle partial query params (origin only)', async ({ page }) => {
     // 1. Navigate with partial query params (origin only)
-    await page.goto('http://localhost:3000?origin=humanode&originToken=HMND');
+    await page.goto('http://localhost:3000?origin=humanode&originToken=eHMND');
 
     // 2. Wait for 'Send' text visible
     await page.getByText('Send').first().waitFor({ state: 'visible' });
 
-    // 3. Verify origin: HMND on Humanode
+    // 3. Verify origin: eHMND on Humanode
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toHaveAttribute('data-chain', 'humanode');
-    await expect(originButton).toContainText('HMND');
+    await expect(originButton).toContainText('eHMND');
 
     // 4. Verify destination is visible: page.getByTestId('token-select-destination')
     await expect(page.getByTestId('token-select-destination')).toBeVisible();

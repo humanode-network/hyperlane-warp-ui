@@ -17,7 +17,7 @@ const E2E_APP_SETTINGS: Record<string, string> = {
   DEFAULT_DESTINATION_TOKEN: 'humanode-USDC',
   FEATURED_CHAINS: 'humanode,base',
   FEATURED_TOKENS:
-    'base-USDC,humanode-USDC,base-HMND,humanode-HMND,base-UNI-V2,humanode-HMND-USDC-LP',
+    'base-USDC,humanode-USDC,base-HMND,humanode-eHMND,base-HMND-USDC-LP,humanode-HMND-USDC-LP',
 };
 for (const [name, value] of Object.entries(E2E_APP_SETTINGS)) process.env[name] ??= value;
 const E2E_APP_SETTINGS_ENV = Object.keys(E2E_APP_SETTINGS)
