@@ -48,14 +48,20 @@ export function RecipientAddressModal({
   };
 
   return (
-    <Modal isOpen={isOpen} close={handleClose} panelClassname="max-w-sm p-0 overflow-hidden">
+    <Modal
+      isOpen={isOpen}
+      close={handleClose}
+      panelClassname="max-w-sm p-0 overflow-hidden dark:!bg-surface dark:ring-1 dark:ring-inset dark:ring-primary-300/25"
+    >
       <div className="flex items-center justify-between px-4 py-3">
-        <h2 className="text-lg font-medium text-gray-900">Receive Address</h2>
+        <h2 className="font-secondary text-lg font-medium text-gray-900 dark:text-foreground-primary">
+          Receive Address
+        </h2>
         <button
           type="button"
           aria-label="Close"
           onClick={handleClose}
-          className="text-gray-400 transition-colors hover:text-gray-600"
+          className="text-gray-400 transition-colors hover:text-gray-600 dark:text-foreground-secondary dark:[&_path]:fill-current"
         >
           <XIcon width={12} height={12} />
         </button>
@@ -66,10 +72,10 @@ export function RecipientAddressModal({
           value={address}
           onChange={handleAddressChange}
           placeholder="Paste Wallet Address"
-          className={`w-full rounded-lg border px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none ${
+          className={`w-full rounded-lg border px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none dark:bg-transparent dark:text-foreground-primary ${
             error
               ? 'border-red-500 focus:border-red-500'
-              : 'border-gray-300 focus:border-primary-500'
+              : 'border-gray-300 focus:border-primary-500 dark:border-primary-300/25'
           }`}
         />
         {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
