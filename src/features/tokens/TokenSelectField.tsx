@@ -206,7 +206,7 @@ function TokenButton({
 }
 
 const styles = {
-  base: 'transfer-token-field group flex w-full items-center justify-between rounded-[7px] border border-gray-400/25 px-1.5 py-2 shadow-sm transition-all duration-150 dark:border-primary-300/25 dark:bg-transparent dark:text-foreground-primary',
+  base: 'transfer-token-field group flex w-full items-center justify-between rounded-md border border-gray-400/25 px-1.5 py-2 shadow-sm transition-all duration-150 dark:border-primary-300/25 dark:bg-transparent dark:text-foreground-primary',
   enabled:
     'cursor-pointer hover:bg-gray-50 dark:hover:border-primary-300/50 dark:hover:bg-primary-300/[0.08]',
   disabled: 'cursor-not-allowed opacity-60',

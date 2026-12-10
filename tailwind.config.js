@@ -112,10 +112,12 @@ module.exports = {
       },
       borderRadius: {
         none: '0',
-        sm: '0.20rem',
-        DEFAULT: '0.30rem',
-        md: '0.40rem',
-        lg: '0.50rem',
+        // The design system's radii: bars, buttons, controls, actions and panels
+        sm: '3px',
+        DEFAULT: '9px',
+        md: '10px',
+        lg: '11px',
+        '2xl': '18px',
         full: '9999px',
       },
       blur: {
