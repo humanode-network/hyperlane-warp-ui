@@ -393,6 +393,22 @@ html[data-theme-mode='dark'] .shadow-accent-glow {
   box-shadow: 0 0 32px rgba(249, 102, 39, 0.22) !important;
 }
 
+/* Humanode design system: labels on orange fills use the ground colour (on-og), not white.
+   Not on the embed page, where ?buttonText= sets the label colour. */
+body:not(.embed-mode) .bg-accent-gradient,
+body:not(.embed-mode) .bg-accent-gradient *,
+body:not(.embed-mode) .bg-primary-500,
+body:not(.embed-mode) .bg-primary-500 * {
+  color: #06060a !important;
+}
+body:not(.embed-mode) .bg-accent-gradient path,
+body:not(.embed-mode) .bg-primary-500 path {
+  fill: #06060a !important;
+}
+body:not(.embed-mode) .bg-accent-gradient .bg-cream-300 {
+  background-color: #06060a !important;
+}
+
 html[data-theme-mode='dark'] .shadow-error-glow {
   box-shadow: inset 0 0 20px 0 rgba(244, 63, 94, 0.28) !important;
 }

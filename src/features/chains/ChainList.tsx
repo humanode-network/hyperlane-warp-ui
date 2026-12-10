@@ -47,7 +47,7 @@ export function ChainList({
             isSelected={selectedChain === null}
             onClick={() => onSelectChain(null)}
             icon={
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-gradient text-[10px] font-bold text-white">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-gradient text-[10px] font-bold">
                 ALL
               </div>
             }

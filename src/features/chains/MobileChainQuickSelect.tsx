@@ -62,9 +62,7 @@ export function MobileChainQuickSelect({
         type="button"
         onClick={() => onSelectChain(null)}
         className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-          selectedChain === null
-            ? 'bg-primary-500 text-white'
-            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          selectedChain === null ? 'bg-primary-500' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
         }`}
       >
         All
