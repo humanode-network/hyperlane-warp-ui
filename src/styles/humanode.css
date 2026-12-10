@@ -1,0 +1,173 @@
+/*
+Humanode look for the bridge UI
+===============================
+Colours, radii and type from the Humanode design system, laid over the template's styles in
+globals.css. Only the look changes: no page, button, text or behaviour is added here, and
+nothing depends on a chain or a token. Selectors target the template's own class names and the widgets' .htw-* classes, and
+!important is used where they must win over the template's own !important rules or utilities.
+*/
+
+/* The widgets' fatal error screen, dark with Outfit */
+.htw-h-screen.htw-w-screen.htw-bg-gray-50 {
+  background-color: #06060a !important;
+  color: #ffffff;
+  font-family: 'Outfit Variable', system-ui, sans-serif;
+}
+.htw-h-screen.htw-w-screen.htw-bg-gray-50 svg {
+  filter: invert(1);
+}
+
+/* Next's built-in 404 text on the dark ground */
+html[data-theme-mode='dark'] body:not(.embed-mode) .next-error-h1,
+html[data-theme-mode='dark'] body:not(.embed-mode) .next-error-h1 + div h2 {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  font-family: 'Outfit Variable', system-ui, sans-serif;
+}
+
+/* Dark toasts and dark disabled buttons */
+html[data-theme-mode='dark'] {
+  --toastify-color-light: #0e0e13;
+  --toastify-text-color-light: #ffffff;
+  --toastify-font-family: 'Outfit Variable', system-ui, sans-serif;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .Toastify__toast {
+  border: 1px solid rgba(249, 102, 39, 0.25);
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .Toastify__close-button {
+  color: #ffffff;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button:disabled.disabled\:bg-gray-300 {
+  background-color: #1f1f24 !important;
+  color: #9d9da0 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button:disabled.disabled\:bg-gray-300 * {
+  color: #9d9da0 !important;
+}
+
+/*
+Base: quiet panels, one bold action
+===================================
+Boldness in one place: the primary action carries the hero gradient and the glow.
+Everything around it is quiet: panels are the design system's Panel (hairline border,
+radius-panel, a faint orange glow at the centre), headers are plain white Outfit.
+*/
+
+/* Panels: design-system Panel */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-section {
+  border-radius: 18px;
+  box-shadow: none !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-chain-field {
+  border-radius: 12px;
+}
+
+/* Quiet headers: no orange fill, white Outfit, an orange dot */
+html[data-theme-mode='dark'] body:not(.embed-mode) .panel-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .panel-header,
+html[data-theme-mode='dark'] body:not(.embed-mode) .panel-header * {
+  color: #ffffff !important;
+  font-family: 'Outfit Variable', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-section > .panel-header {
+  padding: 10px 14px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .panel-header .rounded-full {
+  background-color: #f96627 !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .panel-header path {
+  fill: #ffffff !important;
+}
+
+/* The one bold element: primary actions in the hero gradient with the orange glow */
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  button.bg-accent-gradient:not(.header-wallet-button):not(:disabled) {
+  background-image: linear-gradient(100deg, #fd8345 0%, #f96627 45%, #e03430 100%) !important;
+  border-radius: 11px;
+  font-weight: 600;
+}
+
+/* Header wallet button: the design system's secondary action, so it does not compete */
+html[data-theme-mode='dark'] body:not(.embed-mode) button.header-wallet-button {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.header-wallet-button,
+html[data-theme-mode='dark'] body:not(.embed-mode) button.header-wallet-button * {
+  color: #ffffff !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.header-wallet-button path {
+  fill: #ffffff !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.header-wallet-button:hover {
+  border-color: #f96627;
+}
+
+/* Digits of one width in the amount field (inputs do not inherit it from the page) */
+html[data-theme-mode='dark'] body:not(.embed-mode) .transfer-text-input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neutral hairlines in every window; orange only on hover and on the action */
+html[data-theme-mode='dark'] {
+  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-border-hover: rgba(249, 102, 39, 0.5);
+  --dark-border-subtle: rgba(255, 255, 255, 0.06);
+  --dark-hover: rgba(255, 255, 255, 0.07);
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) [class*='dark:border-primary-300'] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) [class*='dark:ring-primary-300'] {
+  --tw-ring-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) .Toastify__toast {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Error state: flat rose with a dark label, same shape as the action */
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-error-gradient {
+  background-image: none !important;
+  background-color: #f43f5e !important;
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-error-gradient,
+html[data-theme-mode='dark'] body:not(.embed-mode) button.bg-error-gradient * {
+  color: #06060a !important;
+  font-weight: 600;
+}
+
+/* Secondary action (Edit): the design system's secondary button, so one action leads */
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: none !important;
+  border-radius: 11px;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action,
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action * {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action path {
+  fill: rgba(255, 255, 255, 0.68) !important;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action:hover {
+  border-color: #f96627;
+}
+html[data-theme-mode='dark'] body:not(.embed-mode) button.secondary-action.secondary-action:hover,
+html[data-theme-mode='dark']
+  body:not(.embed-mode)
+  button.secondary-action.secondary-action:hover
+  * {
+  color: #ffffff !important;
+}

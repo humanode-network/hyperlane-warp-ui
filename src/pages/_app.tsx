@@ -30,6 +30,8 @@ import '../styles/embed-theme.css';
 import { parseEmbedTheme } from '../styles/embedTheme';
 
 import '../styles/globals.css';
+// After the global styles, over which it is laid
+import '../styles/humanode.css';
 import '../vendor/inpage-metamask';
 import '../vendor/polyfill';
 
