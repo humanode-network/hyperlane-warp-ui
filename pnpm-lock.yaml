@@ -24,7 +24,7 @@ overrides:
   form-data: 4.0.4
   '@ledgerhq/errors': 6.31.0
   qr: 0.5.5
-  '@humanode-hyperlane/registry': 1026.4.1
+  '@humanode-hyperlane/registry': 1026.4.2
   '@provablehq/wasm': 0.12.0
 
 patchedDependencies:
@@ -93,8 +93,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@humanode-hyperlane/registry':
-        specifier: 1026.4.1
-        version: 1026.4.1
+        specifier: 1026.4.2
+        version: 1026.4.2
       '@humanode-hyperlane/sdk':
         specifier: 1045.2.6
         version: 1045.2.6(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
@@ -1326,8 +1326,8 @@ packages:
     resolution: {integrity: sha512-zhjsWxDVeRV7/1FQ/vkAA6BfX+yMdKwBw5ga6RJgULC2tWV08KIfIb3HWueNtchxNreeIwt055e9OBfXdQiRVQ==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/registry@1026.4.1':
-    resolution: {integrity: sha512-glFN0j56xi647+bP2XqnfHxc0c/u9o5lQN6GqvPjQex1LW6X1gRwRdAL+eUCtvKMp9n/8wEoHAugHn6UFzxbAw==}
+  '@humanode-hyperlane/registry@1026.4.2':
+    resolution: {integrity: sha512-rgRp92HMxFH6EKTyoJsdBAvlHwr3oYh5J04i6OCEjPJZuhXUZa2ZdyYuWYFYj1fTjvyZrSouJi34wHmpCIX6Qg==}
     engines: {node: '>=24'}
 
   '@humanode-hyperlane/sdk@1045.2.6':
@@ -11837,7 +11837,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/registry@1026.4.1':
+  '@humanode-hyperlane/registry@1026.4.2':
     dependencies:
       jszip: 3.10.1
       pino: 8.21.0
@@ -11971,7 +11971,7 @@ snapshots:
       '@ethersproject/providers': 5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@humanode-hyperlane/core': 1012.3.1(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)
       '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/registry': 1026.4.1
+      '@humanode-hyperlane/registry': 1026.4.2
       '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       bignumber.js: 9.3.1
       ethers: 5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
