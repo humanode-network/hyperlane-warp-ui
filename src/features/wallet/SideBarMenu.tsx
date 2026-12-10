@@ -359,35 +359,27 @@ function TransferSummary({
           )}
         </div>
         <div className="flex flex-col">
-          <div className="flex items-baseline">
-            {amount && (
-              <span className="sidebar-menu-token-text text-sm font-normal text-gray-800 dark:text-foreground-primary">
-                {amount}
-              </span>
-            )}
-            <span
-              className={`sidebar-menu-token-text text-sm font-normal text-gray-800 dark:text-foreground-primary ${amount ? 'ml-1' : ''}`}
-            >
-              {token?.symbol || 'Unknown token'}
+          {/* Each amount is kept with its symbol (a no-break space between them);
+              with a long symbol (HMND-USDC-LP) the second pair moves to its own
+              line instead of breaking apart, and only a pair longer than a whole
+              line breaks inside */}
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1">
+            <span className="sidebar-menu-token-text min-w-0 text-sm font-normal text-gray-800 [overflow-wrap:anywhere] dark:text-foreground-primary">
+              {`${amount ? `${amount}\u00a0` : ''}${token?.symbol || 'Unknown token'}`}
             </span>
             {destToken && (
-              <>
+              <span className="flex min-w-0 items-baseline gap-1">
                 <Image
-                  className="sidebar-menu-arrow mx-1 dark:opacity-85 dark:brightness-0 dark:invert"
+                  className="sidebar-menu-arrow dark:opacity-85 dark:brightness-0 dark:invert"
                   src={ArrowRightIcon}
                   width={10}
                   height={10}
                   alt=""
                 />
-                {(destAmount || amount) && (
-                  <span className="sidebar-menu-token-text text-sm font-normal text-gray-800 dark:text-foreground-primary">
-                    {destAmount || amount}
-                  </span>
-                )}
-                <span className="sidebar-menu-token-text ml-1 text-sm font-normal text-gray-800 dark:text-foreground-primary">
-                  {destToken.symbol}
+                <span className="sidebar-menu-token-text min-w-0 text-sm font-normal text-gray-800 [overflow-wrap:anywhere] dark:text-foreground-primary">
+                  {`${destAmount || amount ? `${destAmount || amount}\u00a0` : ''}${destToken.symbol}`}
                 </span>
-              </>
+              </span>
             )}
           </div>
           <div className="mt-1 flex items-center">

@@ -263,15 +263,17 @@ export function TransfersDetailsModal({
 
         <div>
           <div className="mt-4 flex w-full items-center justify-center rounded-sm border border-gray-400/25 bg-card-gradient py-2 shadow-card">
-            <div className="flex items-center font-secondary text-sm font-normal">
-              <span>{amount}</span>
-              <span className="ml-1">{token?.symbol || ''}</span>
+            {/* Each amount is kept with its symbol (a no-break space between them);
+                with a long symbol (HMND-USDC-LP) the second pair moves to its own
+                line instead of breaking apart, and only a pair longer than a whole
+                line breaks inside */}
+            <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2 text-center font-secondary text-sm font-normal">
+              <span className="min-w-0 [overflow-wrap:anywhere]">{`${amount}\u00a0${token?.symbol || ''}`}</span>
               {destToken && (
-                <>
-                  <Image className="mx-2" src={ArrowRightIcon} width={10} height={10} alt="" />
-                  <span>{destAmount || amount}</span>
-                  <span className="ml-1">{destToken.symbol}</span>
-                </>
+                <span className="flex min-w-0 items-center gap-2">
+                  <Image src={ArrowRightIcon} width={10} height={10} alt="" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{`${destAmount || amount}\u00a0${destToken.symbol}`}</span>
+                </span>
               )}
             </div>
           </div>
