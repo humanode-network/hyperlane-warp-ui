@@ -65,6 +65,7 @@ const nextConfig = {
         'TERMS_OF_SERVICE_URL',
         'TRANSFER_BLACKLIST',
         'WALLET_CONNECT_ID',
+        'WARP_ROUTE_WHITELIST',
       ].map((name) => [name, process.env[name] || '']),
     ),
   },

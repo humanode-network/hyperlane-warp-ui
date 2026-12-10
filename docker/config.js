@@ -15,4 +15,5 @@ window.__APP_CONFIG__ = {
   TERMS_OF_SERVICE_URL: '{{ env "TERMS_OF_SERVICE_URL" | js }}',
   TRANSFER_BLACKLIST: '{{ env "TRANSFER_BLACKLIST" | js }}',
   WALLET_CONNECT_ID: '{{ env "WALLET_CONNECT_ID" | js }}',
+  WARP_ROUTE_WHITELIST: '{{ env "WARP_ROUTE_WHITELIST" | js }}',
 };

@@ -1,12 +1,25 @@
-// A list of warp route config IDs to be included in the app
+import { deployTimeSetting } from './deployTimeSettings';
+
+/**
+ * Reads the WARP_ROUTE_WHITELIST setting: warp route IDs separated by commas, such as
+ * `USDC/base-humanode,HMND/base-humanode`. Returns null, for every route of the registry, when
+ * the setting is unset or names no route.
+ */
+export function parseWarpRouteWhitelist(setting: string | undefined): Array<string> | null {
+  const routeIds = (setting ?? '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean);
+  return routeIds.length ? routeIds : null;
+}
+
+// The warp route config IDs the app includes, from the WARP_ROUTE_WHITELIST setting: one build
+// holds the registry's routes of every environment, and a deployment names its own.
 // Warp Route IDs use format `SYMBOL/chainname1-chainname2...` where chains are ordered alphabetically
-// If left null, all warp routes in the configured registry will be included
-// If set to a list (including an empty list), only the specified routes will be included
-export const warpRouteWhitelist: Array<string> | null = null;
-// Example:
-// [
-//   // 'ETH/ethereum-viction'
-// ];
+// If null, all warp routes in the configured registry will be included
+export const warpRouteWhitelist: Array<string> | null = parseWarpRouteWhitelist(
+  deployTimeSetting('WARP_ROUTE_WHITELIST') ?? process.env.WARP_ROUTE_WHITELIST,
+);
 
 /**
  * Returns the effective warp route whitelist.
