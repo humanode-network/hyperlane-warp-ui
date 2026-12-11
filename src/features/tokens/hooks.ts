@@ -12,7 +12,7 @@ import { getQueryParams } from '../../utils/queryParams';
 import { useMultiProvider } from '../chains/hooks';
 import { tryGetValidChainName } from '../chains/utils';
 import { useStore } from '../store';
-import { getTokenKey } from './utils';
+import { findTokenBySetting, getTokenKey } from './utils';
 
 export function useWarpCore() {
   return useStore((s) => s.warpCore);
@@ -23,15 +23,6 @@ export function useWarpCore() {
 export function getTokenByKey(tokens: Token[], key: string | undefined): Token | undefined {
   if (!key) return undefined;
   return tokens.find((token) => getTokenKey(token) === key);
-}
-
-// Helper to find token by chainName-symbol format
-function findTokenByChainSymbol(tokens: Token[], chainSymbol: string): Token | undefined {
-  const [chainName, symbol] = chainSymbol.split('-');
-  if (!chainName || !symbol) return undefined;
-  return tokens.find(
-    (t) => t.chainName === chainName && t.symbol.toLowerCase() === symbol.toLowerCase(),
-  );
 }
 
 /**
@@ -70,15 +61,15 @@ export function getInitialTokenKeys(
     );
   }
 
-  // 2. Second priority: Config default token (format: chainName-symbol)
+  // 2. Second priority: Config default token (format: chainName-addressOrDenom)
   if (!originToken && config.defaultOriginToken) {
-    originToken = findTokenByChainSymbol(tokens, config.defaultOriginToken);
+    originToken = findTokenBySetting(tokens, config.defaultOriginToken);
   }
 
   // 3. Third priority: First featured token with connections
   if (!originToken && config.featuredTokens.length > 0) {
     for (const ft of config.featuredTokens) {
-      const candidate = findTokenByChainSymbol(tokens, ft);
+      const candidate = findTokenBySetting(tokens, ft);
       if (candidate?.connections?.length) {
         originToken = candidate;
         break;
@@ -101,9 +92,9 @@ export function getInitialTokenKeys(
     );
   }
 
-  // Fallback: use config default token (format: chainName-symbol)
+  // Fallback: use config default token (format: chainName-addressOrDenom)
   if (!destinationToken && config.defaultDestinationToken) {
-    destinationToken = findTokenByChainSymbol(tokens, config.defaultDestinationToken);
+    destinationToken = findTokenBySetting(tokens, config.defaultDestinationToken);
   }
 
   // Last resort: first connection from origin token

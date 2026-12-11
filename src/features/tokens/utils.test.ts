@@ -10,11 +10,13 @@ import {
   dedupeTokensByCollateral,
   findConnectedDestinationToken,
   findRouteToken,
+  findTokenBySetting,
   getDefaultTokens,
   getTokenKey,
   groupTokensByCollateral,
   isValidMultiCollateralToken,
   setResolvedUnderlyingMap,
+  tokenSettingNames,
   tryGetDefaultOriginToken,
 } from './utils';
 
@@ -1007,7 +1009,7 @@ describe('getDefaultTokens', () => {
     expect(
       getDefaultTokens(
         [featured, strictRoutable, pickerOnlyRoutable],
-        ['ethereum-USDC'],
+        ['ethereum-0x1111111111111111111111111111111111111111'],
         strictRouteMap,
       ),
     ).toEqual([featured, strictRoutable]);
@@ -2031,5 +2033,42 @@ describe('M0Portal integration (multi-synthetic same addressOrDenom)', () => {
     // wmEth's only connection is wM soneium (same address as USDSC soneium but
     // different symbol/collateral). Pre-fix this would falsely match via address.
     expect(checkTokenHasRoute(wmEth, usdscSoneium, groups)).toBe(false);
+  });
+});
+
+describe('tokenSettingNames', () => {
+  const ROUTER = '0x684B21ccBB681062Dd1Bf07B660b1CA882C84Ac2';
+  const onBase = createMockToken({ chainName: 'base', symbol: 'UNI-V2', addressOrDenom: ROUTER });
+  const onHumanode = createMockToken({
+    chainName: 'humanode',
+    symbol: 'HMND-USDC-LP',
+    addressOrDenom: ROUTER,
+  });
+
+  test('names the token by its chain and address, whatever its symbol', () => {
+    expect(tokenSettingNames(`base-${ROUTER}`, onBase)).toBe(true);
+    expect(tokenSettingNames(`base-${ROUTER.toLowerCase()}`, onBase)).toBe(true);
+    expect(tokenSettingNames(`humanode-${ROUTER}`, onHumanode)).toBe(true);
+  });
+
+  test('does not name the same address on another chain', () => {
+    expect(tokenSettingNames(`base-${ROUTER}`, onHumanode)).toBe(false);
+  });
+
+  test('does not name a token by its symbol', () => {
+    expect(tokenSettingNames('base-UNI-V2', onBase)).toBe(false);
+    expect(tokenSettingNames('humanode-HMND-USDC-LP', onHumanode)).toBe(false);
+  });
+
+  test('names nothing for a malformed setting', () => {
+    expect(tokenSettingNames('', onBase)).toBe(false);
+    expect(tokenSettingNames('base', onBase)).toBe(false);
+    expect(tokenSettingNames('base-', onBase)).toBe(false);
+    expect(tokenSettingNames(`-${ROUTER}`, onBase)).toBe(false);
+  });
+
+  test('findTokenBySetting finds the named token among others', () => {
+    expect(findTokenBySetting([onBase, onHumanode], `humanode-${ROUTER}`)).toBe(onHumanode);
+    expect(findTokenBySetting([onBase, onHumanode], 'humanode-UNI-V2')).toBeUndefined();
   });
 });

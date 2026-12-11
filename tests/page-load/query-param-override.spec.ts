@@ -4,6 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { config } from '../../src/consts/config';
 import { getOriginTokenButton, getDestinationTokenButton } from '../helpers/locators';
+import { tokenNamedBySetting } from '../helpers/tokenSettings';
 
 test.describe('Page Load - Query Param Token Override', () => {
   test('should use query params to set origin and destination tokens', async ({ page }) => {
@@ -40,17 +41,17 @@ test.describe('Page Load - Query Param Token Override', () => {
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
     if (config.defaultOriginToken) {
-      const [originChain, originSymbol] = config.defaultOriginToken.split('-');
-      await expect(originButton).toHaveAttribute('data-chain', originChain);
-      await expect(originButton).toContainText(originSymbol);
+      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+      await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
+      await expect(originButton).toContainText(originToken.shownSymbol);
     }
 
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toBeVisible();
     if (config.defaultDestinationToken) {
-      const [destChain, destSymbol] = config.defaultDestinationToken.split('-');
-      await expect(destButton).toHaveAttribute('data-chain', destChain);
-      await expect(destButton).toContainText(destSymbol);
+      const destToken = tokenNamedBySetting(config.defaultDestinationToken);
+      await expect(destButton).toHaveAttribute('data-chain', destToken.chainName);
+      await expect(destButton).toContainText(destToken.shownSymbol);
     }
   });
 

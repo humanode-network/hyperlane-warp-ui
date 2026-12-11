@@ -48,8 +48,8 @@ const aleoNetwork =
 interface Config {
   addressBlacklist: string[]; // A list of addresses that are blacklisted and cannot be used in the app
   chainWalletWhitelists: ChainMap<string[]>; // A map of chain names to a list of wallet names that work for it
-  defaultOriginToken: string | undefined; // Optional: the origin token the form starts on (format: chainName-symbol, e.g. "ethereum-hyper"). With none, the first featured token that has a route, or else the first token that has one
-  defaultDestinationToken: string | undefined; // Optional: the destination token the form starts on (format: chainName-symbol, e.g. "bsc-hyper"). With none, the first token the origin has a route to
+  defaultOriginToken: string | undefined; // Optional: the origin token the form starts on (format: chainName-addressOrDenom: the token's chain and its own address, its router's for a warp route's token, or denom). With none, the first featured token that has a route, or else the first token that has one
+  defaultDestinationToken: string | undefined; // Optional: the destination token the form starts on (format: chainName-addressOrDenom, as defaultOriginToken). With none, the first token the origin has a route to
   explorerApiUrl: string | undefined; // Optional URL of a Hyperlane Explorer GraphQL API, asked for the connected wallets' transfer history and for each transfer's delivery. With none, the history is the one kept in the browser, and nothing is asked
   relayApiUrl: string | undefined; // Optional URL for the Hyperlane Relayer API
   isDevMode: boolean; // Enables some debug features in the app
@@ -64,7 +64,7 @@ interface Config {
   walletProtocols: ProtocolType[] | undefined; // Wallet Protocols to show in the wallet connect modal. Leave undefined to include all of them
   rpcOverrides: string; // JSON string containing a map of chain names to an object with an URL for RPC overrides (For an example check the .env.example file)
   featuredChains: string[]; // Optional: chains to pin at the top of the default chain picker sort, a comma-separated list. With none, no chain is pinned
-  featuredTokens: string[]; // Optional: tokens to list first in the token picker, a comma-separated list (format: "chainName-symbol"). With none, every token is listed
+  featuredTokens: string[]; // Optional: tokens to list first in the token picker, a comma-separated list (format: chainName-addressOrDenom, as defaultOriginToken). With none, every token is listed
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
   termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
   privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set

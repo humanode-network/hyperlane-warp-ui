@@ -1,10 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { config } from '../../src/consts/config';
 import { getOriginTokenButton } from '../helpers/locators';
+import { tokenNamedBySetting } from '../helpers/tokenSettings';
 
 // Match chain rows by the `data-chain` slug (what ChainList renders) instead of
 // reconstructing a displayName at test time.
-const defaultOriginChain = config.defaultOriginToken?.split('-')[0];
+const defaultOriginChain = config.defaultOriginToken
+  ? tokenNamedBySetting(config.defaultOriginToken).chainName
+  : undefined;
 
 test.describe('Chain Selection - Filter by Type', () => {
   test('should filter chains by Testnet type', async ({ page }) => {

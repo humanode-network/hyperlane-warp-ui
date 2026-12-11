@@ -12,12 +12,19 @@ import { defineConfig, devices } from '@playwright/test';
 // in: what the form starts on and what the pickers put first. They are set
 // here for the tests, which read them through src/consts/config, and handed to
 // the app: the container gets each by name, and `pnpm dev` inherits them.
+// A token is named by its chain and its router's address, from the registry's
+// mainnet records: USDC, HMND, then the HMND-USDC LP token, each on Base and on
+// Humanode.
+const USDC_ROUTER = '0x5C8bc53997995fCAc85586Fc5516db8Ebc5F0261';
+const HMND_ROUTER = '0x51C0Acb0D34DC755a90292625d5Fc83FEAf05516';
+const HMND_USDC_LP_ROUTER = '0x684B21ccBB681062Dd1Bf07B660b1CA882C84Ac2';
 const E2E_APP_SETTINGS: Record<string, string> = {
-  DEFAULT_ORIGIN_TOKEN: 'base-USDC',
-  DEFAULT_DESTINATION_TOKEN: 'humanode-USDC',
+  DEFAULT_ORIGIN_TOKEN: `base-${USDC_ROUTER}`,
+  DEFAULT_DESTINATION_TOKEN: `humanode-${USDC_ROUTER}`,
   FEATURED_CHAINS: 'humanode,base',
-  FEATURED_TOKENS:
-    'base-USDC,humanode-USDC,base-HMND,humanode-eHMND,base-HMND-USDC-LP,humanode-HMND-USDC-LP',
+  FEATURED_TOKENS: [USDC_ROUTER, HMND_ROUTER, HMND_USDC_LP_ROUTER]
+    .flatMap((router) => [`base-${router}`, `humanode-${router}`])
+    .join(','),
 };
 for (const [name, value] of Object.entries(E2E_APP_SETTINGS)) process.env[name] ??= value;
 const E2E_APP_SETTINGS_ENV = Object.keys(E2E_APP_SETTINGS)

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { APP_NAME } from '../../src/consts/app';
 import { config } from '../../src/consts/config';
 import { getDestinationTokenButton, getOriginTokenButton } from '../helpers/locators';
+import { tokenNamedBySetting } from '../helpers/tokenSettings';
 
 test.describe('Page Load - Transfer Form', () => {
   test('should display the transfer form on page load', async ({ page }) => {
@@ -23,9 +24,9 @@ test.describe('Page Load - Transfer Form', () => {
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
     if (config.defaultOriginToken) {
-      const [originChain, originSymbol] = config.defaultOriginToken.split('-');
-      await expect(originButton).toHaveAttribute('data-chain', originChain);
-      await expect(originButton).toContainText(originSymbol);
+      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+      await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
+      await expect(originButton).toContainText(originToken.shownSymbol);
     }
 
     // Amount input visible
@@ -45,9 +46,9 @@ test.describe('Page Load - Transfer Form', () => {
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toBeVisible();
     if (config.defaultDestinationToken) {
-      const [destChain, destSymbol] = config.defaultDestinationToken.split('-');
-      await expect(destButton).toHaveAttribute('data-chain', destChain);
-      await expect(destButton).toContainText(destSymbol);
+      const destToken = tokenNamedBySetting(config.defaultDestinationToken);
+      await expect(destButton).toHaveAttribute('data-chain', destToken.chainName);
+      await expect(destButton).toContainText(destToken.shownSymbol);
     }
     await expect(page.getByText('Remote Balance: 0.00')).toBeVisible();
   });

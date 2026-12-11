@@ -178,6 +178,33 @@ export function getTokenKey(token: IToken): string {
   return key;
 }
 
+/**
+ * Whether a token setting names the token. A setting names a token as
+ * "chainName-addressOrDenom": its chain and its own address (its router's, for a
+ * warp route's token) or denom, so it names one token, whatever its symbol says
+ * and however many tokens share that symbol.
+ */
+export function tokenSettingNames(setting: string, token: IToken): boolean {
+  const separator = setting.lastIndexOf('-');
+  if (separator <= 0 || separator === setting.length - 1) return false;
+  const chainName = setting.slice(0, separator).trim();
+  const addressOrDenom = setting.slice(separator + 1).trim();
+  if (token.chainName !== chainName || !token.addressOrDenom) return false;
+  try {
+    return (
+      normalizeAddress(token.addressOrDenom, token.protocol) ===
+      normalizeAddress(addressOrDenom, token.protocol)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** The token a setting names (tokenSettingNames), or undefined. */
+export function findTokenBySetting<T extends IToken>(tokens: T[], setting: string): T | undefined {
+  return tokens.find((token) => tokenSettingNames(setting, token));
+}
+
 export function getDefaultTokens(
   allTokens: Token[],
   featuredTokens: string[],
@@ -185,9 +212,8 @@ export function getDefaultTokens(
 ): Token[] {
   if (featuredTokens.length === 0) return allTokens;
 
-  const featuredSet = new Set(featuredTokens.map((token) => token.toLowerCase()));
   return allTokens.filter((token) => {
-    if (featuredSet.has(`${token.chainName}-${token.symbol}`.toLowerCase())) return true;
+    if (featuredTokens.some((setting) => tokenSettingNames(setting, token))) return true;
     if (tokenRouteMap) return tokenRouteMap.get(getTokenKey(token)) ?? false;
     return false;
   });
