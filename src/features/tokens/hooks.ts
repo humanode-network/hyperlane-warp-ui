@@ -48,17 +48,15 @@ export function getInitialTokenKeys(
     params.get(WARP_QUERY_PARAMS.DESTINATION),
     warpCore.multiProvider,
   );
-  const originTokenSymbol = params.get(WARP_QUERY_PARAMS.ORIGIN_TOKEN);
-  const destinationTokenSymbol = params.get(WARP_QUERY_PARAMS.DESTINATION_TOKEN);
+  // A token in the URL is its chain's parameter and its own address (addressOrDenom), as a token
+  // setting names it: a symbol names no token for certain
+  const originTokenAddress = params.get(WARP_QUERY_PARAMS.ORIGIN_TOKEN);
+  const destinationTokenAddress = params.get(WARP_QUERY_PARAMS.DESTINATION_TOKEN);
 
-  // Try to find origin token from URL params (chain + symbol)
+  // Try to find origin token from URL params (chain + address)
   let originToken: Token | undefined;
-  if (originChainQuery && originTokenSymbol) {
-    originToken = tokens.find(
-      (t) =>
-        t.chainName === originChainQuery &&
-        t.symbol.toLowerCase() === originTokenSymbol.toLowerCase(),
-    );
+  if (originChainQuery && originTokenAddress) {
+    originToken = findTokenBySetting(tokens, `${originChainQuery}-${originTokenAddress}`);
   }
 
   // 2. Second priority: Config default token (format: chainName-addressOrDenom)
@@ -82,13 +80,12 @@ export function getInitialTokenKeys(
     originToken = tokens.find((t) => t.connections && t.connections.length > 0);
   }
 
-  // Try to find destination token from URL params (chain + symbol)
+  // Try to find destination token from URL params (chain + address)
   let destinationToken: Token | undefined;
-  if (destinationChainQuery && destinationTokenSymbol) {
-    destinationToken = tokens.find(
-      (t) =>
-        t.chainName === destinationChainQuery &&
-        t.symbol.toLowerCase() === destinationTokenSymbol.toLowerCase(),
+  if (destinationChainQuery && destinationTokenAddress) {
+    destinationToken = findTokenBySetting(
+      tokens,
+      `${destinationChainQuery}-${destinationTokenAddress}`,
     );
   }
 
@@ -99,15 +96,9 @@ export function getInitialTokenKeys(
 
   // Last resort: first connection from origin token
   if (!destinationToken && originToken) {
-    const firstConnection = originToken.connections?.[0];
-    const connectedChain = firstConnection?.token?.chainName;
-    const connectedSymbol = firstConnection?.token?.symbol;
-    destinationToken = connectedChain
-      ? tokens.find(
-          (t) =>
-            t.chainName === connectedChain &&
-            t.symbol.toLowerCase() === connectedSymbol?.toLowerCase(),
-        )
+    const connectedToken = originToken.connections?.[0]?.token;
+    destinationToken = connectedToken
+      ? findTokenBySetting(tokens, `${connectedToken.chainName}-${connectedToken.addressOrDenom}`)
       : undefined;
   }
 

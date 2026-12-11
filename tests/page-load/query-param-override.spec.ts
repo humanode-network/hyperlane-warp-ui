@@ -6,12 +6,16 @@ import { config } from '../../src/consts/config';
 import { getOriginTokenButton, getDestinationTokenButton } from '../helpers/locators';
 import { tokenNamedBySetting } from '../helpers/tokenSettings';
 
+// A token in the URL is its chain's parameter and its own address: the HMND route's router, from
+// the registry's mainnet record, the same address on Humanode and on Base.
+const HMND_ROUTER = '0x51C0Acb0D34DC755a90292625d5Fc83FEAf05516';
+
 test.describe('Page Load - Query Param Token Override', () => {
   test('should use query params to set origin and destination tokens', async ({ page }) => {
     // 1. Navigate to app with query params to override origin and destination tokens to HMND,
     // shown as eHMND on Humanode
     await page.goto(
-      'http://localhost:3000?origin=humanode&originToken=eHMND&destination=base&destinationToken=HMND',
+      `http://localhost:3000?origin=humanode&originToken=${HMND_ROUTER}&destination=base&destinationToken=${HMND_ROUTER}`,
     );
 
     // 2. Wait for 'Send' text visible
@@ -55,9 +59,25 @@ test.describe('Page Load - Query Param Token Override', () => {
     }
   });
 
+  test('should not take a token by its symbol', async ({ page }) => {
+    // A symbol names no token for certain, so a link carrying one falls back to the defaults
+    await page.goto(
+      'http://localhost:3000?origin=humanode&originToken=eHMND&destination=base&destinationToken=HMND',
+    );
+    await page.getByText('Send').first().waitFor({ state: 'visible' });
+
+    const originButton = getOriginTokenButton(page);
+    await expect(originButton).toBeVisible();
+    if (config.defaultOriginToken) {
+      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+      await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
+      await expect(originButton).toContainText(originToken.shownSymbol);
+    }
+  });
+
   test('should handle partial query params (origin only)', async ({ page }) => {
     // 1. Navigate with partial query params (origin only)
-    await page.goto('http://localhost:3000?origin=humanode&originToken=eHMND');
+    await page.goto(`http://localhost:3000?origin=humanode&originToken=${HMND_ROUTER}`);
 
     // 2. Wait for 'Send' text visible
     await page.getByText('Send').first().waitFor({ state: 'visible' });

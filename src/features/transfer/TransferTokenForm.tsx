@@ -226,9 +226,9 @@ function SwapTokensButton({ disabled }: { disabled?: boolean }) {
     if (originToken && destToken) {
       updateQueryParams({
         [WARP_QUERY_PARAMS.ORIGIN]: destToken.chainName,
-        [WARP_QUERY_PARAMS.ORIGIN_TOKEN]: destToken.symbol,
+        [WARP_QUERY_PARAMS.ORIGIN_TOKEN]: destToken.addressOrDenom,
         [WARP_QUERY_PARAMS.DESTINATION]: originToken.chainName,
-        [WARP_QUERY_PARAMS.DESTINATION_TOKEN]: originToken.symbol,
+        [WARP_QUERY_PARAMS.DESTINATION_TOKEN]: originToken.addressOrDenom,
       });
     }
   }, [disabled, values, tokenMap, setValues, multiProvider]);
