@@ -24,7 +24,7 @@ overrides:
   form-data: 4.0.4
   '@ledgerhq/errors': 6.31.0
   qr: 0.5.5
-  '@humanode-hyperlane/registry': 1026.4.4
+  '@humanode-hyperlane/registry': 1026.4.5
   '@provablehq/wasm': 0.12.0
 
 patchedDependencies:
@@ -93,17 +93,17 @@ importers:
         specifier: ^2.2.0
         version: 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@humanode-hyperlane/registry':
-        specifier: 1026.4.4
-        version: 1026.4.4
+        specifier: 1026.4.5
+        version: 1026.4.5
       '@humanode-hyperlane/sdk':
-        specifier: 1045.2.6
-        version: 1045.2.6(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
+        specifier: 1045.2.10
+        version: 1045.2.10(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@humanode-hyperlane/utils':
-        specifier: 1045.2.6
-        version: 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+        specifier: 1045.2.10
+        version: 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@humanode-hyperlane/widgets':
-        specifier: 1045.2.6
-        version: 1045.2.6(e434f7fe250f41f742642b7c14fcc424)
+        specifier: 1045.2.10
+        version: 1045.2.10(e434f7fe250f41f742642b7c14fcc424)
       '@interchain-ui/react':
         specifier: ^1.23.28
         version: 1.26.3(@types/react@19.2.17)(babel-plugin-macros@3.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -1286,8 +1286,8 @@ packages:
     resolution: {integrity: sha512-mFfnZfgp4OKkUIS/FKikfUgdnDKRy25ytCKBQiV+N+HbYy3I4v4ZCPBQ69QL+TYmKmCZJeUEnYeS5K+OBRP+Eg==}
     engines: {node: '>=16.0.0'}
 
-  '@humanode-hyperlane/aleo-sdk@1045.2.6':
-    resolution: {integrity: sha512-N1xUxit96BJH8oAKktm6wpKNUUxZaRFNjTCFrC32NlFi/JK/9x+wuQNNjqaD30ml0aahO6L10b3kx1i35trUmA==}
+  '@humanode-hyperlane/aleo-sdk@1045.2.10':
+    resolution: {integrity: sha512-phVi0KNK1+b12s6xKxCkk44i3vm5ccxKFsQ0kU2g4+1m4cceaR29DrcH0ckyMBrmHRjCIKIwteP+ftAlDgPBBQ==}
     engines: {node: '>=22'}
     peerDependencies:
       testcontainers: 11.12.0
@@ -1295,49 +1295,49 @@ packages:
       testcontainers:
         optional: true
 
-  '@humanode-hyperlane/core@1012.3.1':
-    resolution: {integrity: sha512-Z4oFiHo+YmHuWbRRMppKPIqxG3tLceILe5jRf6ZgLkgPabQkjf1FSTixEXutin3kqCfBeY/LpwIaVjxi2qCKFA==}
+  '@humanode-hyperlane/core@1012.3.0':
+    resolution: {integrity: sha512-RMq6jmQFe0hrhU3QwA/u4fQqbFSU4rkMLopiGlenSWpV7Q1pZwBXpAKCsYRPh1hp5ztOHJLKDPfyHaUdtIPgtg==}
     engines: {node: '>=16'}
     peerDependencies:
       '@ethersproject/abi': '*'
       '@ethersproject/providers': '*'
       '@types/sinon-chai': '*'
 
-  '@humanode-hyperlane/cosmos-sdk@1045.2.6':
-    resolution: {integrity: sha512-DIe/Bwt6TtkW1j/vikoAF5BrI2ZPIDS0i+dC9Dd+R1bK8wTysFAIxtWcQxeIT97p856+EaEB8txhlj1Co9o6dg==}
+  '@humanode-hyperlane/cosmos-sdk@1045.2.10':
+    resolution: {integrity: sha512-fMcHc+/+n7NOtChBKBpIUzZUzUtNt9TbX26npf426nzuSD1t3qupdgfTgXaAy3LOr5IWm1IXLknJgff+QyxfsA==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/cosmos-types@1045.2.6':
-    resolution: {integrity: sha512-pCZdNh8Ulx3zbsIpJvjTkB5G2xIEX7LqOO24+RbDNyRpsK0Z7/OPmjZru+U0hMZEngT45cL/6QwkBSjgVBB7EA==}
+  '@humanode-hyperlane/cosmos-types@1045.2.10':
+    resolution: {integrity: sha512-CIAvVvUz/O1JaLEZqKjinutO86Z6K6UfFtZ+RRHOAw/3cLHLrBBK79gjyaJ7dznJz498jWsni13vl7Ry4X1emg==}
 
-  '@humanode-hyperlane/deploy-sdk@1011.0.4':
-    resolution: {integrity: sha512-MZrn7VlRakqnMnezmd0B3RVPkJWFNW48wAvuiWwajtsdZNW2h9G/MRXwjjnWCggpEiur8Hq4pnyoQRvdSPffWA==}
+  '@humanode-hyperlane/deploy-sdk@1011.0.8':
+    resolution: {integrity: sha512-AupPmUZgqZLy4LsvPpIc65aGKQTr3l0YV65pqc9WFcircwXKRLdCTcWHCso6qBjyjmC/RrzZbWK8iSJ+WFAa5Q==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/forking-sdk@1010.0.4':
-    resolution: {integrity: sha512-qbGHZjGM3ZPyuei5DuhTSLJj3yve16HdaMPjQClUvrwf8JXYxB+NbsdH05N45LJgsZrDh0d57rAOfHTSJQF4eQ==}
+  '@humanode-hyperlane/forking-sdk@1010.0.8':
+    resolution: {integrity: sha512-gcgVQVKjl4C/M6jcmRcDbaJeu5LXI4HqOiWGe0KUpYUI8bWgoFi5NEjfTBeQks4CYe2MYBB9ONlHOcWrMn3nUw==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/provider-sdk@1011.0.5':
-    resolution: {integrity: sha512-40JqJGy2vb92pEmmmsKKoy/Go11qKhx1IMCN62MrCpIkTsNYpTKrdIblx3hIll0CkB71If+9vrRIg/iH2UZcqg==}
+  '@humanode-hyperlane/provider-sdk@1011.0.9':
+    resolution: {integrity: sha512-ZbVxoFAPWI0J85kVTx637XozgzU5K1b2+uu5d4yBTM9n09ILoImrhPRfjDcaZqmw1uKNYTA/Ahmx7DqXKcp6xg==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/radix-sdk@1045.2.6':
-    resolution: {integrity: sha512-zhjsWxDVeRV7/1FQ/vkAA6BfX+yMdKwBw5ga6RJgULC2tWV08KIfIb3HWueNtchxNreeIwt055e9OBfXdQiRVQ==}
+  '@humanode-hyperlane/radix-sdk@1045.2.10':
+    resolution: {integrity: sha512-Y2edasrENl6DSjBjqjXR9IXp3CY4cUidMbTX4CxYw+Ls2mnH9QfzSUl9ylDZkN3cxZWlfKwxwtKlilHbYPgd7A==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/registry@1026.4.4':
-    resolution: {integrity: sha512-ua0HGg9yVb+sdCcuUZxF69wSoHdDLLrRh6UQb1uDJt7UQ9jDuYb7WSN+M9FXAcX8IXa4fzVYjvu6CrySGpb3Kw==}
+  '@humanode-hyperlane/registry@1026.4.5':
+    resolution: {integrity: sha512-QDEBx8MR0HgS+/mk9LkfPlxVCnUKLPBKISUvPKj0Alh+XMhExBZDVqj1dX46KhafVG3j7fHtFZhXWOLUeieWVg==}
     engines: {node: '>=24'}
 
-  '@humanode-hyperlane/sdk@1045.2.6':
-    resolution: {integrity: sha512-fb1NUEsnHnkiAUMYJpyorP3/HQKBzBmxtC9Z0g6UT15eAwQ6F043O7zTvn0DzlMUai2Bp+SRI0O+/7VKvGj1vw==}
+  '@humanode-hyperlane/sdk@1045.2.10':
+    resolution: {integrity: sha512-QxuxYOZe/7iPpbJ3KbP8Cp5WO4WCd9y5iduJ9Qybhr7vxr0yQ+IbGl58G+d54VUvDqPqrQBWkwMGrKGhZt0+gw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@ethersproject/abi': '*'
 
-  '@humanode-hyperlane/sealevel-sdk@1045.2.6':
-    resolution: {integrity: sha512-BDqVS33YOYyJ52ZoGerwfmXrDKCtdZbh4agLAMjqajKRFdXEqCvDjlmEJwEP1LUyCAaQZqRgNyA8EZiZRTRGnQ==}
+  '@humanode-hyperlane/sealevel-sdk@1045.2.10':
+    resolution: {integrity: sha512-oDUnWMc2P+MqmdOxYSclW+SEtuTV5SX/Z2IMS2OLJaUh2Snpi/ru0V7+r+9XDUQPbYmTu5cm0N7zas7jJeyrww==}
     engines: {node: '>=22'}
     peerDependencies:
       testcontainers: 11.12.0
@@ -1349,16 +1349,16 @@ packages:
     resolution: {integrity: sha512-IvP2Xvqw7K+LrHyBWMe2vlb0bWJhctlHgmIbYeufYxmK5wS9vbKXIlZbkz7zwmiERmue/NYayLh9DFW0YY6Dyg==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/starknet-sdk@1030.0.7':
-    resolution: {integrity: sha512-cCt1nwATTtujk+xdYTmAHruqqxJq7QyPSEIeFFRIeno8fZP6vlje8vNBhlRpcHr9M+yeNumPZFqNEibTSKvhvA==}
+  '@humanode-hyperlane/starknet-sdk@1030.0.11':
+    resolution: {integrity: sha512-1nCCBo/a3H4/pCdbJiSnx1KoGF1KDw+Nk/6YsQy3Jl7iwNTvnVdRHjZbjLg8KITOJMRlUyC26vmpBvN1JvOvYQ==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/tron-sdk@1026.0.5':
-    resolution: {integrity: sha512-4kvJGb5eq8ibe0MEpQ/QObvDx5DwweitSMy/ra2H8h9mFf1WiqCwjkyukWtU3hdwHYaqkatIPmYPCmXMT4XcoA==}
+  '@humanode-hyperlane/tron-sdk@1026.0.9':
+    resolution: {integrity: sha512-rxOB09yrO+cTSGEcncGfaWzdDKFMtassJqowkV2gi5Da2019LtwKRJe7ZjIs9o4mX2xf3sxrXcd/OQ5GrAJ/vg==}
     engines: {node: '>=22'}
 
-  '@humanode-hyperlane/utils@1045.2.6':
-    resolution: {integrity: sha512-lAyzGdfcHpjPjG/bfS2KmV61DttkX0SRDUXGZ1y4F/rqm3ireUt+DAebSEbrc+lXRj/6a+zYKWvk1cIMLOuqTQ==}
+  '@humanode-hyperlane/utils@1045.2.10':
+    resolution: {integrity: sha512-/1DwKtxFVhdEZfzk3dQIYSwP6w9FnUjjpsybshdGbe2UG64IYAoamysgI7Ipm0VwyC6+WVBTp3qilVmhlPPrXA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@google-cloud/pino-logging-gcp-config': ^1.3.5
@@ -1369,8 +1369,8 @@ packages:
       pino-pretty:
         optional: true
 
-  '@humanode-hyperlane/widgets@1045.2.6':
-    resolution: {integrity: sha512-h9WHhuQyAxvZUDc96Mi7nyHmdWu/krkJ1FWxXdN6zGMNWSbVGim6ewqau3KT6kllKU8AgNIecnFWxAtg6hxj0Q==}
+  '@humanode-hyperlane/widgets@1045.2.10':
+    resolution: {integrity: sha512-PLjs0uSQY8PwCqGLiumImsjTsnlzvyST0uY5F1G4m31XkTAq1CFxsjqxjNR53FptNb1Q+LAzS+jck3o16NeftA==}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^18
@@ -11724,10 +11724,10 @@ snapshots:
     dependencies:
       '@hpke/common': 1.10.1
 
-  '@humanode-hyperlane/aleo-sdk@1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/aleo-sdk@1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@provablehq/sdk': 0.12.0(patch_hash=9bf7a1db59e1f9cdd8f27a226f31bf0d6ff0ed5429981d98211f1fd83f6672ab)
       bignumber.js: 9.3.1
       unzipper: 0.12.5
@@ -11739,22 +11739,22 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/core@1012.3.1(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)':
+  '@humanode-hyperlane/core@1012.3.0(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)':
     dependencies:
       '@ethersproject/abi': 5.8.0
       '@ethersproject/providers': 5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@types/sinon-chai': 4.0.0
 
-  '@humanode-hyperlane/cosmos-sdk@1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/cosmos-sdk@1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
       '@cosmjs/amino': 0.32.4
       '@cosmjs/math': 0.32.4
       '@cosmjs/proto-signing': 0.32.4
       '@cosmjs/stargate': 0.32.4(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@cosmjs/tendermint-rpc': 0.32.4(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/cosmos-types': 1045.2.6
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/cosmos-types': 1045.2.10
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
       - '@google-cloud/pino-logging-gcp-config'
       - bufferutil
@@ -11765,21 +11765,21 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/cosmos-types@1045.2.6':
+  '@humanode-hyperlane/cosmos-types@1045.2.10':
     dependencies:
       long: 5.3.2
       protobufjs: 7.6.5
 
-  '@humanode-hyperlane/deploy-sdk@1011.0.4(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/deploy-sdk@1011.0.8(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/aleo-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/cosmos-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/radix-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/sealevel-sdk': 1045.2.6(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/starknet-sdk': 1030.0.7(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/tron-sdk': 1026.0.5(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/aleo-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/cosmos-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/radix-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/sealevel-sdk': 1045.2.10(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/starknet-sdk': 1030.0.11(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/tron-sdk': 1026.0.9(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       zod: 4.5.4
     transitivePeerDependencies:
       - '@google-cloud/pino-logging-gcp-config'
@@ -11794,10 +11794,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/forking-sdk@1010.0.4(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/forking-sdk@1010.0.8(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
       - '@google-cloud/pino-logging-gcp-config'
       - bufferutil
@@ -11806,9 +11806,9 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/provider-sdk@1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/provider-sdk@1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       pino: 8.21.0
       zod: 4.5.4
     transitivePeerDependencies:
@@ -11819,10 +11819,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/radix-sdk@1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/radix-sdk@1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@radixdlt/babylon-core-api-sdk': 1.3.0
       '@radixdlt/babylon-gateway-api-sdk': 1.10.1
       '@radixdlt/radix-engine-toolkit': 1.0.6
@@ -11837,14 +11837,14 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/registry@1026.4.4':
+  '@humanode-hyperlane/registry@1026.4.5':
     dependencies:
       jszip: 3.10.1
       pino: 8.21.0
       yaml: 2.9.0
       zod: 4.5.4
 
-  '@humanode-hyperlane/sdk@1045.2.6(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/sdk@1045.2.10(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
       '@arbitrum/sdk': 4.1.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@aws-sdk/client-s3': 3.1079.0
@@ -11858,15 +11858,15 @@ snapshots:
       '@cosmjs/stargate': 0.32.4(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@cosmjs/tendermint-rpc': 0.32.4(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@ethersproject/abi': 5.8.0
-      '@humanode-hyperlane/aleo-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/core': 1012.3.1(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)
-      '@humanode-hyperlane/cosmos-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/deploy-sdk': 1011.0.4(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/radix-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/aleo-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/core': 1012.3.0(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)
+      '@humanode-hyperlane/cosmos-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/deploy-sdk': 1011.0.8(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/radix-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@humanode-hyperlane/starknet-core': 1045.2.0
-      '@humanode-hyperlane/tron-sdk': 1026.0.5(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/tron-sdk': 1026.0.9(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@safe-global/api-kit': 4.2.0(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)(zod@4.5.4)
       '@safe-global/protocol-kit': 7.2.0(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)(zod@4.5.4)
       '@safe-global/safe-deployments': 1.37.60
@@ -11924,11 +11924,11 @@ snapshots:
       - uploadthing
       - utf-8-validate
 
-  '@humanode-hyperlane/sealevel-sdk@1045.2.6(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/sealevel-sdk@1045.2.10(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/forking-sdk': 1010.0.4(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/forking-sdk': 1010.0.8(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
       '@solana-program/address-lookup-table': 0.14.1(@solana/kit@8.6.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6))
@@ -11951,11 +11951,11 @@ snapshots:
     dependencies:
       starknet: 8.9.2
 
-  '@humanode-hyperlane/starknet-sdk@1030.0.7(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/starknet-sdk@1030.0.11(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@humanode-hyperlane/starknet-core': 1045.2.0
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       starknet: 8.9.2
     transitivePeerDependencies:
       - '@google-cloud/pino-logging-gcp-config'
@@ -11965,14 +11965,14 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/tron-sdk@1026.0.5(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/tron-sdk@1026.0.9(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
       '@ethersproject/abi': 5.8.0
       '@ethersproject/providers': 5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/core': 1012.3.1(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/registry': 1026.4.4
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/core': 1012.3.0(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/sinon-chai@4.0.0)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/registry': 1026.4.5
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       bignumber.js: 9.3.1
       ethers: 5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       tronweb: 6.4.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -11987,7 +11987,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/utils@1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
+  '@humanode-hyperlane/utils@1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)':
     dependencies:
       '@cosmjs/encoding': 0.32.4
       '@ethersproject/bytes': 5.8.0
@@ -12007,19 +12007,19 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@humanode-hyperlane/widgets@1045.2.6(e434f7fe250f41f742642b7c14fcc424)':
+  '@humanode-hyperlane/widgets@1045.2.10(e434f7fe250f41f742642b7c14fcc424)':
     dependencies:
       '@chain-registry/types': 0.50.398
       '@cosmjs/stargate': 0.32.4(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@cosmos-kit/react': 2.18.0(@cosmjs/amino@0.36.2)(@cosmjs/proto-signing@0.32.4)(@interchain-ui/react@1.26.3(@types/react@19.2.17)(babel-plugin-macros@3.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(bufferutil@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(utf-8-validate@6.0.6)
       '@headlessui/react': 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@humanode-hyperlane/aleo-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/cosmos-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/provider-sdk': 1011.0.5(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/radix-sdk': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/sdk': 1045.2.6(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/tron-sdk': 1026.0.5(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
-      '@humanode-hyperlane/utils': 1045.2.6(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/aleo-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/cosmos-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/provider-sdk': 1011.0.9(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/radix-sdk': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/sdk': 1045.2.10(@ethersproject/abi@5.8.0)(@ethersproject/providers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@react-native-async-storage/async-storage@1.24.0(react-native@0.86.0(@babel/core@7.29.7)(@types/react@19.2.17)(bufferutil@4.1.0)(react@19.2.7)(utf-8-validate@6.0.6)))(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/tron-sdk': 1026.0.9(@types/sinon-chai@4.0.0)(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
+      '@humanode-hyperlane/utils': 1045.2.10(bufferutil@4.1.0)(typescript@6.0.2)(utf-8-validate@6.0.6)
       '@interchain-ui/react': 1.26.3(@types/react@19.2.17)(babel-plugin-macros@3.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@provablehq/aleo-types': 1.0.0
       '@provablehq/aleo-wallet-adaptor-react': 1.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)

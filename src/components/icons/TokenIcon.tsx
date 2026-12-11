@@ -5,6 +5,7 @@ import type { SyntheticEvent } from 'react';
 import { useState } from 'react';
 
 import { links } from '../../consts/links';
+import { tokenDisplaySymbol } from '../../features/tokens/tokenLabels';
 import {
   markDarkLogoMissing,
   processDarkLogoImage,
@@ -17,7 +18,7 @@ interface Props {
 }
 
 export function TokenIcon({ token, size = 32 }: Props) {
-  const title = token?.symbol || '';
+  const title = tokenDisplaySymbol(token);
   const character = title ? title.charAt(0).toUpperCase() : '';
   const fontSize = Math.floor(size / 2);
 

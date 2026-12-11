@@ -27,6 +27,7 @@ import { useMessageHistory } from '../messages/useMessageHistory';
 import { useStore } from '../store';
 import { tryFindToken, useWarpCore } from '../tokens/hooks';
 import { TokenChainIcon } from '../tokens/TokenChainIcon';
+import { tokenDisplaySymbol } from '../tokens/tokenLabels';
 import { computeDestAmount, formatMessageAmount } from '../transfer/scaleUtils';
 import { TransfersDetailsModal } from '../transfer/TransfersDetailsModal';
 import { TransferContext, TransferStatus } from '../transfer/types';
@@ -365,7 +366,7 @@ function TransferSummary({
               line breaks inside */}
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1">
             <span className="sidebar-menu-token-text min-w-0 text-sm font-normal text-gray-800 [overflow-wrap:anywhere] dark:text-foreground-primary">
-              {`${amount ? `${amount}\u00a0` : ''}${token?.symbol || 'Unknown token'}`}
+              {`${amount ? `${amount}\u00a0` : ''}${tokenDisplaySymbol(token) || 'Unknown token'}`}
             </span>
             {destToken && (
               <span className="flex min-w-0 items-baseline gap-1">

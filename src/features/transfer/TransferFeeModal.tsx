@@ -4,6 +4,7 @@ import { Modal, Skeleton, Tooltip } from '@humanode-hyperlane/widgets';
 import { formatExactAmount } from '../../utils/exactAmount';
 import { UsdLabel } from '../balances/UsdLabel';
 import { FeePrices } from '../balances/useFeePrices';
+import { tokenDisplaySymbol } from '../tokens/tokenLabels';
 
 export function TransferFeeModal({
   isOpen,
@@ -42,7 +43,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${fees.localQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${tokenDisplaySymbol(fees.localQuote.token)}`}
                 <UsdLabel tokenAmount={fees.localQuote} feePrices={feePrices} />
               </span>
             )}
@@ -62,7 +63,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${fees.interchainQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${tokenDisplaySymbol(fees.interchainQuote.token)}`}
                 <UsdLabel tokenAmount={fees.interchainQuote} feePrices={feePrices} />
               </span>
             )}
@@ -77,7 +78,7 @@ export function TransferFeeModal({
               <Skeleton className="h-4 w-40 sm:w-72" />
             ) : (
               <span>
-                {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${fees.tokenFeeQuote.token.symbol || ''}`}
+                {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${tokenDisplaySymbol(fees.tokenFeeQuote.token)}`}
                 <UsdLabel tokenAmount={fees.tokenFeeQuote} feePrices={feePrices} />
               </span>
             )}

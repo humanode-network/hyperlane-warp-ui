@@ -12,6 +12,7 @@ import { TransferFormValues } from '../transfer/types';
 import { shouldClearAddress } from '../transfer/utils';
 import { getTokenByKeyFromMap, useCollateralGroups, useTokenByKeyMap, useTokens } from './hooks';
 import { TokenChainIcon } from './TokenChainIcon';
+import { tokenDisplaySymbol } from './tokenLabels';
 import { TokenSelectionMode } from './types';
 import { UnifiedTokenChainModal } from './UnifiedTokenChainModal';
 import { checkTokenHasRoute, getTokenKey } from './utils';
@@ -188,7 +189,7 @@ function TokenButton({
           <TokenChainIcon token={token} size={36} />
           <div className="flex min-w-0 flex-col items-start">
             <span className="font-secondary text-lg font-normal text-gray-900 dark:text-foreground-primary">
-              {token.symbol}
+              {tokenDisplaySymbol(token)}
             </span>
             <span className="text-sm text-gray-900 dark:text-foreground-primary">
               {chainDisplayName}

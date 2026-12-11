@@ -31,6 +31,7 @@ import { useOriginFinality } from '../messages/useOriginFinality';
 import { useStore } from '../store';
 import { tryFindToken, useWarpCore } from '../tokens/hooks';
 import { TokenChainIcon } from '../tokens/TokenChainIcon';
+import { tokenDisplaySymbol } from '../tokens/tokenLabels';
 import { computeDestAmount } from './scaleUtils';
 import { TransferContext, TransferStatus } from './types';
 import {
@@ -268,7 +269,7 @@ export function TransfersDetailsModal({
                 line instead of breaking apart, and only a pair longer than a whole
                 line breaks inside */}
             <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2 text-center font-secondary text-sm font-normal">
-              <span className="min-w-0 [overflow-wrap:anywhere]">{`${amount}\u00a0${token?.symbol || ''}`}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{`${amount}\u00a0${tokenDisplaySymbol(token)}`}</span>
               {destToken && (
                 <span className="flex min-w-0 items-center gap-2">
                   <Image src={ArrowRightIcon} width={10} height={10} alt="" />
@@ -285,7 +286,9 @@ export function TransfersDetailsModal({
               ) : (
                 <ChainLogo chainName={origin} size={36} />
               )}
-              <span className="mt-1 text-xs font-medium tracking-wider">{token?.symbol || ''}</span>
+              <span className="mt-1 text-xs font-medium tracking-wider">
+                {tokenDisplaySymbol(token)}
+              </span>
               <span className="text-xxs font-normal tracking-wider text-gray-500">
                 {getChainDisplayName(multiProvider, origin, true)}
               </span>

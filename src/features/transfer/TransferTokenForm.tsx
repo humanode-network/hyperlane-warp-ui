@@ -55,6 +55,7 @@ import {
   useWarpCore,
 } from '../tokens/hooks';
 import { ImportTokenButton } from '../tokens/ImportTokenButton';
+import { tokenDisplaySymbol } from '../tokens/tokenLabels';
 import { TokenSelectField } from '../tokens/TokenSelectField';
 import { useTokenPrices } from '../tokens/useTokenPrice';
 import { checkTokenHasRoute, findConnectedDestinationToken, findRouteToken } from '../tokens/utils';
@@ -467,7 +468,7 @@ function TokenBalance({
       {balance ? (
         <>
           {label}: {formatExactAmount(balance.amount, balance.token.decimals)}{' '}
-          {balance.token.symbol}
+          {tokenDisplaySymbol(balance.token)}
         </>
       ) : (
         <>{label}: 0.00</>
@@ -785,7 +786,10 @@ function ReviewDetails({
       ...fees,
       interchainQuote: interchainQuote || fees.interchainQuote,
     })
-      .map((fee) => `${formatExactAmount(fee.amount, fee.token.decimals)} ${fee.token.symbol}`)
+      .map(
+        (fee) =>
+          `${formatExactAmount(fee.amount, fee.token.decimals)} ${tokenDisplaySymbol(fee.token)}`,
+      )
       .join(', ');
 
     return {
@@ -856,7 +860,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Local Gas (est.)</span>
                       <span>
-                        {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${fees.localQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.localQuote.amount, fees.localQuote.token.decimals)} ${tokenDisplaySymbol(fees.localQuote.token)}`}
                         <UsdLabel tokenAmount={fees.localQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -865,7 +869,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Interchain Gas</span>
                       <span>
-                        {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${fees.interchainQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.interchainQuote.amount, fees.interchainQuote.token.decimals)} ${tokenDisplaySymbol(fees.interchainQuote.token)}`}
                         <UsdLabel tokenAmount={fees.interchainQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -874,7 +878,7 @@ function ReviewDetails({
                     <p className="flex">
                       <span className="min-w-[7.5rem]">Token Fee</span>
                       <span>
-                        {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${fees.tokenFeeQuote.token.symbol || ''}`}
+                        {`${formatExactAmount(fees.tokenFeeQuote.amount, fees.tokenFeeQuote.token.decimals)} ${tokenDisplaySymbol(fees.tokenFeeQuote.token)}`}
                         <UsdLabel tokenAmount={fees.tokenFeeQuote} feePrices={feePrices} />
                       </span>
                     </p>
@@ -1018,7 +1022,7 @@ async function validateForm(
     if (multiCollateralLimit) {
       return [
         {
-          amount: `Transfer limit is ${fromWei(multiCollateralLimit.toString(), token.decimals)} ${token.symbol}`,
+          amount: `Transfer limit is ${fromWei(multiCollateralLimit.toString(), token.decimals)} ${tokenDisplaySymbol(token)}`,
         },
         null,
       ];
@@ -1115,7 +1119,7 @@ async function enrichBalanceError(
     if (deficit > 0n) {
       return {
         ...result,
-        amount: `Insufficient ${igpQuote.token.symbol} for interchain gas (need ${formatExactAmount(deficit, igpQuote.token.decimals)} more ${igpQuote.token.symbol})`,
+        amount: `Insufficient ${tokenDisplaySymbol(igpQuote.token)} for interchain gas (need ${formatExactAmount(deficit, igpQuote.token.decimals)} more ${tokenDisplaySymbol(igpQuote.token)})`,
       };
     }
   } catch (e) {

@@ -9,6 +9,7 @@ import { useDisabledChains, useMultiProvider } from '../chains/hooks';
 import { getChainDisplayName } from '../chains/utils';
 import { useCollateralGroups, useTokens } from './hooks';
 import { TokenChainIcon } from './TokenChainIcon';
+import { tokenDisplayName, tokenDisplaySymbol, tokenOwnSymbolIfLabelled } from './tokenLabels';
 import { TokenSelectionMode } from './types';
 import { useTokenPrices } from './useTokenPrice';
 import {
@@ -26,6 +27,8 @@ function matchesSearch(
   return (
     token.name.toLowerCase().includes(query) ||
     token.symbol.toLowerCase().includes(query) ||
+    !!token.displayName?.toLowerCase().includes(query) ||
+    !!token.displaySymbol?.toLowerCase().includes(query) ||
     token.addressOrDenom.toLowerCase().includes(query) ||
     token.collateralAddressOrDenom?.toLowerCase().includes(query) ||
     getChainDisplayName(multiProvider, token.chainName).toLowerCase().includes(query)
@@ -345,10 +348,12 @@ const TokenButton = React.memo(function TokenButton({
     ? getChainDisplayName(multiProvider, counterpartToken.chainName)
     : '';
 
+  const ownSymbol = tokenOwnSymbolIfLabelled(token);
+
   const routeTooltipMessage = counterpartToken
     ? selectionMode === 'destination'
-      ? `No route from ${counterpartToken.symbol} on ${counterpartChainName}`
-      : `No available destination from ${token.symbol} on ${chainDisplayName}`
+      ? `No route from ${tokenDisplaySymbol(counterpartToken)} on ${counterpartChainName}`
+      : `No available destination from ${tokenDisplaySymbol(token)} on ${chainDisplayName}`
     : '';
 
   const formattedBalance = balance != null ? formatBalance(balance, token.decimals) : null;
@@ -373,14 +378,20 @@ const TokenButton = React.memo(function TokenButton({
             <span
               className={`token-picker-symbol ${styles.base} max-w-[8rem] shrink-0 truncate text-base text-black`}
             >
-              {token.symbol || 'Unknown'}
+              {tokenDisplaySymbol(token) || 'Unknown'}
             </span>
             <span className="token-picker-chain-name min-w-0 truncate text-xs text-gray-500">
               {chainDisplayName}
             </span>
           </div>
           <div className={`token-picker-name ${styles.base} mt-0.5 truncate text-xs text-gray-500`}>
-            {token.name || 'Unknown Token'}
+            {tokenDisplayName(token) || 'Unknown Token'}
+            {ownSymbol && (
+              <span title="The token's own symbol, which wallets and explorers show">
+                {' · '}
+                {ownSymbol} in wallets
+              </span>
+            )}
           </div>
         </div>
 
