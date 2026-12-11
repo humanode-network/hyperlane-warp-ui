@@ -45,7 +45,7 @@ export function Header() {
         {/* Right-aligned below the wordmark; the negative right margin cancels the tracking after
             the last letter */}
         <span className="-mr-[0.3em] -mt-2 self-end font-secondary text-[15px] font-light uppercase leading-none tracking-[0.3em] text-primary-500">
-          Bridge
+          Warp Bridge
         </span>
       </Link>
 
