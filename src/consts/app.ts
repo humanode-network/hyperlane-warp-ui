@@ -2,7 +2,7 @@ import { Color } from '../styles/Color';
 
 export type UiThemeMode = 'light' | 'dark';
 
-export const APP_NAME = 'Warp Bridge';
+export const APP_NAME = 'Humanode Warp Bridge';
 export const APP_DESCRIPTION =
   'Token transfers between Humanode and Base over Hyperlane Warp Routes';
 export const BRAND_COLOR = Color.primary['500'];

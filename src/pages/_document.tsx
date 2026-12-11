@@ -18,7 +18,7 @@ export default function Document() {
         <meta name="theme-color" content="#06060a" />
 
         <meta name="application-name" content={APP_NAME} />
-        <meta name="keywords" content={APP_NAME + ' Humanode Base Token Bridge'} />
+        <meta name="keywords" content={APP_NAME + ' Base Token Bridge'} />
         <meta name="description" content={APP_DESCRIPTION} />
 
         <meta name="HandheldFriendly" content="true" />
