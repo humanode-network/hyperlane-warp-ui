@@ -111,10 +111,10 @@ Once deployed (e.g., to Vercel), the embed is available at `/embed`:
 />
 ```
 
-You can pre-select transfer routes using query params:
+You can pre-select transfer routes using query params: each side's chain, and the route's router on that chain (the token's `addressOrDenom` in the registry; for a synthetic, the token itself):
 
 ```text
-/embed?origin=ethereum&destination=arbitrum&originToken=USDC&destinationToken=USDC
+/embed?origin=<chain>&originRouter=<router address>&destination=<chain>&destinationRouter=<router address>
 ```
 
 ### Theme Customization

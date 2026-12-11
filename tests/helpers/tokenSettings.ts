@@ -1,7 +1,8 @@
 import { warpRouteConfigs } from '@humanode-hyperlane/registry';
 
-// A token setting (DEFAULT_ORIGIN_TOKEN, DEFAULT_DESTINATION_TOKEN, an item of
-// FEATURED_TOKENS) names a token as chainName-addressOrDenom. The tests check
+// A token setting (DEFAULT_ORIGIN_ROUTER, DEFAULT_DESTINATION_ROUTER, an item of
+// FEATURED_ROUTERS) names a token by its route's router on its chain,
+// chainName-addressOrDenom. The tests check
 // what the page shows for it: its chain, and the symbol it is shown by, its
 // registry label or else its own, looked up in the registry the app is built
 // with.

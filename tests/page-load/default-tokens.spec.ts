@@ -10,16 +10,16 @@ test.describe('Page Load - Default Tokens', () => {
 
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
-    if (config.defaultOriginToken) {
-      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+    if (config.defaultOriginRouter) {
+      const originToken = tokenNamedBySetting(config.defaultOriginRouter);
       await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
       await expect(originButton).toContainText(originToken.shownSymbol);
     }
 
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toBeVisible();
-    if (config.defaultDestinationToken) {
-      const destToken = tokenNamedBySetting(config.defaultDestinationToken);
+    if (config.defaultDestinationRouter) {
+      const destToken = tokenNamedBySetting(config.defaultDestinationRouter);
       await expect(destButton).toHaveAttribute('data-chain', destToken.chainName);
       await expect(destButton).toContainText(destToken.shownSymbol);
     }

@@ -179,10 +179,11 @@ export function getTokenKey(token: IToken): string {
 }
 
 /**
- * Whether a token setting names the token. A setting names a token as
- * "chainName-addressOrDenom": its chain and its own address (its router's, for a
- * warp route's token) or denom, so it names one token, whatever its symbol says
- * and however many tokens share that symbol.
+ * Whether a token setting (or the URL) names the token. A token is named as
+ * "chainName-addressOrDenom": its chain and its addressOrDenom, which for a warp
+ * route's token is the route's router there (for a synthetic, the token itself),
+ * so it names one token, whatever its symbol says and however many tokens share
+ * that symbol or that collateral.
  */
 export function tokenSettingNames(setting: string, token: IToken): boolean {
   const separator = setting.lastIndexOf('-');
@@ -207,13 +208,13 @@ export function findTokenBySetting<T extends IToken>(tokens: T[], setting: strin
 
 export function getDefaultTokens(
   allTokens: Token[],
-  featuredTokens: string[],
+  featuredRouters: string[],
   tokenRouteMap: Map<string, boolean> | null,
 ): Token[] {
-  if (featuredTokens.length === 0) return allTokens;
+  if (featuredRouters.length === 0) return allTokens;
 
   return allTokens.filter((token) => {
-    if (featuredTokens.some((setting) => tokenSettingNames(setting, token))) return true;
+    if (featuredRouters.some((setting) => tokenSettingNames(setting, token))) return true;
     if (tokenRouteMap) return tokenRouteMap.get(getTokenKey(token)) ?? false;
     return false;
   });

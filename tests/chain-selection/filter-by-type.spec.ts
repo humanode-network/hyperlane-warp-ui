@@ -5,13 +5,13 @@ import { tokenNamedBySetting } from '../helpers/tokenSettings';
 
 // Match chain rows by the `data-chain` slug (what ChainList renders) instead of
 // reconstructing a displayName at test time.
-const defaultOriginChain = config.defaultOriginToken
-  ? tokenNamedBySetting(config.defaultOriginToken).chainName
+const defaultOriginChain = config.defaultOriginRouter
+  ? tokenNamedBySetting(config.defaultOriginRouter).chainName
   : undefined;
 
 test.describe('Chain Selection - Filter by Type', () => {
   test('should filter chains by Testnet type', async ({ page }) => {
-    test.skip(!defaultOriginChain, 'No defaultOriginToken configured');
+    test.skip(!defaultOriginChain, 'No defaultOriginRouter configured');
 
     await page.goto('http://localhost:3000');
     await page.getByText('Send').first().waitFor({ state: 'visible' });
@@ -56,7 +56,7 @@ test.describe('Chain Selection - Filter by Type', () => {
   });
 
   test('should filter chains by Mainnet type', async ({ page }) => {
-    test.skip(!defaultOriginChain, 'No defaultOriginToken configured');
+    test.skip(!defaultOriginChain, 'No defaultOriginRouter configured');
 
     await page.goto('http://localhost:3000');
     await page.getByText('Send').first().waitFor({ state: 'visible' });

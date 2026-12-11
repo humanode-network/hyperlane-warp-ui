@@ -74,7 +74,7 @@ export function TokenList({
 
   // Default token set: featured+routable when featured defined, all tokens otherwise
   const defaultTokens = useMemo(() => {
-    return getDefaultTokens(allTokens, config.featuredTokens, tokenRouteMap);
+    return getDefaultTokens(allTokens, config.featuredRouters, tokenRouteMap);
   }, [allTokens, tokenRouteMap]);
 
   // Tokens to fetch balances for:
@@ -100,7 +100,7 @@ export function TokenList({
       (hasRoute ? routable : rest).push(t);
     }
 
-    if (config.featuredTokens.length > 0) return [...routable, ...rest];
+    if (config.featuredRouters.length > 0) return [...routable, ...rest];
 
     const maxDefault = 50;
     const combined = [...routable, ...rest];
@@ -188,7 +188,7 @@ export function TokenList({
 
     // No filter: cap display at 50 only when no featured tokens
     const maxDisplay = 50;
-    const shouldCap = !hasFilter && config.featuredTokens.length === 0;
+    const shouldCap = !hasFilter && config.featuredRouters.length === 0;
     const isLimited = shouldCap && sorted.length > maxDisplay;
     const displayTokens = isLimited ? sorted.slice(0, maxDisplay) : sorted;
 

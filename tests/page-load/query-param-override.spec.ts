@@ -15,7 +15,7 @@ test.describe('Page Load - Query Param Token Override', () => {
     // 1. Navigate to app with query params to override origin and destination tokens to HMND,
     // shown as eHMND on Humanode
     await page.goto(
-      `http://localhost:3000?origin=humanode&originToken=${HMND_ROUTER}&destination=base&destinationToken=${HMND_ROUTER}`,
+      `http://localhost:3000?origin=humanode&originRouter=${HMND_ROUTER}&destination=base&destinationRouter=${HMND_ROUTER}`,
     );
 
     // 2. Wait for 'Send' text visible
@@ -37,23 +37,23 @@ test.describe('Page Load - Query Param Token Override', () => {
 
   test('should fall back to config defaults with invalid query params', async ({ page }) => {
     await page.goto(
-      'http://localhost:3000?origin=nonexistent&originToken=FAKE&destination=nonexistent&destinationToken=FAKE',
+      'http://localhost:3000?origin=nonexistent&originRouter=FAKE&destination=nonexistent&destinationRouter=FAKE',
     );
     await page.getByText('Send').first().waitFor({ state: 'visible' });
 
     // Should fall back to config defaults
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
-    if (config.defaultOriginToken) {
-      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+    if (config.defaultOriginRouter) {
+      const originToken = tokenNamedBySetting(config.defaultOriginRouter);
       await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
       await expect(originButton).toContainText(originToken.shownSymbol);
     }
 
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toBeVisible();
-    if (config.defaultDestinationToken) {
-      const destToken = tokenNamedBySetting(config.defaultDestinationToken);
+    if (config.defaultDestinationRouter) {
+      const destToken = tokenNamedBySetting(config.defaultDestinationRouter);
       await expect(destButton).toHaveAttribute('data-chain', destToken.chainName);
       await expect(destButton).toContainText(destToken.shownSymbol);
     }
@@ -62,14 +62,14 @@ test.describe('Page Load - Query Param Token Override', () => {
   test('should not take a token by its symbol', async ({ page }) => {
     // A symbol names no token for certain, so a link carrying one falls back to the defaults
     await page.goto(
-      'http://localhost:3000?origin=humanode&originToken=eHMND&destination=base&destinationToken=HMND',
+      'http://localhost:3000?origin=humanode&originRouter=eHMND&destination=base&destinationRouter=HMND',
     );
     await page.getByText('Send').first().waitFor({ state: 'visible' });
 
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
-    if (config.defaultOriginToken) {
-      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+    if (config.defaultOriginRouter) {
+      const originToken = tokenNamedBySetting(config.defaultOriginRouter);
       await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
       await expect(originButton).toContainText(originToken.shownSymbol);
     }
@@ -77,7 +77,7 @@ test.describe('Page Load - Query Param Token Override', () => {
 
   test('should handle partial query params (origin only)', async ({ page }) => {
     // 1. Navigate with partial query params (origin only)
-    await page.goto(`http://localhost:3000?origin=humanode&originToken=${HMND_ROUTER}`);
+    await page.goto(`http://localhost:3000?origin=humanode&originRouter=${HMND_ROUTER}`);
 
     // 2. Wait for 'Send' text visible
     await page.getByText('Send').first().waitFor({ state: 'visible' });

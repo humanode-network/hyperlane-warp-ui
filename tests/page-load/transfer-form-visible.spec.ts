@@ -20,11 +20,11 @@ test.describe('Page Load - Transfer Form', () => {
     await expect(page.getByRole('button', { name: 'Connect wallet' }).first()).toBeVisible();
 
     // Send section: default origin token (only assert when configured; otherwise the app
-    // falls back to featuredTokens / first routable token — covered elsewhere)
+    // falls back to featuredRouters / first routable token — covered elsewhere)
     const originButton = getOriginTokenButton(page);
     await expect(originButton).toBeVisible();
-    if (config.defaultOriginToken) {
-      const originToken = tokenNamedBySetting(config.defaultOriginToken);
+    if (config.defaultOriginRouter) {
+      const originToken = tokenNamedBySetting(config.defaultOriginRouter);
       await expect(originButton).toHaveAttribute('data-chain', originToken.chainName);
       await expect(originButton).toContainText(originToken.shownSymbol);
     }
@@ -45,8 +45,8 @@ test.describe('Page Load - Transfer Form', () => {
     // Receive section: default destination token
     const destButton = getDestinationTokenButton(page);
     await expect(destButton).toBeVisible();
-    if (config.defaultDestinationToken) {
-      const destToken = tokenNamedBySetting(config.defaultDestinationToken);
+    if (config.defaultDestinationRouter) {
+      const destToken = tokenNamedBySetting(config.defaultDestinationRouter);
       await expect(destButton).toHaveAttribute('data-chain', destToken.chainName);
       await expect(destButton).toContainText(destToken.shownSymbol);
     }

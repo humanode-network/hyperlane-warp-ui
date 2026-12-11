@@ -29,16 +29,16 @@ const privacyNoticeUrl =
 // What a deployment starts its visitors on and puts first. Each is its own to
 // say, and none has a default: one build serves every environment, whose chains
 // and tokens differ.
-const defaultOriginToken =
-  (deployTimeSetting('DEFAULT_ORIGIN_TOKEN') ?? process.env.DEFAULT_ORIGIN_TOKEN) || undefined;
-const defaultDestinationToken =
-  (deployTimeSetting('DEFAULT_DESTINATION_TOKEN') ?? process.env.DEFAULT_DESTINATION_TOKEN) ||
+const defaultOriginRouter =
+  (deployTimeSetting('DEFAULT_ORIGIN_ROUTER') ?? process.env.DEFAULT_ORIGIN_ROUTER) || undefined;
+const defaultDestinationRouter =
+  (deployTimeSetting('DEFAULT_DESTINATION_ROUTER') ?? process.env.DEFAULT_DESTINATION_ROUTER) ||
   undefined;
 const featuredChains = listSetting(
   deployTimeSetting('FEATURED_CHAINS') ?? process.env.FEATURED_CHAINS,
 );
-const featuredTokens = listSetting(
-  deployTimeSetting('FEATURED_TOKENS') ?? process.env.FEATURED_TOKENS,
+const featuredRouters = listSetting(
+  deployTimeSetting('FEATURED_ROUTERS') ?? process.env.FEATURED_ROUTERS,
 );
 const aleoNetwork =
   (deployTimeSetting('ALEO_NETWORK') ?? process.env.ALEO_NETWORK) === 'testnet'
@@ -48,8 +48,8 @@ const aleoNetwork =
 interface Config {
   addressBlacklist: string[]; // A list of addresses that are blacklisted and cannot be used in the app
   chainWalletWhitelists: ChainMap<string[]>; // A map of chain names to a list of wallet names that work for it
-  defaultOriginToken: string | undefined; // Optional: the origin token the form starts on (format: chainName-addressOrDenom: the token's chain and its own address, its router's for a warp route's token, or denom). With none, the first featured token that has a route, or else the first token that has one
-  defaultDestinationToken: string | undefined; // Optional: the destination token the form starts on (format: chainName-addressOrDenom, as defaultOriginToken). With none, the first token the origin has a route to
+  defaultOriginRouter: string | undefined; // Optional: the origin the form starts on, named by its route's router on its chain (format: chainName-addressOrDenom, the token's addressOrDenom in the registry: its route's router there, which for a synthetic is the token itself). With none, the first featured token that has a route, or else the first token that has one
+  defaultDestinationRouter: string | undefined; // Optional: the destination the form starts on, named as defaultOriginRouter. With none, the first token the origin has a route to
   explorerApiUrl: string | undefined; // Optional URL of a Hyperlane Explorer GraphQL API, asked for the connected wallets' transfer history and for each transfer's delivery. With none, the history is the one kept in the browser, and nothing is asked
   relayApiUrl: string | undefined; // Optional URL for the Hyperlane Relayer API
   isDevMode: boolean; // Enables some debug features in the app
@@ -64,7 +64,7 @@ interface Config {
   walletProtocols: ProtocolType[] | undefined; // Wallet Protocols to show in the wallet connect modal. Leave undefined to include all of them
   rpcOverrides: string; // JSON string containing a map of chain names to an object with an URL for RPC overrides (For an example check the .env.example file)
   featuredChains: string[]; // Optional: chains to pin at the top of the default chain picker sort, a comma-separated list. With none, no chain is pinned
-  featuredTokens: string[]; // Optional: tokens to list first in the token picker, a comma-separated list (format: chainName-addressOrDenom, as defaultOriginToken). With none, every token is listed
+  featuredRouters: string[]; // Optional: the tokens to list first in the token picker, each named by its route's router as defaultOriginRouter, separated by commas. With none, every token is listed
   aleoNetwork: 'mainnet' | 'testnet'; // Which Aleo network the Shield wallet connects to
   termsOfServiceUrl: string | undefined; // Optional https URL of the Terms of Service, hosted outside the app; the footer links to it when set
   privacyNoticeUrl: string | undefined; // Optional https URL of the Privacy Notice, hosted outside the app; the footer links to it when set
@@ -76,8 +76,8 @@ export const config: Config = Object.freeze({
   chainWalletWhitelists,
   explorerApiUrl,
   relayApiUrl,
-  defaultOriginToken,
-  defaultDestinationToken,
+  defaultOriginRouter,
+  defaultDestinationRouter,
   isDevMode,
   registryUrl,
   registryBranch,
@@ -100,5 +100,5 @@ export const config: Config = Object.freeze({
   termsOfServiceUrl,
   privacyNoticeUrl,
   featuredChains,
-  featuredTokens,
+  featuredRouters,
 });

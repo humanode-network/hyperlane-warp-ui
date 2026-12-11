@@ -48,25 +48,25 @@ export function getInitialTokenKeys(
     params.get(WARP_QUERY_PARAMS.DESTINATION),
     warpCore.multiProvider,
   );
-  // A token in the URL is its chain's parameter and its own address (addressOrDenom), as a token
-  // setting names it: a symbol names no token for certain
-  const originTokenAddress = params.get(WARP_QUERY_PARAMS.ORIGIN_TOKEN);
-  const destinationTokenAddress = params.get(WARP_QUERY_PARAMS.DESTINATION_TOKEN);
+  // The URL names each side's token by its chain and its route's router there (addressOrDenom), as
+  // the settings do: a symbol names no token for certain
+  const originRouterQuery = params.get(WARP_QUERY_PARAMS.ORIGIN_ROUTER);
+  const destinationRouterQuery = params.get(WARP_QUERY_PARAMS.DESTINATION_ROUTER);
 
-  // Try to find origin token from URL params (chain + address)
+  // Try to find origin token from URL params (chain + router)
   let originToken: Token | undefined;
-  if (originChainQuery && originTokenAddress) {
-    originToken = findTokenBySetting(tokens, `${originChainQuery}-${originTokenAddress}`);
+  if (originChainQuery && originRouterQuery) {
+    originToken = findTokenBySetting(tokens, `${originChainQuery}-${originRouterQuery}`);
   }
 
   // 2. Second priority: Config default token (format: chainName-addressOrDenom)
-  if (!originToken && config.defaultOriginToken) {
-    originToken = findTokenBySetting(tokens, config.defaultOriginToken);
+  if (!originToken && config.defaultOriginRouter) {
+    originToken = findTokenBySetting(tokens, config.defaultOriginRouter);
   }
 
   // 3. Third priority: First featured token with connections
-  if (!originToken && config.featuredTokens.length > 0) {
-    for (const ft of config.featuredTokens) {
+  if (!originToken && config.featuredRouters.length > 0) {
+    for (const ft of config.featuredRouters) {
       const candidate = findTokenBySetting(tokens, ft);
       if (candidate?.connections?.length) {
         originToken = candidate;
@@ -80,18 +80,18 @@ export function getInitialTokenKeys(
     originToken = tokens.find((t) => t.connections && t.connections.length > 0);
   }
 
-  // Try to find destination token from URL params (chain + address)
+  // Try to find destination token from URL params (chain + router)
   let destinationToken: Token | undefined;
-  if (destinationChainQuery && destinationTokenAddress) {
+  if (destinationChainQuery && destinationRouterQuery) {
     destinationToken = findTokenBySetting(
       tokens,
-      `${destinationChainQuery}-${destinationTokenAddress}`,
+      `${destinationChainQuery}-${destinationRouterQuery}`,
     );
   }
 
   // Fallback: use config default token (format: chainName-addressOrDenom)
-  if (!destinationToken && config.defaultDestinationToken) {
-    destinationToken = findTokenBySetting(tokens, config.defaultDestinationToken);
+  if (!destinationToken && config.defaultDestinationRouter) {
+    destinationToken = findTokenBySetting(tokens, config.defaultDestinationRouter);
   }
 
   // Last resort: first connection from origin token
