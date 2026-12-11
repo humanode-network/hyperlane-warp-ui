@@ -31,6 +31,15 @@ const nextConfig = {
         loaders: ['yaml-loader'],
         as: '*.js',
       },
+      // An SVG imported with ?inline is its markup as a string, for a component to draw inline,
+      // so that CSS reaches inside it (currentColor); any other SVG import stays an image file.
+      '*.svg': [
+        {
+          condition: { query: /^\?inline$/ },
+          loaders: [require.resolve('./scripts/text-module-loader.js')],
+          as: '*.js',
+        },
+      ],
     },
     resolveAlias: {
       // Only shim pino on SSR (Node) where its transport/worker resolution breaks

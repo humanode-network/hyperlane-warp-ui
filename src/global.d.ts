@@ -14,3 +14,9 @@ declare module '*.yaml' {
   const data: any;
   export default data;
 }
+
+// An SVG imported with ?inline: its markup, as next.config.js's rule gives it
+declare module '*.svg?inline' {
+  const markup: string;
+  export default markup;
+}
