@@ -9,6 +9,7 @@ import {
   ChainMetadata,
   ChainName,
   MultiProtocolProvider,
+  ProviderType,
   Token,
   WarpCore,
   WarpCoreConfig,
@@ -22,6 +23,7 @@ import { config } from '../consts/config';
 import { logger } from '../utils/logger';
 import { assembleChainAddresses } from './chains/addresses';
 import { assembleChainMetadata } from './chains/metadata';
+import { readViemProviderBuilder } from './chains/readClient';
 import {
   buildTokensArray,
   getTokenKey,
@@ -338,7 +340,10 @@ async function initWarpContext({
       assembleChainMetadata(chainsInTokens, currentRegistry, chainMetadataOverrides),
       assembleChainAddresses(chainsInTokens, currentRegistry),
     ]);
-    const multiProvider = new MultiProtocolProvider(chainMetadataWithOverrides);
+    // The viem client reads over every RPC URL of a chain, not the first alone
+    const multiProvider = new MultiProtocolProvider(chainMetadataWithOverrides, {
+      providerBuilders: { [ProviderType.Viem]: readViemProviderBuilder },
+    });
     const warpCore = WarpCore.FromConfig(multiProvider, coreConfig);
 
     // Resolve underlying addresses for lockbox/vault tokens so they group

@@ -69,8 +69,8 @@ export function hasReadableMailbox(multiProvider: MultiProtocolProvider, chain: 
 
 /**
  * Reads a message's delivery from the Mailbox of the given destination chain, at the address
- * the app's registry has for it. The chain's client is of its first RPC URL; the others are the
- * mirrors for the log. Returns null while the message is undelivered.
+ * the app's registry has for it. The chain's client reads over every RPC URL of the chain; the
+ * URLs past the first are also the mirrors for the log. Returns null while the message is undelivered.
  */
 export async function readChainMailboxDelivery(
   multiProvider: MultiProtocolProvider,

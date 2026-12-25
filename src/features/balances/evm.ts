@@ -1,15 +1,7 @@
 import { ChainAddresses } from '@humanode-hyperlane/registry';
 import { ChainMap, MultiProtocolProvider, Token } from '@humanode-hyperlane/sdk';
 import { ProtocolType, normalizeAddress } from '@humanode-hyperlane/utils';
-import {
-  Hex,
-  createPublicClient,
-  decodeFunctionResult,
-  encodeFunctionData,
-  erc20Abi,
-  http,
-  multicall3Abi,
-} from 'viem';
+import { Hex, decodeFunctionResult, encodeFunctionData, erc20Abi, multicall3Abi } from 'viem';
 
 import { logger } from '../../utils/logger';
 import { getTokenKey } from '../tokens/utils';
@@ -226,13 +218,12 @@ export async function fetchChainBalances(
   evmAddress: Hex,
   chainAddresses: ChainMap<ChainAddresses>,
 ): Promise<Record<string, bigint>> {
-  const rpcUrl = multiProvider.tryGetChainMetadata(group.chainName)?.rpcUrls?.[0]?.http;
-  if (!rpcUrl) {
+  if (!multiProvider.tryGetChainMetadata(group.chainName)?.rpcUrls?.length) {
     logger.warn(`No RPC URL for chain ${group.chainName}, skipping balance fetch`);
     return {};
   }
 
-  const client = createPublicClient({ transport: http(rpcUrl) });
+  const client = multiProvider.getViemProvider(group.chainName);
   const batchAddress = getBatchAddress(group.chainName, chainAddresses);
   const balanceOfCallData = encodeFunctionData({
     abi: erc20Abi,
