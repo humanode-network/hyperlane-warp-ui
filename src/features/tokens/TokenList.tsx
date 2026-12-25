@@ -114,7 +114,7 @@ export function TokenList({
     isLoading: isBalanceLoading,
     hasAnyAddress,
   } = useTokenBalances(balanceTokens, chainFilter ?? 'all', addressOverride);
-  const { prices } = useTokenPrices();
+  const { prices, lpPrices } = useTokenPrices();
 
   // Build lookup maps: getTokenKey → balance/usdValue
   const { balanceMap, usdMap } = useMemo(() => {
@@ -125,12 +125,12 @@ export function TokenList({
       const bal = balances[key];
       if (bal != null && bal > 0n) {
         bMap.set(key, bal);
-        const usd = getUsdValue(token, balances, prices);
+        const usd = getUsdValue(token, balances, prices, lpPrices);
         if (usd != null && usd > 0) uMap.set(key, usd);
       }
     }
     return { balanceMap: bMap, usdMap: uMap };
-  }, [balanceTokens, balances, prices]);
+  }, [balanceTokens, balances, prices, lpPrices]);
 
   const { tokens, isLimited } = useMemo(() => {
     const q = debouncedSearch?.trim().toLowerCase();

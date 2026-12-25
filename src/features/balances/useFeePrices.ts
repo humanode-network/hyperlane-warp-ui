@@ -1,13 +1,15 @@
-import { Token, WarpCoreFeeEstimate } from '@humanode-hyperlane/sdk';
+import { IToken, Token, WarpCoreFeeEstimate } from '@humanode-hyperlane/sdk';
 import { isNullish } from '@humanode-hyperlane/utils';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { LpPrices } from '../tokens/lpTokens';
 import { fetchPrices } from '../tokens/useTokenPrice';
+import { getTokenKey } from '../tokens/utils';
 
 const FEE_PRICE_REFRESH_INTERVAL = 300_000; // 5 min, matches PRICE_STALE_TIME
 
-// Maps fee token symbol to its CoinGecko USD price
+// Maps fee token symbol to its USD price
 export type FeePrices = Record<string, number>;
 
 // SDK fee tokens lack coinGeckoId. Resolve it by matching against warp core
@@ -33,12 +35,14 @@ function resolveCoinGeckoId(
 
 /**
  * Resolves USD prices for fee tokens. First checks batch prices from useTokenPrices(),
- * then fetches only the missing ones from CoinGecko.
+ * then fetches only the missing ones from CoinGecko. A fee charged in an LP
+ * token, which CoinGecko does not list, takes the LP token's computed price.
  */
 export function useFeePrices(
   fees: WarpCoreFeeEstimate | null,
   knownTokens: Token[],
   batchPrices: Record<string, number>,
+  lpPrices: LpPrices = {},
 ): FeePrices {
   // Fee tokens are native gas tokens whose symbol (e.g. "ETH") maps 1:1 to a
   // CoinGecko ID regardless of chain, so keying by symbol is safe here.
@@ -73,6 +77,13 @@ export function useFeePrices(
       const price = batchPrices[id] ?? data?.[id];
       if (!isNullish(price)) result[symbol] = price;
     }
+    if (fees) {
+      for (const quote of [fees.localQuote, fees.interchainQuote, fees.tokenFeeQuote]) {
+        if (!quote || quote.amount === 0n || quote.token.symbol in result) continue;
+        const price = lpPrices[getTokenKey(quote.token as IToken)];
+        if (!isNullish(price)) result[quote.token.symbol] = price;
+      }
+    }
     return result;
-  }, [symbolToId, batchPrices, data]);
+  }, [symbolToId, batchPrices, data, fees, lpPrices]);
 }

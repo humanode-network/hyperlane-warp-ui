@@ -55,6 +55,7 @@ import {
   useWarpCore,
 } from '../tokens/hooks';
 import { ImportTokenButton } from '../tokens/ImportTokenButton';
+import { getTokenUsdPrice } from '../tokens/lpTokens';
 import { tokenDisplaySymbol } from '../tokens/tokenLabels';
 import { TokenSelectField } from '../tokens/TokenSelectField';
 import { useTokenPrices } from '../tokens/useTokenPrice';
@@ -265,8 +266,8 @@ function OriginTokenCard({
   const originToken = getTokenByKeyFromMap(tokenMap, values.originTokenKey);
   const destinationToken = getTokenByKeyFromMap(tokenMap, values.destinationTokenKey);
   const { balance } = useOriginBalance(originToken);
-  const { prices, isLoading: isPriceLoading } = useTokenPrices();
-  const tokenPrice = originToken?.coinGeckoId ? prices[originToken.coinGeckoId] : undefined;
+  const { prices, lpPrices, isLoading: isPriceLoading } = useTokenPrices();
+  const tokenPrice = getTokenUsdPrice(originToken, prices, lpPrices);
 
   const isRouteSupported = useMemo(() => {
     if (!originToken || !destinationToken) return true;
@@ -767,9 +768,9 @@ function ReviewDetails({
     isReview,
   );
 
-  const { prices } = useTokenPrices();
-  const feePrices = useFeePrices(feeQuotes ?? null, warpCore.tokens, prices);
-  const tokenPrice = originToken?.coinGeckoId ? prices[originToken.coinGeckoId] : undefined;
+  const { prices, lpPrices } = useTokenPrices();
+  const feePrices = useFeePrices(feeQuotes ?? null, warpCore.tokens, prices, lpPrices);
+  const tokenPrice = getTokenUsdPrice(originToken, prices, lpPrices);
   const parsedAmount = parseFloat(amount);
   const transferUsd = tokenPrice && !isNaN(parsedAmount) ? parsedAmount * tokenPrice : 0;
   const isLoading = isApproveLoading || isQuoteLoading;
